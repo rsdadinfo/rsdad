@@ -47,7 +47,7 @@ footer{font-size:12px}
 
 /* Give the calculator room on desktop; reserve narrow columns for numbers. */
 .calculator-page{max-width:1440px}
-#results table{table-layout:fixed;min-width:900px;width:100%;white-space:normal}
+#results table{table-layout:fixed;min-width:1100px;width:100%;white-space:normal}
 #results th,#results td{padding:10px 8px;vertical-align:middle}
 #results th{line-height:1.1;overflow-wrap:normal}
 #results th:nth-child(1){width:110px}
@@ -62,6 +62,6 @@ footer{font-size:12px}
 #results td:nth-child(2),#results td:nth-child(3),#results td:nth-child(4),#results td:nth-child(5),#results td:nth-child(7),#results td:nth-child(8){white-space:normal;overflow-wrap:anywhere}
 #results .goal-input{width:54px;max-width:100%;padding:6px 4px}
 #results .method-wrap{min-width:0}
-#results .method-trigger{flex:0 1 auto;min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;line-height:1.35}
-#results .method-trigger::after{flex-shrink:0}
-#results .method-wrap>span{min-width:0;overflow-wrap:anywhere}
+#results .method-trigger{display:block;position:relative;flex:0 1 auto;min-width:0;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:24px;line-height:1.35}
+#results .method-trigger::after{position:absolute;right:9px;top:50%;transform:translateY(-50%)}
+#results .method-wrap>span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
