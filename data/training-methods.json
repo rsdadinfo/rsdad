@@ -262,68 +262,20 @@
       "notes": "Automatic offering and banking; assumes approximately 800 bones/hour, rounded. No Wilderness bone-saving bonus."
     },
     {
-      "method": "Superior dragon bones — gilded altar",
-      "minLevel": 70,
-      "xpPerHour": 420000,
-      "wikiSource": "https://oldschool.runescape.wiki/w/Gilded_altar",
-      "requirements": "Banked bones and access to a gilded altar with both burners lit.",
-      "notes": "Automatic offering and banking; assumes approximately 800 bones/hour, rounded. No Wilderness bone-saving bonus."
-    },
-    {
-      "method": "Wyvern bones — gilded altar",
-      "minLevel": 1,
-      "xpPerHour": 200000,
-      "wikiSource": "https://oldschool.runescape.wiki/w/Gilded_altar",
-      "requirements": "Banked bones and access to a gilded altar with both burners lit.",
-      "notes": "Automatic offering and banking; assumes approximately 800 bones/hour, rounded. No Wilderness bone-saving bonus."
-    },
-    {
-      "method": "Hydra bones — gilded altar",
-      "minLevel": 1,
-      "xpPerHour": 308000,
-      "wikiSource": "https://oldschool.runescape.wiki/w/Gilded_altar",
-      "requirements": "Banked bones and access to a gilded altar with both burners lit.",
-      "notes": "Automatic offering and banking; assumes approximately 800 bones/hour, rounded. No Wilderness bone-saving bonus."
-    },
-    {
-      "method": "Drake bones — gilded altar",
-      "minLevel": 1,
-      "xpPerHour": 224000,
-      "wikiSource": "https://oldschool.runescape.wiki/w/Gilded_altar",
-      "requirements": "Banked bones and access to a gilded altar with both burners lit.",
-      "notes": "Automatic offering and banking; assumes approximately 800 bones/hour, rounded. No Wilderness bone-saving bonus."
-    },
-    {
-      "method": "Wyrm bones — gilded altar",
-      "minLevel": 1,
-      "xpPerHour": 140000,
-      "wikiSource": "https://oldschool.runescape.wiki/w/Gilded_altar",
-      "requirements": "Banked bones and access to a gilded altar with both burners lit.",
-      "notes": "Automatic offering and banking; assumes approximately 800 bones/hour, rounded. No Wilderness bone-saving bonus."
-    },
-    {
-      "method": "Big bones — gilded altar",
-      "minLevel": 1,
-      "xpPerHour": 42000,
-      "wikiSource": "https://oldschool.runescape.wiki/w/Gilded_altar",
-      "requirements": "Banked bones and access to a gilded altar with both burners lit.",
-      "notes": "Automatic offering and banking; assumes approximately 800 bones/hour, rounded. No Wilderness bone-saving bonus."
-    },
-    {
-      "method": "Frost dragon bones — gilded altar",
-      "minLevel": 1,
-      "xpPerHour": 280000,
-      "wikiSource": "https://oldschool.runescape.wiki/w/Gilded_altar",
-      "requirements": "Banked bones and access to a gilded altar with both burners lit.",
-      "notes": "Automatic offering and banking; assumes approximately 800 bones/hour, rounded. No Wilderness bone-saving bonus."
-    },
-    {
       "method": "Dragon bones — Chaos Altar",
       "minLevel": 1,
       "xpPerHour": 151000,
       "requirements": "Banked bones; Wilderness Chaos Altar. Other players can attack you.",
       "notes": "Provisional Dad rate: 600 offerings/hour, allowing for travel, banking and interruptions. Each offering grants 3.5× base XP; 50% chance to save a bone. Deaths can cost bones. Bone gathering and losses are not separately modelled.",
       "wikiSource": "https://oldschool.runescape.wiki/w/Chaos_Temple_(church)"
+    },
+    {
+      "method": "Superior dragon bones — gilded altar",
+      "minLevel": 70,
+      "xpPerHour": 420000,
+      "wikiSource": "https://oldschool.runescape.wiki/w/Gilded_altar",
+      "requirements": "Banked bones and access to a gilded altar with both burners lit.",
+      "notes": "Automatic offering and banking; assumes approximately 800 bones/hour, rounded. No Wilderness bone-saving bonus."
     },
     {
       "method": "Superior dragon bones — Chaos Altar",
@@ -334,52 +286,12 @@
       "wikiSource": "https://oldschool.runescape.wiki/w/Chaos_Temple_(church)"
     },
     {
-      "method": "Wyvern bones — Chaos Altar",
-      "minLevel": 1,
-      "xpPerHour": 151000,
-      "requirements": "Banked bones; Wilderness Chaos Altar. Other players can attack you.",
-      "notes": "Provisional Dad rate: 600 offerings/hour, allowing for travel, banking and interruptions. Each offering grants 3.5× base XP; 50% chance to save a bone. Deaths can cost bones. Bone gathering and losses are not separately modelled.",
-      "wikiSource": "https://oldschool.runescape.wiki/w/Chaos_Temple_(church)"
-    },
-    {
-      "method": "Hydra bones — Chaos Altar",
-      "minLevel": 1,
-      "xpPerHour": 231000,
-      "requirements": "Banked bones; Wilderness Chaos Altar. Other players can attack you.",
-      "notes": "Provisional Dad rate: 600 offerings/hour, allowing for travel, banking and interruptions. Each offering grants 3.5× base XP; 50% chance to save a bone. Deaths can cost bones. Bone gathering and losses are not separately modelled.",
-      "wikiSource": "https://oldschool.runescape.wiki/w/Chaos_Temple_(church)"
-    },
-    {
-      "method": "Drake bones — Chaos Altar",
-      "minLevel": 1,
-      "xpPerHour": 168000,
-      "requirements": "Banked bones; Wilderness Chaos Altar. Other players can attack you.",
-      "notes": "Provisional Dad rate: 600 offerings/hour, allowing for travel, banking and interruptions. Each offering grants 3.5× base XP; 50% chance to save a bone. Deaths can cost bones. Bone gathering and losses are not separately modelled.",
-      "wikiSource": "https://oldschool.runescape.wiki/w/Chaos_Temple_(church)"
-    },
-    {
-      "method": "Wyrm bones — Chaos Altar",
-      "minLevel": 1,
-      "xpPerHour": 105000,
-      "requirements": "Banked bones; Wilderness Chaos Altar. Other players can attack you.",
-      "notes": "Provisional Dad rate: 600 offerings/hour, allowing for travel, banking and interruptions. Each offering grants 3.5× base XP; 50% chance to save a bone. Deaths can cost bones. Bone gathering and losses are not separately modelled.",
-      "wikiSource": "https://oldschool.runescape.wiki/w/Chaos_Temple_(church)"
-    },
-    {
-      "method": "Big bones — Chaos Altar",
-      "minLevel": 1,
-      "xpPerHour": 32000,
-      "requirements": "Banked bones; Wilderness Chaos Altar. Other players can attack you.",
-      "notes": "Provisional Dad rate: 600 offerings/hour, allowing for travel, banking and interruptions. Each offering grants 3.5× base XP; 50% chance to save a bone. Deaths can cost bones. Bone gathering and losses are not separately modelled.",
-      "wikiSource": "https://oldschool.runescape.wiki/w/Chaos_Temple_(church)"
-    },
-    {
-      "method": "Frost dragon bones — Chaos Altar",
-      "minLevel": 1,
-      "xpPerHour": 210000,
-      "requirements": "Banked bones; Wilderness Chaos Altar. Other players can attack you.",
-      "notes": "Provisional Dad rate: 600 offerings/hour, allowing for travel, banking and interruptions. Each offering grants 3.5× base XP; 50% chance to save a bone. Deaths can cost bones. Bone gathering and losses are not separately modelled.",
-      "wikiSource": "https://oldschool.runescape.wiki/w/Chaos_Temple_(church)"
+      "method": "Blessed bone shards — Libation Bowl",
+      "minLevel": 30,
+      "xpPerHour": 500000,
+      "requirements": "Access to Varlamore and the Teomat; prepared blessed bone shards and wine; restore Prayer points as needed.",
+      "notes": "Provisional relaxed high-level rate, using automatic sacrifices. Blessed wine gives 5 XP per shard; blessed sunfire wine gives 6. Assumes prepared supplies; gathering, blessing and crushing bones and preparing wine are excluded. Blessed wine cannot be banked. No manual spam-clicking assumed.",
+      "wikiSource": "https://oldschool.runescape.wiki/w/Libation_bowl"
     }
   ],
   "mining": {
