@@ -7,6 +7,13 @@ const levelForXP=xp=>{let level=1;while(level<99&&xp>=LEVEL_XP[level+1])level++;
 const SKILLS="attack defence strength hitpoints ranged prayer magic cooking woodcutting fletching fishing firemaking crafting smithing mining herblore agility thieving slayer farming runecrafting hunter construction sailing".split(" ");
 const $=id=>document.getElementById(id), fmt=n=>Math.round(n).toLocaleString("en-GB"), hours=n=>n.toLocaleString("en-GB",{maximumFractionDigits:1})+"h";
 const label=s=>s==="runecrafting"?"Runecraft":s[0].toUpperCase()+s.slice(1);
+function normalizeSkill(stat){
+ const rawXP=stat?.experience;
+ if(Number.isFinite(rawXP)&&rawXP>=0)return {xp:rawXP,assumed:false};
+ const reported=stat?.level;
+ const level=Number.isInteger(reported)&&reported>=1?Math.min(99,reported):1;
+ return {xp:LEVEL_XP[level],assumed:true};
+}
 function show(p,rates){
  const skills=p.latestSnapshot?.data?.skills;
  if(!skills)throw Error("No tracked XP snapshot. Update your profile on Wise Old Man first.");
@@ -18,19 +25,21 @@ function show(p,rates){
  const body=$("rows");body.replaceChildren();
  const selections=[];
  for(const s of SKILLS){
-  const stat=skills[s]??(s==="runecrafting"?skills.runecraft:undefined),xp=stat?.experience,level=stat?.level;
+  const stat=skills[s]??(s==="runecrafting"?skills.runecraft:undefined);
+  const {xp,assumed}=normalizeSkill(stat);
   const valid=Number.isFinite(xp)&&xp>=0;
   const current=valid?levelForXP(xp):null;
+  const level=current;
   const target=current===null?null:99;
   const left=valid?Math.max(0,LEVEL_XP[target]-xp):null;
   const all=Array.isArray(rates[s])?rates[s]:rates[s]?[rates[s]]:[];
   const eligible=all.filter(m=>level>=m.minLevel&&Number.isFinite(m.xpPerHour)&&m.xpPerHour>0&&Object.entries(m.minOtherLevels||{}).every(([skill,min])=>skills[skill]?.level>=min));
   const tr=document.createElement("tr");if(current===99)tr.className="complete";
   const cell=value=>{const td=document.createElement("td");td.textContent=value;tr.append(td);return td;};
-  for(const v of [label(s),current??"—",valid?fmt(xp):"—"])cell(v);
+  for(const v of [label(s),current??"—",valid?fmt(xp)+(assumed?" (assumed)":""):"—"])cell(v);
   const targetCell=cell(""),xpCell=cell(left===null?"—":fmt(left));
   const methodCell=cell(""),rateCell=cell("—"),timeCell=cell("—");
-  const entry={s,xp,current,target,eligible,choice:0,xpCell,rateCell,timeCell,input:null};selections.push(entry);
+  const entry={s,xp,current,target,assumed,eligible,choice:0,xpCell,rateCell,timeCell,input:null};selections.push(entry);
   if(current!==null&&current<99){
    const input=document.createElement("input");input.type="number";input.min=String(current);input.max="99";input.step="1";input.value=String(target);input.className="goal-input";input.setAttribute("aria-label",label(s)+" target level");
    entry.input=input;targetCell.append(input);
@@ -80,7 +89,8 @@ function show(p,rates){
   const maxPlan=selections.every(e=>e.current===null||e.target===99);
   $("tax").textContent=!maxPlan||missing.length||ttm===null||ttm===0?"—":((total/ttm-1)*100).toFixed(0)+"%";
   $("tax-note").textContent=!maxPlan?"Select Max all (99) to compare":missing.length?"Awaiting estimates for: "+missing.join(", "):ttm===null?"Wise Old Man time to max unavailable":ttm===0?"Already maxed — no comparison needed":"Extra time vs efficient maxing";
-  $("notice").textContent=missing.length?"*Partial total only. No estimate for: "+missing.join(", ")+".":"All selected goals covered. Rates are provisional; estimates assume current methods throughout.";
+  const assumedSkills=selections.filter(e=>e.assumed).map(e=>label(e.s));
+  $("notice").textContent=(missing.length?"*Partial total only. No estimate for: "+missing.join(", ")+".":"All selected goals covered. Rates are provisional; estimates assume current methods throughout.")+(assumedSkills.length?" XP assumed for: "+assumedSkills.join(", ")+". Missing XP defaults to level 1 (0 XP), or the minimum XP for a reported level.":"");
  }
  function setTargets(maxAll){
   for(const e of selections){if(e.current===null)continue;e.target=maxAll?99:Math.min(99,e.current+1);if(e.input)e.input.value=String(e.target);}
@@ -95,7 +105,7 @@ $("lookup").addEventListener("submit",async e=>{
  e.preventDefault();const name=$("username").value.trim();if(!name)return;
  const button=e.currentTarget.querySelector("button");button.disabled=true;$("results").hidden=true;$("status").textContent="Looking up player…";
  try{
- const [res,config]=await Promise.all([fetch("https://api.wiseoldman.net/v2/players/"+encodeURIComponent(name)),fetch("data/training-methods.json")]);
+ const [res,config]=await Promise.all([fetch("https://api.wiseoldman.net/v2/players/"+encodeURIComponent(name)),fetch("data/training-methods.json",{cache:"no-cache"})]);
  if(res.status===404)throw Error("Player not found. Track the account on Wise Old Man first.");
  if(res.status===429)throw Error("Wise Old Man rate limit reached. Try again later.");
  if(!res.ok||!config.ok)throw Error("Unable to load player or training rates.");
