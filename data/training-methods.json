@@ -663,8 +663,8 @@
           "xpPerHour": 115000
         }
       ],
-      "requirements": "Pandemonium; suitable boat and unlocked ports.",
-      "notes": "Stack deliveries where possible. Higher rates assume appropriate crew, cargo and port access.",
+      "requirements": "Suitable boat and unlocked ports.",
+      "notes": "Deliver cargo between ports. Faster XP, but requires regular attention. Rates improve with better ships and routes.",
       "wikiSource": "https://oldschool.runescape.wiki/w/Sailing_training"
     }
   ],
