@@ -22,6 +22,12 @@ function trainingHours(xp,target,method){
  }
  return total+(end-cursor)/rate;
 }
+// A plus indicates a faster rate will be used before the selected target.
+function startingRateLabel(xp,target,method){
+ const startLevel=Math.max(levelForXP(xp),method.minLevel);
+ const faster=(method.rateTiers||[]).some(t=>t.minLevel>startLevel&&t.minLevel<target&&Number.isFinite(t.xpPerHour)&&t.xpPerHour>method.xpPerHour);
+ return Math.round(method.xpPerHour).toLocaleString("en-GB")+(faster?"+":"");
+}
 const SKILLS="attack defence strength hitpoints ranged prayer magic cooking woodcutting fletching fishing firemaking crafting smithing mining herblore agility thieving slayer farming runecrafting hunter construction sailing".split(" ");
 const $=id=>document.getElementById(id), fmt=n=>Math.round(n).toLocaleString("en-GB"), hours=n=>n.toLocaleString("en-GB",{maximumFractionDigits:1})+"h";
 const label=s=>s==="runecrafting"?"Runecraft":s[0].toUpperCase()+s.slice(1);
@@ -55,7 +61,7 @@ window.addEventListener("scroll",closeMethodTip,true);
 
 
 // Column headings share the method information bubble.
-for(const [id,description] of [["target-heading","Targets start at 99. Choose any level from your current level to 99. Set it to your current level to skip the skill."],["rate-heading","XP rate at your current level, or the first available rate for a locked method. Dad Hours include future rate changes."],["hours-heading","Estimated hours to your target using your selected method, including faster rates as you level up. Locked methods assume the first available rate before unlocking."]]){
+for(const [id,description] of [["target-heading","Targets start at 99. Choose any level from your current level to 99. Set it to your current level to skip the skill."],["rate-heading","Starting XP rate. A + means faster rates apply before your target. Dad Hours include those increases. Locked methods start at their unlock rate."],["hours-heading","Estimated hours to your target using your selected method, including faster rates as you level up. Locked methods assume the first available rate before unlocking."]]){
  const heading=$(id);
  heading.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse"&&!(activeInfo===heading&&tipPinned))openMethodTip(heading,description);});
  heading.addEventListener("pointerleave",()=>{if(activeInfo===heading&&!tipPinned&&!heading.matches(":focus-visible"))closeMethodTip();});
@@ -155,7 +161,7 @@ function show(p,rates){
    const updateDetail=()=>{
     if(activeInfo===info)closeMethodTip();
     const selected=choices[entry.choice],m=selected?.method;
-    description=m?[selected.locked?"Locked — requires "+selected.unmet.join(", ")+". Pre-unlock XP uses the first available rate; extra unlock time is excluded.":"",m.requirements,m.notes,m.rateTiers?.length?"XP/h shows the starting rate; Dad Hours include future rate increases.":""].filter(Boolean).join(" "):"";
+    description=m?[selected.locked?"Locked — requires "+selected.unmet.join(", ")+". Pre-unlock XP uses the first available rate; extra unlock time is excluded.":"",m.requirements,m.notes,m.rateTiers?.length?"A + after XP/h indicates faster rates before your target.":""].filter(Boolean).join(" "):"";
     info.hidden=!description;info.setAttribute("aria-label",m?"Information about "+m.method:"Method information");
    };
    info.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse"&&description&&!(activeInfo===info&&tipPinned))openMethodTip(info,description);});
@@ -190,7 +196,7 @@ function show(p,rates){
    const left=Math.max(0,LEVEL_XP[target]-xp);
    xpCell.textContent=fmt(left);
    const selected=choices[choice],m=selected?.method;
-   rateCell.textContent=current===99||!m||m.passive?"—":fmt(m.xpPerHour);
+   rateCell.textContent=current===99||!m||m.passive?"—":startingRateLabel(xp,target,m);
    rateCell.classList.toggle("locked-rate",Boolean(selected?.locked));
    timeCell.classList.toggle("locked-rate",Boolean(selected?.locked&&left>0));
    if(left===0){timeCell.textContent="0h";continue;}
