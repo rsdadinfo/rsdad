@@ -545,12 +545,129 @@
       "notes": "About 1,430 items/h. Glassmaking excluded."
     }
   ],
-  "sailing": {
-    "method": "Sailing (provisional blanket rate)",
-    "minLevel": 1,
-    "xpPerHour": 30000,
-    "notes": "Temporary rate across all levels."
-  },
+  "sailing": [
+    {
+      "method": "Shipwreck salvaging (crew only)",
+      "minLevel": 55,
+      "xpPerHour": 7500,
+      "rateTiers": [
+        {
+          "minLevel": 55,
+          "xpPerHour": 7500
+        },
+        {
+          "minLevel": 64,
+          "xpPerHour": 12000
+        },
+        {
+          "minLevel": 73,
+          "xpPerHour": 20000
+        },
+        {
+          "minLevel": 80,
+          "xpPerHour": 25000
+        },
+        {
+          "minLevel": 87,
+          "xpPerHour": 35000
+        }
+      ],
+      "requirements": "Two crewmates, two hooks and onboard salvaging station (34 Construction).",
+      "notes": "Crew salvage; sort periodically. No crystal extractor bonus.",
+      "wikiSource": "https://oldschool.runescape.wiki/w/Sailing_training",
+      "minOtherLevels": {
+        "construction": 34
+      }
+    },
+    {
+      "method": "Shipwreck salvaging (self and crew)",
+      "minLevel": 15,
+      "xpPerHour": 1500,
+      "rateTiers": [
+        {
+          "minLevel": 15,
+          "xpPerHour": 1500
+        },
+        {
+          "minLevel": 40,
+          "xpPerHour": 5000
+        },
+        {
+          "minLevel": 42,
+          "xpPerHour": 9000
+        },
+        {
+          "minLevel": 53,
+          "xpPerHour": 20000
+        },
+        {
+          "minLevel": 64,
+          "xpPerHour": 35000
+        },
+        {
+          "minLevel": 73,
+          "xpPerHour": 55000
+        },
+        {
+          "minLevel": 80,
+          "xpPerHour": 60000
+        },
+        {
+          "minLevel": 87,
+          "xpPerHour": 70000
+        }
+      ],
+      "requirements": "Best available hooks; crewmate from 40, onboard sorting station from 42.",
+      "notes": "Salvage and sort at a relaxed pace. No crystal extractor bonus.",
+      "wikiSource": "https://oldschool.runescape.wiki/w/Sailing_training"
+    },
+    {
+      "method": "Courier tasks",
+      "minLevel": 1,
+      "xpPerHour": 3000,
+      "rateTiers": [
+        {
+          "minLevel": 1,
+          "xpPerHour": 3000
+        },
+        {
+          "minLevel": 10,
+          "xpPerHour": 6000
+        },
+        {
+          "minLevel": 22,
+          "xpPerHour": 10000
+        },
+        {
+          "minLevel": 30,
+          "xpPerHour": 15000
+        },
+        {
+          "minLevel": 50,
+          "xpPerHour": 25000
+        },
+        {
+          "minLevel": 62,
+          "xpPerHour": 50000
+        },
+        {
+          "minLevel": 65,
+          "xpPerHour": 65000
+        },
+        {
+          "minLevel": 76,
+          "xpPerHour": 100000
+        },
+        {
+          "minLevel": 84,
+          "xpPerHour": 115000
+        }
+      ],
+      "requirements": "Pandemonium; suitable boat and unlocked ports.",
+      "notes": "Stack deliveries where possible. Higher rates assume appropriate crew, cargo and port access.",
+      "wikiSource": "https://oldschool.runescape.wiki/w/Sailing_training"
+    }
+  ],
   "firemaking": [
     {
       "method": "Redwood bonfires",
