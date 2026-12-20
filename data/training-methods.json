@@ -21,26 +21,254 @@
     "minLevel": 60,
     "xpPerHour": 85000
   },
-  "herblore": {
-    "method": "Making potions (banked supplies)",
-    "minLevel": 80,
-    "xpPerHour": 175000
-  },
-  "smithing": {
-    "method": "Adamant dart tips",
-    "minLevel": 74,
-    "xpPerHour": 50000
-  },
-  "construction": {
-    "method": "Mahogany Homes",
-    "minLevel": 70,
-    "xpPerHour": 150000
-  },
-  "prayer": {
-    "method": "Automatic bone offering (banked dragon bones at altar)",
-    "minLevel": 1,
-    "xpPerHour": 200000
-  },
+  "herblore": [
+    {
+      "method": "Super strength potions",
+      "minLevel": 55,
+      "xpPerHour": 175000,
+      "wikiSource": "https://oldschool.runescape.wiki/w/Herblore_training",
+      "requirements": "Banked unfinished potions and secondaries (or super energy potions and amylase for stamina).",
+      "notes": "Manual DHP estimates; standard potions assume 1,400 finished potions/hour. Stamina has its own conservative rate."
+    },
+    {
+      "method": "Prayer potions",
+      "minLevel": 38,
+      "xpPerHour": 122500,
+      "wikiSource": "https://oldschool.runescape.wiki/w/Herblore_training",
+      "requirements": "Banked unfinished potions and secondaries (or super energy potions and amylase for stamina).",
+      "notes": "Manual DHP estimates; standard potions assume 1,400 finished potions/hour. Stamina has its own conservative rate."
+    },
+    {
+      "method": "Super attack potions",
+      "minLevel": 45,
+      "xpPerHour": 140000,
+      "wikiSource": "https://oldschool.runescape.wiki/w/Herblore_training",
+      "requirements": "Banked unfinished potions and secondaries (or super energy potions and amylase for stamina).",
+      "notes": "Manual DHP estimates; standard potions assume 1,400 finished potions/hour. Stamina has its own conservative rate."
+    },
+    {
+      "method": "Super energy potions",
+      "minLevel": 52,
+      "xpPerHour": 164500,
+      "wikiSource": "https://oldschool.runescape.wiki/w/Herblore_training",
+      "requirements": "Banked unfinished potions and secondaries (or super energy potions and amylase for stamina).",
+      "notes": "Manual DHP estimates; standard potions assume 1,400 finished potions/hour. Stamina has its own conservative rate."
+    },
+    {
+      "method": "Super restore potions",
+      "minLevel": 63,
+      "xpPerHour": 199500,
+      "wikiSource": "https://oldschool.runescape.wiki/w/Herblore_training",
+      "requirements": "Banked unfinished potions and secondaries (or super energy potions and amylase for stamina).",
+      "notes": "Manual DHP estimates; standard potions assume 1,400 finished potions/hour. Stamina has its own conservative rate."
+    },
+    {
+      "method": "Super defence potions",
+      "minLevel": 66,
+      "xpPerHour": 210000,
+      "wikiSource": "https://oldschool.runescape.wiki/w/Herblore_training",
+      "requirements": "Banked unfinished potions and secondaries (or super energy potions and amylase for stamina).",
+      "notes": "Manual DHP estimates; standard potions assume 1,400 finished potions/hour. Stamina has its own conservative rate."
+    },
+    {
+      "method": "Ranging potions",
+      "minLevel": 72,
+      "xpPerHour": 227500,
+      "wikiSource": "https://oldschool.runescape.wiki/w/Herblore_training",
+      "requirements": "Banked unfinished potions and secondaries (or super energy potions and amylase for stamina).",
+      "notes": "Manual DHP estimates; standard potions assume 1,400 finished potions/hour. Stamina has its own conservative rate."
+    },
+    {
+      "method": "Stamina potions (4-dose)",
+      "minLevel": 77,
+      "xpPerHour": 175000,
+      "wikiSource": "https://oldschool.runescape.wiki/w/Herblore_training",
+      "requirements": "Banked unfinished potions and secondaries (or super energy potions and amylase for stamina).",
+      "notes": "Manual DHP estimates; standard potions assume 1,400 finished potions/hour. Stamina has its own conservative rate."
+    }
+  ],
+  "smithing": [
+    {
+      "method": "Adamant dart tips",
+      "minLevel": 74,
+      "xpPerHour": 50000,
+      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Smithing_training",
+      "requirements": "Banked bars, hammer and anvil; dart tips require The Tourist Trap.",
+      "notes": "Dart rates assume 800 bars/hour; platebody rates use approximately 2,200 bars/hour. These are provisional relaxed estimates."
+    },
+    {
+      "method": "Rune dart tips",
+      "minLevel": 89,
+      "xpPerHour": 60000,
+      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Smithing_training",
+      "requirements": "Banked bars, hammer and anvil; dart tips require The Tourist Trap.",
+      "notes": "Dart rates assume 800 bars/hour; platebody rates use approximately 2,200 bars/hour. These are provisional relaxed estimates."
+    },
+    {
+      "method": "Mithril dart tips",
+      "minLevel": 54,
+      "xpPerHour": 40000,
+      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Smithing_training",
+      "requirements": "Banked bars, hammer and anvil; dart tips require The Tourist Trap.",
+      "notes": "Dart rates assume 800 bars/hour; platebody rates use approximately 2,200 bars/hour. These are provisional relaxed estimates."
+    },
+    {
+      "method": "Steel dart tips",
+      "minLevel": 34,
+      "xpPerHour": 30000,
+      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Smithing_training",
+      "requirements": "Banked bars, hammer and anvil; dart tips require The Tourist Trap.",
+      "notes": "Dart rates assume 800 bars/hour; platebody rates use approximately 2,200 bars/hour. These are provisional relaxed estimates."
+    },
+    {
+      "method": "Iron dart tips",
+      "minLevel": 19,
+      "xpPerHour": 20000,
+      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Smithing_training",
+      "requirements": "Banked bars, hammer and anvil; dart tips require The Tourist Trap.",
+      "notes": "Dart rates assume 800 bars/hour; platebody rates use approximately 2,200 bars/hour. These are provisional relaxed estimates."
+    },
+    {
+      "method": "Bronze dart tips",
+      "minLevel": 4,
+      "xpPerHour": 10000,
+      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Smithing_training",
+      "requirements": "Banked bars, hammer and anvil; dart tips require The Tourist Trap.",
+      "notes": "Dart rates assume 800 bars/hour; platebody rates use approximately 2,200 bars/hour. These are provisional relaxed estimates."
+    },
+    {
+      "method": "Adamant platebodies",
+      "minLevel": 88,
+      "xpPerHour": 140000,
+      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Smithing_training",
+      "requirements": "Banked bars, hammer and anvil; dart tips require The Tourist Trap.",
+      "notes": "Dart rates assume 800 bars/hour; platebody rates use approximately 2,200 bars/hour. These are provisional relaxed estimates."
+    },
+    {
+      "method": "Mithril platebodies",
+      "minLevel": 68,
+      "xpPerHour": 110000,
+      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Smithing_training",
+      "requirements": "Banked bars, hammer and anvil; dart tips require The Tourist Trap.",
+      "notes": "Dart rates assume 800 bars/hour; platebody rates use approximately 2,200 bars/hour. These are provisional relaxed estimates."
+    },
+    {
+      "method": "Steel platebodies",
+      "minLevel": 48,
+      "xpPerHour": 82500,
+      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Smithing_training",
+      "requirements": "Banked bars, hammer and anvil; dart tips require The Tourist Trap.",
+      "notes": "Dart rates assume 800 bars/hour; platebody rates use approximately 2,200 bars/hour. These are provisional relaxed estimates."
+    },
+    {
+      "method": "Rune platebodies",
+      "minLevel": 99,
+      "xpPerHour": 165000,
+      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Smithing_training",
+      "requirements": "Banked bars, hammer and anvil; dart tips require The Tourist Trap.",
+      "notes": "Dart rates assume 800 bars/hour; platebody rates use approximately 2,200 bars/hour. These are provisional relaxed estimates."
+    }
+  ],
+  "construction": [
+    {
+      "method": "Mahogany Homes — expert (mahogany)",
+      "minLevel": 70,
+      "xpPerHour": 150000,
+      "wikiSource": "https://oldschool.runescape.wiki/w/Mahogany_Homes",
+      "requirements": "Banked planks, steel bars, hammer, saw and suitable travel options.",
+      "notes": "Provisional relaxed contract rates; travel, banking, teleports and plank sack affect actual XP/hour."
+    },
+    {
+      "method": "Mahogany Homes — adept (teak)",
+      "minLevel": 50,
+      "xpPerHour": 120000,
+      "wikiSource": "https://oldschool.runescape.wiki/w/Mahogany_Homes",
+      "requirements": "Banked planks, steel bars, hammer, saw and suitable travel options.",
+      "notes": "Provisional relaxed contract rates; travel, banking, teleports and plank sack affect actual XP/hour."
+    },
+    {
+      "method": "Mahogany Homes — novice (oak)",
+      "minLevel": 20,
+      "xpPerHour": 80000,
+      "wikiSource": "https://oldschool.runescape.wiki/w/Mahogany_Homes",
+      "requirements": "Banked planks, steel bars, hammer, saw and suitable travel options.",
+      "notes": "Provisional relaxed contract rates; travel, banking, teleports and plank sack affect actual XP/hour."
+    },
+    {
+      "method": "Mahogany Homes — beginner (regular)",
+      "minLevel": 1,
+      "xpPerHour": 35000,
+      "wikiSource": "https://oldschool.runescape.wiki/w/Mahogany_Homes",
+      "requirements": "Banked planks, steel bars, hammer, saw and suitable travel options.",
+      "notes": "Provisional relaxed contract rates; travel, banking, teleports and plank sack affect actual XP/hour."
+    }
+  ],
+  "prayer": [
+    {
+      "method": "Dragon bones — gilded altar",
+      "minLevel": 1,
+      "xpPerHour": 200000,
+      "wikiSource": "https://oldschool.runescape.wiki/w/Gilded_altar",
+      "requirements": "Banked bones and access to a gilded altar with both burners lit.",
+      "notes": "Automatic offering and banking; assumes approximately 800 bones/hour, rounded. No Wilderness bone-saving bonus."
+    },
+    {
+      "method": "Superior dragon bones — gilded altar",
+      "minLevel": 70,
+      "xpPerHour": 420000,
+      "wikiSource": "https://oldschool.runescape.wiki/w/Gilded_altar",
+      "requirements": "Banked bones and access to a gilded altar with both burners lit.",
+      "notes": "Automatic offering and banking; assumes approximately 800 bones/hour, rounded. No Wilderness bone-saving bonus."
+    },
+    {
+      "method": "Wyvern bones — gilded altar",
+      "minLevel": 1,
+      "xpPerHour": 200000,
+      "wikiSource": "https://oldschool.runescape.wiki/w/Gilded_altar",
+      "requirements": "Banked bones and access to a gilded altar with both burners lit.",
+      "notes": "Automatic offering and banking; assumes approximately 800 bones/hour, rounded. No Wilderness bone-saving bonus."
+    },
+    {
+      "method": "Hydra bones — gilded altar",
+      "minLevel": 1,
+      "xpPerHour": 308000,
+      "wikiSource": "https://oldschool.runescape.wiki/w/Gilded_altar",
+      "requirements": "Banked bones and access to a gilded altar with both burners lit.",
+      "notes": "Automatic offering and banking; assumes approximately 800 bones/hour, rounded. No Wilderness bone-saving bonus."
+    },
+    {
+      "method": "Drake bones — gilded altar",
+      "minLevel": 1,
+      "xpPerHour": 224000,
+      "wikiSource": "https://oldschool.runescape.wiki/w/Gilded_altar",
+      "requirements": "Banked bones and access to a gilded altar with both burners lit.",
+      "notes": "Automatic offering and banking; assumes approximately 800 bones/hour, rounded. No Wilderness bone-saving bonus."
+    },
+    {
+      "method": "Wyrm bones — gilded altar",
+      "minLevel": 1,
+      "xpPerHour": 140000,
+      "wikiSource": "https://oldschool.runescape.wiki/w/Gilded_altar",
+      "requirements": "Banked bones and access to a gilded altar with both burners lit.",
+      "notes": "Automatic offering and banking; assumes approximately 800 bones/hour, rounded. No Wilderness bone-saving bonus."
+    },
+    {
+      "method": "Big bones — gilded altar",
+      "minLevel": 1,
+      "xpPerHour": 42000,
+      "wikiSource": "https://oldschool.runescape.wiki/w/Gilded_altar",
+      "requirements": "Banked bones and access to a gilded altar with both burners lit.",
+      "notes": "Automatic offering and banking; assumes approximately 800 bones/hour, rounded. No Wilderness bone-saving bonus."
+    },
+    {
+      "method": "Frost dragon bones — gilded altar",
+      "minLevel": 1,
+      "xpPerHour": 280000,
+      "wikiSource": "https://oldschool.runescape.wiki/w/Gilded_altar",
+      "requirements": "Banked bones and access to a gilded altar with both burners lit.",
+      "notes": "Automatic offering and banking; assumes approximately 800 bones/hour, rounded. No Wilderness bone-saving bonus."
+    }
+  ],
   "mining": {
     "method": "Shooting stars (dragon pickaxe)",
     "minLevel": 90,
@@ -104,13 +332,56 @@
       "wikiSource": "https://oldschool.runescape.wiki/w/Sacred_eel"
     }
   ],
-  "crafting": {
-    "method": "Empty light orbs (banked molten glass)",
-    "minLevel": 87,
-    "xpPerHour": 100000,
-    "wikiXpPerHour": 122500,
-    "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Crafting_training"
-  },
+  "crafting": [
+    {
+      "method": "Empty light orbs",
+      "minLevel": 87,
+      "xpPerHour": 100000,
+      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Crafting_training",
+      "requirements": "Banked molten glass and a glassblowing pipe.",
+      "notes": "Manual DHP estimates assume roughly 1,430 glass items/hour; making molten glass is not included."
+    },
+    {
+      "method": "Lantern lenses",
+      "minLevel": 49,
+      "xpPerHour": 78500,
+      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Crafting_training",
+      "requirements": "Banked molten glass and a glassblowing pipe.",
+      "notes": "Manual DHP estimates assume roughly 1,430 glass items/hour; making molten glass is not included."
+    },
+    {
+      "method": "Unpowered orbs",
+      "minLevel": 46,
+      "xpPerHour": 75000,
+      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Crafting_training",
+      "requirements": "Banked molten glass and a glassblowing pipe.",
+      "notes": "Manual DHP estimates assume roughly 1,430 glass items/hour; making molten glass is not included."
+    },
+    {
+      "method": "Empty fishbowls",
+      "minLevel": 42,
+      "xpPerHour": 60000,
+      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Crafting_training",
+      "requirements": "Banked molten glass and a glassblowing pipe.",
+      "notes": "Manual DHP estimates assume roughly 1,430 glass items/hour; making molten glass is not included."
+    },
+    {
+      "method": "Glass vials",
+      "minLevel": 33,
+      "xpPerHour": 50000,
+      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Crafting_training",
+      "requirements": "Banked molten glass and a glassblowing pipe.",
+      "notes": "Manual DHP estimates assume roughly 1,430 glass items/hour; making molten glass is not included."
+    },
+    {
+      "method": "Beer glasses",
+      "minLevel": 1,
+      "xpPerHour": 25000,
+      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Crafting_training",
+      "requirements": "Banked molten glass and a glassblowing pipe.",
+      "notes": "Manual DHP estimates assume roughly 1,430 glass items/hour; making molten glass is not included."
+    }
+  ],
   "sailing": {
     "method": "Sailing (provisional blanket rate)",
     "minLevel": 1,
@@ -180,6 +451,130 @@
       "wikiSource": "https://oldschool.runescape.wiki/w/Forester%27s_Campfire",
       "requirements": "Banked logs and a campfire next to a bank.",
       "notes": "Automatic burning; approximately 2.5 minutes per full inventory. Assumes logs are already obtained."
+    }
+  ],
+  "cooking": [
+    {
+      "method": "Cooking sharks",
+      "minLevel": 80,
+      "xpPerHour": 250000,
+      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Cooking_training",
+      "requirements": "Banked raw fish and a range or fire near a bank; cooking gauntlets where applicable. Karambwans require Tai Bwo Wannai Trio training to cook thoroughly.",
+      "notes": "High-level estimates for automatic cooking; burning fish at lower levels reduces XP/hour."
+    },
+    {
+      "method": "Cooking karambwans",
+      "minLevel": 30,
+      "xpPerHour": 225000,
+      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Cooking_training",
+      "requirements": "Banked raw fish and a range or fire near a bank; cooking gauntlets where applicable. Karambwans require Tai Bwo Wannai Trio training to cook thoroughly.",
+      "notes": "High-level estimates for automatic cooking; burning fish at lower levels reduces XP/hour."
+    },
+    {
+      "method": "Cooking monkfish",
+      "minLevel": 62,
+      "xpPerHour": 180000,
+      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Cooking_training",
+      "requirements": "Banked raw fish and a range or fire near a bank; cooking gauntlets where applicable. Karambwans require Tai Bwo Wannai Trio training to cook thoroughly.",
+      "notes": "High-level estimates for automatic cooking; burning fish at lower levels reduces XP/hour."
+    },
+    {
+      "method": "Cooking swordfish",
+      "minLevel": 45,
+      "xpPerHour": 165000,
+      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Cooking_training",
+      "requirements": "Banked raw fish and a range or fire near a bank; cooking gauntlets where applicable. Karambwans require Tai Bwo Wannai Trio training to cook thoroughly.",
+      "notes": "High-level estimates for automatic cooking; burning fish at lower levels reduces XP/hour."
+    },
+    {
+      "method": "Cooking lobsters",
+      "minLevel": 40,
+      "xpPerHour": 140000,
+      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Cooking_training",
+      "requirements": "Banked raw fish and a range or fire near a bank; cooking gauntlets where applicable. Karambwans require Tai Bwo Wannai Trio training to cook thoroughly.",
+      "notes": "High-level estimates for automatic cooking; burning fish at lower levels reduces XP/hour."
+    },
+    {
+      "method": "Cooking tuna",
+      "minLevel": 30,
+      "xpPerHour": 120000,
+      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Cooking_training",
+      "requirements": "Banked raw fish and a range or fire near a bank; cooking gauntlets where applicable. Karambwans require Tai Bwo Wannai Trio training to cook thoroughly.",
+      "notes": "High-level estimates for automatic cooking; burning fish at lower levels reduces XP/hour."
+    },
+    {
+      "method": "Cooking manta rays",
+      "minLevel": 91,
+      "xpPerHour": 250000,
+      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Cooking_training",
+      "requirements": "Banked raw fish and a range or fire near a bank; cooking gauntlets where applicable. Karambwans require Tai Bwo Wannai Trio training to cook thoroughly.",
+      "notes": "High-level estimates for automatic cooking; burning fish at lower levels reduces XP/hour."
+    },
+    {
+      "method": "Cooking anglerfish",
+      "minLevel": 84,
+      "xpPerHour": 260000,
+      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Cooking_training",
+      "requirements": "Banked raw fish and a range or fire near a bank; cooking gauntlets where applicable. Karambwans require Tai Bwo Wannai Trio training to cook thoroughly.",
+      "notes": "High-level estimates for automatic cooking; burning fish at lower levels reduces XP/hour."
+    }
+  ],
+  "fletching": [
+    {
+      "method": "Cutting magic longbows (u)",
+      "minLevel": 85,
+      "xpPerHour": 120000,
+      "wikiSource": "https://oldschool.runescape.wiki/w/Fletching_training",
+      "requirements": "Banked logs and a knife.",
+      "notes": "Longbow rates assume roughly 1,300 unstrung bows/hour; shields have a separate provisional estimate. No stringing included."
+    },
+    {
+      "method": "Cutting yew longbows (u)",
+      "minLevel": 70,
+      "xpPerHour": 97500,
+      "wikiSource": "https://oldschool.runescape.wiki/w/Fletching_training",
+      "requirements": "Banked logs and a knife.",
+      "notes": "Longbow rates assume roughly 1,300 unstrung bows/hour; shields have a separate provisional estimate. No stringing included."
+    },
+    {
+      "method": "Cutting maple longbows (u)",
+      "minLevel": 55,
+      "xpPerHour": 75000,
+      "wikiSource": "https://oldschool.runescape.wiki/w/Fletching_training",
+      "requirements": "Banked logs and a knife.",
+      "notes": "Longbow rates assume roughly 1,300 unstrung bows/hour; shields have a separate provisional estimate. No stringing included."
+    },
+    {
+      "method": "Cutting willow longbows (u)",
+      "minLevel": 40,
+      "xpPerHour": 54000,
+      "wikiSource": "https://oldschool.runescape.wiki/w/Fletching_training",
+      "requirements": "Banked logs and a knife.",
+      "notes": "Longbow rates assume roughly 1,300 unstrung bows/hour; shields have a separate provisional estimate. No stringing included."
+    },
+    {
+      "method": "Cutting oak longbows (u)",
+      "minLevel": 25,
+      "xpPerHour": 32500,
+      "wikiSource": "https://oldschool.runescape.wiki/w/Fletching_training",
+      "requirements": "Banked logs and a knife.",
+      "notes": "Longbow rates assume roughly 1,300 unstrung bows/hour; shields have a separate provisional estimate. No stringing included."
+    },
+    {
+      "method": "Cutting regular longbows (u)",
+      "minLevel": 10,
+      "xpPerHour": 13000,
+      "wikiSource": "https://oldschool.runescape.wiki/w/Fletching_training",
+      "requirements": "Banked logs and a knife.",
+      "notes": "Longbow rates assume roughly 1,300 unstrung bows/hour; shields have a separate provisional estimate. No stringing included."
+    },
+    {
+      "method": "Cutting redwood shields",
+      "minLevel": 92,
+      "xpPerHour": 140000,
+      "wikiSource": "https://oldschool.runescape.wiki/w/Fletching_training",
+      "requirements": "Banked logs and a knife.",
+      "notes": "Longbow rates assume roughly 1,300 unstrung bows/hour; shields have a separate provisional estimate. No stringing included."
     }
   ]
 }
