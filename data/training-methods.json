@@ -58,13 +58,52 @@
     ],
     "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Woodcutting_training"
   },
-  "fishing": {
-    "method": "Karambwans (fish barrel)",
-    "minLevel": 85,
-    "xpPerHour": 35000,
-    "wikiXpPerHour": 46000,
-    "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Fishing_training"
-  },
+  "fishing": [
+    {
+      "method": "Karambwans (fish barrel)",
+      "minLevel": 65,
+      "xpPerHour": 35000,
+      "wikiXpPerHour": 46000,
+      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Fishing_training",
+      "requirements": "Tai Bwo Wannai Trio, fish barrel, bait and convenient banking.",
+      "notes": "High-level DHP estimate; lower levels are slower. Assumes fish barrel already obtained."
+    },
+    {
+      "method": "Karambwans (no barrel)",
+      "minLevel": 65,
+      "xpPerHour": 30000,
+      "requirements": "Tai Bwo Wannai Trio, bait and convenient banking.",
+      "notes": "High-level DHP estimate; lower levels are slower.",
+      "wikiSource": "https://oldschool.runescape.wiki/w/Money_making_guide/Catching_raw_karambwan"
+    },
+    {
+      "method": "Anglerfish (sandworms)",
+      "minLevel": 82,
+      "xpPerHour": 15000,
+      "wikiXpPerHour": [
+        9000,
+        18000
+      ],
+      "requirements": "Fishing rod and sandworms.",
+      "notes": "High-level DHP estimate; fishing spots can move.",
+      "wikiSource": "https://oldschool.runescape.wiki/w/Money_making_guide/Catching_anglerfish"
+    },
+    {
+      "method": "Sacred eels",
+      "minLevel": 87,
+      "xpPerHour": 18000,
+      "wikiXpPerHour": [
+        21300,
+        23500
+      ],
+      "requirements": "72 Cooking to dissect, access to Zul-Andra via Regicide, bait and knife.",
+      "minOtherLevels": {
+        "cooking": 72
+      },
+      "notes": "High-level DHP estimate. Cooking XP from dissecting eels is not deducted from other skills.",
+      "wikiSource": "https://oldschool.runescape.wiki/w/Sacred_eel"
+    }
+  ],
   "crafting": {
     "method": "Empty light orbs (banked molten glass)",
     "minLevel": 87,
