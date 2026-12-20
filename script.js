@@ -1,5 +1,9 @@
 "use strict";
 const MAX=13034431;
+const LEVEL_XP=[0,0];
+let points=0;
+for(let level=1;level<99;level++){points+=Math.floor(level+300*Math.pow(2,level/7));LEVEL_XP[level+1]=Math.floor(points/4);}
+const levelForXP=xp=>{let level=1;while(level<99&&xp>=LEVEL_XP[level+1])level++;return level;};
 const SKILLS="attack defence strength hitpoints ranged prayer magic cooking woodcutting fletching fishing firemaking crafting smithing mining herblore agility thieving slayer farming runecrafting hunter construction sailing".split(" ");
 const $=id=>document.getElementById(id), fmt=n=>Math.round(n).toLocaleString("en-GB"), hours=n=>n.toLocaleString("en-GB",{maximumFractionDigits:1})+"h";
 const label=s=>s==="runecrafting"?"Runecraft":s[0].toUpperCase()+s.slice(1);
@@ -15,16 +19,25 @@ function show(p,rates){
  const selections=[];
  for(const s of SKILLS){
   const stat=skills[s]??(s==="runecrafting"?skills.runecraft:undefined),xp=stat?.experience,level=stat?.level;
-  const valid=typeof xp==="number"&&xp>=0;
-  const left=valid?Math.max(0,MAX-xp):null;
+  const valid=Number.isFinite(xp)&&xp>=0;
+  const current=valid?levelForXP(xp):null;
+  const target=current===null?null:Math.min(99,current+1);
+  const left=valid?Math.max(0,LEVEL_XP[target]-xp):null;
   const all=Array.isArray(rates[s])?rates[s]:rates[s]?[rates[s]]:[];
   const eligible=all.filter(m=>level>=m.minLevel&&Number.isFinite(m.xpPerHour)&&m.xpPerHour>0&&Object.entries(m.minOtherLevels||{}).every(([skill,min])=>skills[skill]?.level>=min));
-  const tr=document.createElement("tr");if(left===0)tr.className="complete";
+  const tr=document.createElement("tr");if(current===99)tr.className="complete";
   const cell=value=>{const td=document.createElement("td");td.textContent=value;tr.append(td);return td;};
-  for(const v of [label(s),level??"—",valid?fmt(xp):"—",left===null?"—":fmt(left)])cell(v);
+  for(const v of [label(s),current??"—",valid?fmt(xp):"—"])cell(v);
+  const targetCell=cell(""),xpCell=cell(left===null?"—":fmt(left));
   const methodCell=cell(""),rateCell=cell("—"),timeCell=cell("—");
-  const entry={s,left,eligible,choice:0,rateCell,timeCell};selections.push(entry);
-  if(left===0){methodCell.textContent="Complete";timeCell.textContent="0h";}
+  const entry={s,xp,current,target,eligible,choice:0,xpCell,rateCell,timeCell,input:null};selections.push(entry);
+  if(current!==null&&current<99){
+   const input=document.createElement("input");input.type="number";input.min=String(current);input.max="99";input.step="1";input.value=String(target);input.className="goal-input";input.setAttribute("aria-label",label(s)+" target level");
+   entry.input=input;targetCell.append(input);
+   input.addEventListener("input",()=>{const n=input.valueAsNumber;if(Number.isInteger(n)&&n>=current&&n<=99){entry.target=n;recalculate();}});
+   input.addEventListener("change",()=>{const n=input.valueAsNumber;entry.target=Number.isFinite(n)?Math.max(current,Math.min(99,Math.round(n))):entry.target;input.value=String(entry.target);recalculate();});
+  }else{targetCell.textContent=current===99?"99":"—";}
+  if(current===99){methodCell.textContent="Complete";timeCell.textContent="0h";}
   else if(left===null){methodCell.textContent="XP unavailable";}
   else if(!eligible.length){methodCell.textContent=all.length?"Requirements not met":"Not covered yet";}
   else {
@@ -47,19 +60,33 @@ function show(p,rates){
   body.append(tr);
  }
  function recalculate(){
-  let total=0,missing=[],covered=0,maxed=0;
+  let total=0,missing=[],covered=0,goals=0,goalXP=0;
+  const allMax=selections.every(e=>e.target===99);
   for(const entry of selections){
-   const {s,left,eligible,choice,rateCell,timeCell}=entry;
-   if(left===0){maxed++;continue;}
+   const {s,xp,current,target,eligible,choice,xpCell,rateCell,timeCell}=entry;
+   if(current===null){missing.push(label(s));continue;}
+   const left=Math.max(0,LEVEL_XP[target]-xp);
+   xpCell.textContent=fmt(left);
    const m=eligible[choice];
-   if(left===null||!m){missing.push(label(s));continue;}
-   const h=left/m.xpPerHour;total+=h;covered++;rateCell.textContent=fmt(m.xpPerHour);timeCell.textContent=hours(h);
+   rateCell.textContent=current===99||!m?"—":fmt(m.xpPerHour);
+   if(left===0){timeCell.textContent="0h";continue;}
+   goals++;goalXP+=left;
+   if(!m){missing.push(label(s));timeCell.textContent="—";continue;}
+   const h=left/m.xpPerHour;total+=h;covered++;timeCell.textContent=hours(h);
   }
+  $("goal-summary").textContent=(allMax?"Max all":selections.every(e=>e.current===null||e.target===Math.min(99,e.current+1))?"Next level goals":"Custom goals")+" · "+fmt(goalXP)+" known XP remaining";
   $("dhp").textContent=covered||!missing.length?hours(total)+(missing.length?"*":""):"—";
-  $("coverage").textContent=missing.length?"Partial estimate · "+covered+" skills covered":maxed+"/24 skills maxed";
-  $("tax").textContent=missing.length||ttm===null||ttm===0?"—":((total/ttm-1)*100).toFixed(0)+"%";
-  $("notice").textContent=missing.length?"*Partial total only. No estimate for: "+missing.join(", ")+".":"All unfinished skills covered. Rates are provisional; Dad Tax is a comparison, not a guaranteed outcome.";
+  $("coverage").textContent=missing.length?"Partial estimate · "+covered+" goals covered":goals?goals+" skill goals":"All selected goals reached";
+  $("tax").textContent=!allMax||missing.length||ttm===null||ttm===0?"—":((total/ttm-1)*100).toFixed(0)+"%";
+  $("tax-note").textContent=allMax?"Extra time vs efficient maxing":"Available for a complete max-all plan";
+  $("notice").textContent=missing.length?"*Partial total only. No estimate for: "+missing.join(", ")+".":"All selected goals covered. Rates are provisional; estimates assume current methods throughout.";
  }
+ function setTargets(maxAll){
+  for(const e of selections){if(e.current===null)continue;e.target=maxAll?99:Math.min(99,e.current+1);if(e.input)e.input.value=String(e.target);}
+  recalculate();
+ }
+ $("next-goals").onclick=()=>setTargets(false);
+ $("max-goals").onclick=()=>setTargets(true);
  recalculate();
  $("results").hidden=false;
 }
