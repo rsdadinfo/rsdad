@@ -86,3 +86,7 @@ footer{font-size:12px}
 .road-time strong{display:block;font-size:40px}
 .road-to-max small{line-height:1.45}
 @media(max-width:720px){.road-grid{grid-template-columns:1fr;gap:16px}.road-progress{padding:0 0 16px;border-right:0;border-bottom:1px solid var(--line)}.road-line strong,.road-time strong{font-size:32px}.road-forecast label{font-size:20px}.road-to-max{padding:16px}}
+
+/* Inline heading help: keep existing column widths and typography. */
+#results .heading-info{display:inline-block;font:inherit;color:inherit;text-align:inherit;line-height:inherit;background:transparent;border:0;border-radius:0;padding:0;cursor:help;max-width:100%;text-decoration:underline dotted;text-decoration-color:#806b35;text-underline-offset:4px;text-decoration-thickness:1px}
+#results .heading-info:hover,#results .heading-info[aria-expanded=true]{text-decoration-color:var(--gold)}

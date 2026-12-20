@@ -54,6 +54,16 @@ window.addEventListener("resize",closeMethodTip);
 window.addEventListener("scroll",closeMethodTip,true);
 
 
+// Column headings share the method information bubble.
+for(const [id,description] of [["target-heading","Targets start at 99. Choose any level from your current level to 99. Set it to your current level to skip the skill."],["rate-heading","XP rate at your current level, or the first available rate for a locked method. Dad Hours include future rate changes."],["hours-heading","Estimated hours to your target using your selected method, including faster rates as you level up. Locked methods assume the first available rate before unlocking."]]){
+ const heading=$(id);
+ heading.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse"&&!(activeInfo===heading&&tipPinned))openMethodTip(heading,description);});
+ heading.addEventListener("pointerleave",()=>{if(activeInfo===heading&&!tipPinned&&!heading.matches(":focus-visible"))closeMethodTip();});
+ heading.addEventListener("focus",()=>{if(heading.matches(":focus-visible"))openMethodTip(heading,description);});
+ heading.addEventListener("blur",()=>{if(activeInfo===heading)closeMethodTip();});
+ heading.addEventListener("click",()=>{if(activeInfo===heading&&tipPinned)closeMethodTip();else openMethodTip(heading,description,true);});
+}
+
 // A styled listbox keeps locked text red even on browsers that ignore native option colours.
 const methodMenu=document.createElement("div");
 methodMenu.id="method-menu";methodMenu.className="method-menu";methodMenu.setAttribute("role","listbox");methodMenu.hidden=true;document.body.append(methodMenu);
