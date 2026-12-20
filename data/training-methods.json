@@ -1,9 +1,31 @@
 {
-  "agility": {
-    "method": "Ardougne rooftops",
-    "minLevel": 90,
-    "xpPerHour": 55000
-  },
+  "agility": [
+    {
+      "method": "Prison of Ræun — relaxed",
+      "minLevel": 65,
+      "xpPerHour": 40000,
+      "requirements": "Completion of The Graveyard quest.",
+      "notes": "Low-intensity route. Reported benchmark approximately 47,000 XP/hour; Dad rate allows extra idle time. Quest access cannot be automatically checked.",
+      "wikiSource": "https://oldschool.runescape.wiki/w/Prison_of_R%C3%A6un",
+      "referenceSource": "https://www.osrsbestinslot.com/blog/osrs-prison-of-raeun-agility-guide/",
+      "referenceXpPerHour": 47000
+    },
+    {
+      "method": "Prifddinas agility course",
+      "minLevel": 75,
+      "xpPerHour": 55000,
+      "requirements": "Completion of Song of the Elves.",
+      "notes": "High-level estimate using portal shortcuts. Wiki benchmark about 65,000 XP/hour at level 90; no obstacle failures from level 91. Crystal shards are a secondary reward.",
+      "wikiSource": "https://oldschool.runescape.wiki/w/Prifddinas_Agility_Course",
+      "wikiXpPerHour": 65000
+    },
+    {
+      "method": "Ardougne rooftops",
+      "minLevel": 90,
+      "xpPerHour": 55000,
+      "notes": "Relaxed rooftop laps; marks of grace can be exchanged for amylase."
+    }
+  ],
   "runecrafting": {
     "method": "Zeah soul runes (Arceuus)",
     "minLevel": 90,
@@ -16,11 +38,30 @@
     "wikiIronmanXpPerHour": 45000,
     "wikiIronmanSource": "https://oldschool.runescape.wiki/w/Ironman_Guide/Runecraft"
   },
-  "hunter": {
-    "method": "Maniacal monkeys",
-    "minLevel": 60,
-    "xpPerHour": 85000
-  },
+  "hunter": [
+    {
+      "method": "Maniacal monkeys",
+      "minLevel": 60,
+      "xpPerHour": 85000,
+      "requirements": "Access to Kruk's Dungeon during Monkey Madness II; bananas or suitable banana supply.",
+      "notes": "Relaxed single-trap training."
+    },
+    {
+      "method": "Herbiboar",
+      "minLevel": 80,
+      "minOtherLevels": {
+        "herblore": 31
+      },
+      "xpPerHour": 100000,
+      "wikiXpPerHour": [
+        115000,
+        130000
+      ],
+      "wikiSource": "https://oldschool.runescape.wiki/w/Ironman_Guide/Hunter",
+      "requirements": "Access to Fossil Island, 31 Herblore. Herb sack, high Agility and stamina potions useful.",
+      "notes": "Relaxed tracking; banks herbs and may yield fossils. Bonus Herblore and Prayer XP are not deducted from other goals."
+    }
+  ],
   "herblore": [
     {
       "method": "Super strength potions",
