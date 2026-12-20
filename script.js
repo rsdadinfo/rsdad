@@ -21,7 +21,7 @@ function show(p,rates){
   const stat=skills[s]??(s==="runecrafting"?skills.runecraft:undefined),xp=stat?.experience,level=stat?.level;
   const valid=Number.isFinite(xp)&&xp>=0;
   const current=valid?levelForXP(xp):null;
-  const target=current===null?null:Math.min(99,current+1);
+  const target=current===null?null:99;
   const left=valid?Math.max(0,LEVEL_XP[target]-xp):null;
   const all=Array.isArray(rates[s])?rates[s]:rates[s]?[rates[s]]:[];
   const eligible=all.filter(m=>level>=m.minLevel&&Number.isFinite(m.xpPerHour)&&m.xpPerHour>0&&Object.entries(m.minOtherLevels||{}).every(([skill,min])=>skills[skill]?.level>=min));
