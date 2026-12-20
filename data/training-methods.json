@@ -547,7 +547,7 @@
   ],
   "sailing": [
     {
-      "method": "Shipwreck salvaging (crew only)",
+      "method": "Passive salvaging",
       "minLevel": 55,
       "xpPerHour": 7500,
       "rateTiers": [
@@ -572,15 +572,15 @@
           "xpPerHour": 35000
         }
       ],
-      "requirements": "Two crewmates, two hooks and onboard salvaging station (34 Construction).",
-      "notes": "Crew salvage; sort periodically. No crystal extractor bonus.",
+      "requirements": "55 Sailing, two crewmates, two hooks and onboard sorting station (34 Construction).",
+      "notes": "Let both crewmates salvage while you sort periodically. Lower attention and XP than active salvaging.",
       "wikiSource": "https://oldschool.runescape.wiki/w/Sailing_training",
       "minOtherLevels": {
         "construction": 34
       }
     },
     {
-      "method": "Shipwreck salvaging (self and crew)",
+      "method": "Active salvaging",
       "minLevel": 15,
       "xpPerHour": 1500,
       "rateTiers": [
@@ -617,8 +617,8 @@
           "xpPerHour": 70000
         }
       ],
-      "requirements": "Best available hooks; crewmate from 40, onboard sorting station from 42.",
-      "notes": "Salvage and sort at a relaxed pace. No crystal extractor bonus.",
+      "requirements": "Suitable salvaging hook; crewmate from level 40 and onboard sorting station from 42.",
+      "notes": "Operate a hook yourself, alongside a crewmate once unlocked. Continue this method beyond level 55 for higher XP.",
       "wikiSource": "https://oldschool.runescape.wiki/w/Sailing_training"
     },
     {
