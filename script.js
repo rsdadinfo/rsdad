@@ -76,10 +76,10 @@ window.addEventListener("scroll",e=>{if(!methodMenu.contains(e.target)&&e.target
 function show(p,rates){
  closeMethodTip();closeMethodMenu();
  const skills=p.latestSnapshot?.data?.skills;
- if(!skills)throw Error("No tracked XP snapshot. Update your profile on Wise Old Man first.");
+ if(!skills)throw Error("No XP snapshot available. Try again later.");
  $("name").textContent=p.displayName||p.username;
- $("account").textContent=(p.type||"Unknown account").replaceAll("_"," ")+" · Latest tracked profile";
- $("snapshot").textContent="Snapshot: "+new Date(p.latestSnapshot.createdAt).toLocaleString("en-GB");
+ $("account").textContent=(p.type||"Unknown account").replaceAll("_"," ")+" · Wise Old Man";
+ $("snapshot").textContent="Last checked: "+new Date(p.updatedAt||p.latestSnapshot.createdAt).toLocaleString("en-GB");
  const ttm=typeof p.ttm==="number"&&p.ttm>=0?p.ttm:null;
  $("ehp").textContent=ttm===null?"Unavailable":hours(ttm);
  const body=$("rows");body.replaceChildren();
@@ -185,15 +185,47 @@ function show(p,rates){
  recalculate();
  $("results").hidden=false;
 }
+// Avoid unnecessary updates of recently checked profiles, as requested by WOM.
+const REFRESH_AGE=60*60*1000;
+const hasSnapshot=p=>Boolean(p?.latestSnapshot?.data?.skills);
+const isRecent=p=>{const age=Date.now()-Date.parse(p?.updatedAt||p?.latestSnapshot?.createdAt);return hasSnapshot(p)&&age>=0&&age<REFRESH_AGE;};
+function womError(status){
+ if(status===404)return "Player not found in the Hiscores. Check the username.";
+ if(status===429)return "Wise Old Man is rate limiting requests. Try again later.";
+ if(status===403)return "Wise Old Man does not permit access to this profile.";
+ return "Wise Old Man or the Hiscores are temporarily unavailable.";
+}
+async function loadPlayer(name){
+ const url="https://api.wiseoldman.net/v2/players/"+encodeURIComponent(name);
+ const res=await fetch(url,{cache:"no-store"});
+ if(!res.ok&&res.status!==404)throw Error(womError(res.status));
+ const cached=res.ok?await res.json():null;
+ if(cached?.annotations?.some(a=>a.type==="opt_out"))throw Error(womError(403));
+ if(isRecent(cached))return {player:cached,warning:""};
+ $("status").textContent="Checking the OSRS Hiscores through Wise Old Man…";
+ try{
+  const update=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json"}});
+  if(update.status===403) return {blocked:true};
+  if(!update.ok)throw Error(womError(update.status));
+  const player=await update.json();
+  if(player?.annotations?.some(a=>a.type==="opt_out"))return {blocked:true};
+  if(!hasSnapshot(player))throw Error("No XP snapshot returned.");
+  return {player,warning:""};
+ }catch(err){
+  if(hasSnapshot(cached))return {player:cached,warning:"Could not refresh stats. Showing the last saved profile; check the date below."};
+  throw err;
+ }
+}
 $("lookup").addEventListener("submit",async e=>{
  e.preventDefault();const name=$("username").value.trim();if(!name)return;
- const button=e.currentTarget.querySelector("button");button.disabled=true;$("results").hidden=true;$("status").textContent="Looking up player…";
+ const button=e.currentTarget.querySelector("button");if(button.disabled)return;
+ button.disabled=true;$("results").hidden=true;$("status").textContent="Looking up player…";
  try{
- const [res,config]=await Promise.all([fetch("https://api.wiseoldman.net/v2/players/"+encodeURIComponent(name)),fetch("data/training-methods.json",{cache:"no-cache"})]);
- if(res.status===404)throw Error("Player not found. Track the account on Wise Old Man first.");
- if(res.status===429)throw Error("Wise Old Man rate limit reached. Try again later.");
- if(!res.ok||!config.ok)throw Error("Unable to load player or training rates.");
- show(await res.json(),await config.json());$("status").textContent="";
- }catch(err){$("status").textContent=err.message+" You can update your profile at wiseoldman.net.";}
+  const config=await fetch("data/training-methods.json",{cache:"no-cache"});
+  if(!config.ok)throw Error("Unable to load training rates.");
+  const {player,warning,blocked}=await loadPlayer(name);
+  if(blocked)throw Error(womError(403));
+  show(player,await config.json());$("status").textContent=warning;
+ }catch(err){$("status").textContent=err.message;}
  finally{button.disabled=false;}
 });
