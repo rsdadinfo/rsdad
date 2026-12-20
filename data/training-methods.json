@@ -110,5 +110,11 @@
     "xpPerHour": 100000,
     "wikiXpPerHour": 122500,
     "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Crafting_training"
+  },
+  "sailing": {
+    "method": "Sailing (provisional blanket rate)",
+    "minLevel": 1,
+    "xpPerHour": 30000,
+    "notes": "Temporary estimate across all levels; not a verified method or level-specific rate."
   }
 }
