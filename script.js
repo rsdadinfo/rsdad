@@ -127,7 +127,7 @@ function show(p,rates){
    const updateDetail=()=>{
     if(activeInfo===info)closeMethodTip();
     const selected=choices[entry.choice],m=selected?.method;
-    description=m?[selected.locked?"Locked — requires "+selected.unmet.join(", ")+". This rate is a preview only.":"",m.requirements,m.notes].filter(Boolean).join(" "):"";
+    description=m?[selected.locked?"Locked — requires "+selected.unmet.join(", ")+". Estimate assumes this rate throughout and excludes the extra time needed to unlock it.":"",m.requirements,m.notes].filter(Boolean).join(" "):"";
     info.hidden=!description;info.setAttribute("aria-label",m?"Information about "+m.method:"Method information");
    };
    info.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse"&&description&&!(activeInfo===info&&tipPinned))openMethodTip(info,description);});
@@ -150,7 +150,7 @@ function show(p,rates){
   body.append(tr);
  }
  function recalculate(){
-  let total=0,missing=[],covered=0,goals=0,goalXP=0;
+  let total=0,missing=[],planned=[],covered=0,goals=0,goalXP=0;
   const allMax=selections.every(e=>e.target===99);
   for(const entry of selections){
    const {s,xp,current,target,choices,choice,xpCell,rateCell,timeCell}=entry;
@@ -160,21 +160,23 @@ function show(p,rates){
    const selected=choices[choice],m=selected?.method;
    rateCell.textContent=current===99||!m||m.passive?"—":fmt(m.xpPerHour);
    rateCell.classList.toggle("locked-rate",Boolean(selected?.locked));
+   timeCell.classList.toggle("locked-rate",Boolean(selected?.locked&&left>0));
    if(left===0){timeCell.textContent="0h";continue;}
    goals++;goalXP+=left;
-   if(!m||selected.locked){missing.push(label(s));timeCell.textContent=selected?.locked?"Locked":"—";continue;}
+   if(!m){missing.push(label(s));timeCell.textContent="—";continue;}
+   if(selected.locked)planned.push(label(s));
    if(m.passive){covered++;timeCell.textContent="0h (passive)";continue;}
    const h=left/m.xpPerHour;total+=h;covered++;timeCell.textContent=hours(h);
   }
   $("goal-summary").textContent=(allMax?"Max all":selections.every(e=>e.current===null||e.target===Math.min(99,e.current+1))?"Next level goals":"Custom goals")+" · "+fmt(goalXP)+" known XP remaining";
-  $("dhp").textContent=covered||!missing.length?hours(total)+(missing.length?"*":""):"—";
-  $("coverage").textContent=missing.length?"Partial estimate · "+covered+" goals covered":goals?goals+" skill goals":"All selected goals reached";
+  $("dhp").textContent=covered||!missing.length?hours(total)+(missing.length||planned.length?"*":""):"—";
+  $("coverage").textContent=missing.length?"Partial estimate · "+covered+" goals covered":goals?goals+" skill goals"+(planned.length?" · Includes locked methods":""):"All selected goals reached";
   const maxPlan=selections.every(e=>e.current===null||e.target===99);
-  $("tax").textContent=!maxPlan||missing.length||ttm===null||ttm===0?"—":((total/ttm-1)*100).toFixed(0)+"%";
-  $("tax-note").textContent=!maxPlan?"Select Max all (99) to compare":missing.length?"Awaiting estimates for: "+missing.join(", "):ttm===null?"Wise Old Man time to max unavailable":ttm===0?"Already maxed — no comparison needed":"Extra time vs efficient maxing";
+  $("tax").textContent=!maxPlan||missing.length||ttm===null||ttm===0?"—":((total/ttm-1)*100).toFixed(0)+"%"+(planned.length?"*":"");
+  $("tax-note").textContent=!maxPlan?"Select Max all (99) to compare":missing.length?"Awaiting estimates for: "+missing.join(", "):ttm===null?"Wise Old Man time to max unavailable":ttm===0?"Already maxed — no comparison needed":"Extra time vs efficient maxing"+(planned.length?" · Planned methods":"");
   const assumedSkills=selections.filter(e=>e.assumed).map(e=>label(e.s));
   const passiveGoal=selections.some(e=>e.choices[e.choice]?.method.passive&&!e.choices[e.choice]?.locked&&e.xp<LEVEL_XP[e.target]);
-  $("notice").textContent=(missing.length?"*Partial total only. No estimate for: "+missing.join(", ")+".":"All selected goals covered. Rates are provisional; estimates assume current methods and rates throughout.")+(assumedSkills.length?" XP assumed for: "+assumedSkills.join(", ")+". Missing XP defaults to level 1 (0 XP), or the minimum XP for a reported level.":"")+(passiveGoal?" Hitpoints assumes zero extra hours through combat; check that your other goals provide enough XP.":"");
+  $("notice").textContent=(missing.length?"*Partial total only. No estimate for: "+missing.join(", ")+".":"All selected goals covered. Rates are provisional; estimates assume selected methods and rates throughout.")+(planned.length?" *Includes locked methods: "+planned.join(", ")+". Assumes the selected XP rate throughout; extra time to unlock these methods is not included.":"")+(assumedSkills.length?" XP assumed for: "+assumedSkills.join(", ")+". Missing XP defaults to level 1 (0 XP), or the minimum XP for a reported level.":"")+(passiveGoal?" Hitpoints assumes zero extra hours through combat; check that your other goals provide enough XP.":"");
  }
  function setTargets(maxAll){
   for(const e of selections){if(e.current===null)continue;e.target=maxAll?99:Math.min(99,e.current+1);if(e.input)e.input.value=String(e.target);}
