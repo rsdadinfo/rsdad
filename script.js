@@ -227,7 +227,7 @@ function show(p,rates){
    if(m.passive){covered++;timeCell.textContent="0h (passive)";continue;}
    const h=trainingHours(xp,target,m);total+=h;covered++;timeCell.textContent=hours(h);
   }
-  $("goal-summary").textContent=(allMax?"Max all":selections.every(e=>e.current===null||e.target===Math.min(99,e.current+1))?"Next level goals":"Custom goals")+" · "+fmt(goalXP)+" known XP remaining";
+  $("goal-summary").textContent=(allMax?"Max all":selections.every(e=>e.current===null||e.target===e.current)?"Current levels":selections.every(e=>e.current===null||e.target===Math.min(99,e.current+1))?"Next level goals":"Custom goals")+" · "+fmt(goalXP)+" known XP remaining";
   $("dhp").textContent=covered||!missing.length?hours(total)+(missing.length||planned.length?"*":""):"—";
   $("coverage").textContent=missing.length?"Partial estimate · "+covered+" goals covered":goals?goals+" skill goals"+(planned.length?" · Includes locked methods":""):"All selected goals reached";
   const maxPlan=selections.every(e=>e.current===null||e.target===99);
@@ -245,12 +245,13 @@ function show(p,rates){
   const passiveGoal=selections.some(e=>e.choices[e.choice]?.method.passive&&!e.choices[e.choice]?.locked&&e.xp<LEVEL_XP[e.target]);
   $("notice").textContent=(missing.length?"*Partial total only. No estimate for: "+missing.join(", ")+".":"All selected goals covered. Rates are provisional and account for faster training at higher levels where applicable (e.g. ZMI and shipwreck salvaging).")+(planned.length?" *Includes locked methods: "+planned.join(", ")+". Pre-unlock XP uses the first available rate; extra time to unlock these methods is not included.":"")+(assumedSkills.length?" XP assumed for: "+assumedSkills.join(", ")+". Missing XP defaults to level 1 (0 XP), or the minimum XP for a reported level.":"")+(passiveGoal?" Hitpoints assumes zero extra hours through combat; check that your other goals provide enough XP.":"");
  }
- function setTargets(maxAll){
-  for(const e of selections){if(e.current===null)continue;e.target=maxAll?99:Math.min(99,e.current+1);if(e.input)e.input.value=String(e.target);}
+ function setTargets(mode){
+  for(const e of selections){if(e.current===null)continue;e.target=mode==="max"?99:mode==="current"?e.current:Math.min(99,e.current+1);if(e.input)e.input.value=String(e.target);}
   recalculate();
  }
- $("next-goals").onclick=()=>setTargets(false);
- $("max-goals").onclick=()=>setTargets(true);
+ $("next-goals").onclick=()=>setTargets("next");
+ $("max-goals").onclick=()=>setTargets("max");
+ $("current-goals").onclick=()=>setTargets("current");
  $("weekly-hours").oninput=recalculate;
  recalculate();
  $("results").hidden=false;
