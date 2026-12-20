@@ -56,7 +56,7 @@
       }
     },
     {
-      "method": "Ourania Altar (ZMI)",
+      "method": "Ourania Altar (pure essence)",
       "minLevel": 1,
       "xpPerHour": 15000,
       "requirements": "Banked pure essence, suitable pouches and bank payment runes; Lunar spellbook and Ourania Teleport helpful.",
@@ -92,6 +92,47 @@
           "xpPerHour": 50000
         }
       ]
+    },
+    {
+      "method": "Ourania Altar (daeyalt essence)",
+      "minLevel": 1,
+      "xpPerHour": 22500,
+      "requirements": "Banked daeyalt essence, 60 Mining and completion of Sins of the Father; suitable pouches and bank payment runes. Lunar spellbook and Ourania Teleport helpful.",
+      "notes": "Same relaxed ZMI pace as pure essence, with the 50% daeyalt XP bonus applied multiplicatively. Mining and exchanging daeyalt shards are excluded; assumes essence is already banked. No tick manipulation.",
+      "wikiSource": "https://oldschool.runescape.wiki/w/Ourania_Altar",
+      "rateTiers": [
+        {
+          "minLevel": 1,
+          "xpPerHour": 22500
+        },
+        {
+          "minLevel": 20,
+          "xpPerHour": 30000
+        },
+        {
+          "minLevel": 40,
+          "xpPerHour": 42000
+        },
+        {
+          "minLevel": 60,
+          "xpPerHour": 52500
+        },
+        {
+          "minLevel": 75,
+          "xpPerHour": 60000
+        },
+        {
+          "minLevel": 85,
+          "xpPerHour": 67500
+        },
+        {
+          "minLevel": 90,
+          "xpPerHour": 75000
+        }
+      ],
+      "minOtherLevels": {
+        "mining": 60
+      }
     }
   ],
   "hunter": [
@@ -615,14 +656,6 @@
       "method": "Cutting maple longbows (u)",
       "minLevel": 55,
       "xpPerHour": 75000,
-      "wikiSource": "https://oldschool.runescape.wiki/w/Fletching_training",
-      "requirements": "Banked logs and a knife.",
-      "notes": "Longbow rates assume roughly 1,300 unstrung bows/hour; shields have a separate provisional estimate. No stringing included."
-    },
-    {
-      "method": "Cutting redwood shields",
-      "minLevel": 92,
-      "xpPerHour": 140000,
       "wikiSource": "https://oldschool.runescape.wiki/w/Fletching_training",
       "requirements": "Banked logs and a knife.",
       "notes": "Longbow rates assume roughly 1,300 unstrung bows/hour; shields have a separate provisional estimate. No stringing included."
