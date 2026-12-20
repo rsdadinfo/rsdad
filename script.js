@@ -61,7 +61,7 @@ window.addEventListener("scroll",closeMethodTip,true);
 
 
 // Column headings share the method information bubble.
-for(const [id,description] of [["target-heading","Targets start at 99. Choose any level from your current level to 99. Set it to your current level to skip the skill."],["rate-heading","Starting XP rate. A + means faster rates apply before your target. Dad Hours include those increases. Locked methods start at their unlock rate."],["hours-heading","Estimated hours to your target using your selected method, including faster rates as you level up. Locked methods assume the first available rate before unlocking."]]){
+for(const [id,description] of [["target-heading","Targets start at 99. Choose any level from your current level to 99. Set it to your current level to skip the skill."],["rate-heading","Starting XP rate. Hover or tap the + for future rate information. Dad Hours include those increases. Locked methods start at their unlock rate."],["hours-heading","Estimated hours to your target using your selected method, including faster rates as you level up. Locked methods assume the first available rate before unlocking."]]){
  const heading=$(id);
  heading.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse"&&!(activeInfo===heading&&tipPinned))openMethodTip(heading,description);});
  heading.addEventListener("pointerleave",()=>{if(activeInfo===heading&&!tipPinned&&!heading.matches(":focus-visible"))closeMethodTip();});
@@ -144,7 +144,28 @@ function show(p,rates){
   for(const v of [label(s),current??"—",valid?fmt(xp)+(assumed?" (assumed)":""):"—"])cell(v);
   const targetCell=cell(""),xpCell=cell(left===null?"—":fmt(left));
   const methodCell=cell(""),rateCell=cell("—"),timeCell=cell("—");
-  const entry={s,xp,current,target,assumed,choices,choice:defaultChoice,xpCell,rateCell,timeCell,input:null};selections.push(entry);
+  const rateWrap=document.createElement("span");rateWrap.className="rate-wrap";
+  const rateValue=document.createElement("span");rateValue.textContent="—";
+  const ratePlus=document.createElement("button");ratePlus.type="button";ratePlus.className="rate-plus";ratePlus.textContent="+";ratePlus.hidden=true;
+  ratePlus.setAttribute("aria-label",label(s)+" — future XP rate increases");ratePlus.setAttribute("aria-expanded","false");
+  let rateDescription="";
+  ratePlus.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse"&&rateDescription&&!(activeInfo===ratePlus&&tipPinned))openMethodTip(ratePlus,rateDescription);});
+  ratePlus.addEventListener("pointerleave",()=>{if(activeInfo===ratePlus&&!tipPinned&&!ratePlus.matches(":focus-visible"))closeMethodTip();});
+  ratePlus.addEventListener("focus",()=>{if(rateDescription&&ratePlus.matches(":focus-visible"))openMethodTip(ratePlus,rateDescription);});
+  ratePlus.addEventListener("blur",()=>{if(activeInfo===ratePlus)closeMethodTip();});
+  ratePlus.addEventListener("click",()=>{if(activeInfo===ratePlus&&tipPinned)closeMethodTip();else if(rateDescription)openMethodTip(ratePlus,rateDescription,true);});
+  rateWrap.append(rateValue,ratePlus);rateCell.replaceChildren(rateWrap);
+  const updateRate=(target,m)=>{
+   if(activeInfo===ratePlus)closeMethodTip();
+   const value=current===99||!m||m.passive?"—":startingRateLabel(xp,target,m);
+   const increasing=value.endsWith("+");rateValue.textContent=increasing?value.slice(0,-1):value;
+   ratePlus.hidden=!increasing;rateDescription="";
+   if(increasing){
+    const next=(m.rateTiers||[]).find(t=>t.minLevel>Math.max(current,m.minLevel)&&t.minLevel<target&&t.xpPerHour>m.xpPerHour);
+    rateDescription="XP/h increases as you level up. Dad Hours already include the higher rates."+(next?" Next: level "+next.minLevel+" — "+fmt(next.xpPerHour)+" XP/h.":"");
+   }
+  };
+  const entry={s,xp,current,target,assumed,choices,choice:defaultChoice,xpCell,rateCell,timeCell,input:null,updateRate};selections.push(entry);
   if(current!==null&&current<99){
    const input=document.createElement("input");input.type="number";input.min=String(current);input.max="99";input.step="1";input.value=String(target);input.className="goal-input";input.setAttribute("aria-label",label(s)+" target level");
    entry.input=input;targetCell.append(input);
@@ -161,7 +182,7 @@ function show(p,rates){
    const updateDetail=()=>{
     if(activeInfo===info)closeMethodTip();
     const selected=choices[entry.choice],m=selected?.method;
-    description=m?[selected.locked?"Locked — requires "+selected.unmet.join(", ")+". Pre-unlock XP uses the first available rate; extra unlock time is excluded.":"",m.requirements,m.notes,m.rateTiers?.length?"A + after XP/h indicates faster rates before your target.":""].filter(Boolean).join(" "):"";
+    description=m?[selected.locked?"Locked — requires "+selected.unmet.join(", ")+". Pre-unlock XP uses the first available rate; extra unlock time is excluded.":"",m.requirements,m.notes,m.rateTiers?.length?"Hover or tap + beside XP/h for future rate information.":""].filter(Boolean).join(" "):"";
     info.hidden=!description;info.setAttribute("aria-label",m?"Information about "+m.method:"Method information");
    };
    info.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse"&&description&&!(activeInfo===info&&tipPinned))openMethodTip(info,description);});
@@ -196,7 +217,7 @@ function show(p,rates){
    const left=Math.max(0,LEVEL_XP[target]-xp);
    xpCell.textContent=fmt(left);
    const selected=choices[choice],m=selected?.method;
-   rateCell.textContent=current===99||!m||m.passive?"—":startingRateLabel(xp,target,m);
+   entry.updateRate(target,m);
    rateCell.classList.toggle("locked-rate",Boolean(selected?.locked));
    timeCell.classList.toggle("locked-rate",Boolean(selected?.locked&&left>0));
    if(left===0){timeCell.textContent="0h";continue;}

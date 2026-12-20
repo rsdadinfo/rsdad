@@ -161,3 +161,9 @@ footer{font-size:12px}
  #results #goal-summary{flex-basis:100%;font-size:12px}
  #results .goal-button{padding:6px 10px}
 }
+
+/* Hoverable plus, matching heading help without adding a separate icon. */
+#results .rate-wrap{display:inline-flex;align-items:baseline;justify-content:flex-end;gap:1px;white-space:nowrap;font-variant-numeric:tabular-nums}
+#results .rate-plus{display:inline-block;padding:0 1px;background:transparent;color:inherit;border:0;border-radius:0;font:inherit;cursor:help;text-decoration:underline dotted;text-decoration-color:#806b35;text-underline-offset:3px;text-decoration-thickness:1px}
+#results .rate-plus:hover,#results .rate-plus:focus-visible,#results .rate-plus[aria-expanded=true]{color:var(--gold);text-decoration-color:var(--gold)}
+@media(max-width:1147px){#results .rate-plus{padding:3px 6px}}
