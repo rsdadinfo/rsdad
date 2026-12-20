@@ -1156,8 +1156,8 @@
           ]
         }
       ],
-      "requirements": "Banked best unlocked saplings and protection payments, relevant quest and patch access, and suitable teleports.",
-      "notes": "Level-dependent estimate using the highest XP regular, fruit and hardwood trees unlocked at your current Farming level, plus calquat, celastrus and redwood when unlocked. Assumes one daily regular/fruit/special run, approximately two minutes per patch, including travel, banking and interruptions, with hardwood and redwood growth cycles averaged over several days. Assumes access to six regular and six fruit patches (seven at Farming Guild unlocks), four hardwood and two calquat patches; excludes Sailing-specific patches, crystal and spirit trees. Active play time only; no growth time, seed gathering, sapling preparation or failed crops. Rates rounded down to 1,000 XP/h. This is an effective XP rate per active hour, not XP obtainable in one continuous hour. Actual runs depend on patch and teleport unlocks.",
+      "requirements": "Banked saplings and access to tree patches.",
+      "notes": "Best trees for your level, including fruit, hardwood and special trees. Allows 2 minutes per patch. Active play time only; excludes growth and preparation.",
       "wikiSource": "https://oldschool.runescape.wiki/w/Farming_training"
     }
   ],
