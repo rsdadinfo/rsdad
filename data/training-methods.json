@@ -40,5 +40,36 @@
     "method": "Automatic bone offering (banked dragon bones at altar)",
     "minLevel": 1,
     "xpPerHour": 200000
+  },
+  "mining": {
+    "method": "Shooting stars (dragon pickaxe)",
+    "minLevel": 90,
+    "xpPerHour": 25000,
+    "wikiXpPerHour": 30000,
+    "wikiSource": "https://oldschool.runescape.wiki/w/Shooting_Stars"
+  },
+  "woodcutting": {
+    "method": "Redwood trees",
+    "minLevel": 90,
+    "xpPerHour": 60000,
+    "wikiXpPerHour": [
+      70000,
+      85000
+    ],
+    "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Woodcutting_training"
+  },
+  "fishing": {
+    "method": "Karambwans (fish barrel)",
+    "minLevel": 85,
+    "xpPerHour": 35000,
+    "wikiXpPerHour": 46000,
+    "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Fishing_training"
+  },
+  "crafting": {
+    "method": "Empty light orbs (banked molten glass)",
+    "minLevel": 87,
+    "xpPerHour": 100000,
+    "wikiXpPerHour": 122500,
+    "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Crafting_training"
   }
 }
