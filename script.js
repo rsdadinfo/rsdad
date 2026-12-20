@@ -77,8 +77,9 @@ function show(p,rates){
   $("goal-summary").textContent=(allMax?"Max all":selections.every(e=>e.current===null||e.target===Math.min(99,e.current+1))?"Next level goals":"Custom goals")+" · "+fmt(goalXP)+" known XP remaining";
   $("dhp").textContent=covered||!missing.length?hours(total)+(missing.length?"*":""):"—";
   $("coverage").textContent=missing.length?"Partial estimate · "+covered+" goals covered":goals?goals+" skill goals":"All selected goals reached";
-  $("tax").textContent=!allMax||missing.length||ttm===null||ttm===0?"—":((total/ttm-1)*100).toFixed(0)+"%";
-  $("tax-note").textContent=allMax?"Extra time vs efficient maxing":"Available for a complete max-all plan";
+  const maxPlan=selections.every(e=>e.current===null||e.target===99);
+  $("tax").textContent=!maxPlan||missing.length||ttm===null||ttm===0?"—":((total/ttm-1)*100).toFixed(0)+"%";
+  $("tax-note").textContent=!maxPlan?"Select Max all (99) to compare":missing.length?"Awaiting estimates for: "+missing.join(", "):ttm===null?"Wise Old Man time to max unavailable":ttm===0?"Already maxed — no comparison needed":"Extra time vs efficient maxing";
   $("notice").textContent=missing.length?"*Partial total only. No estimate for: "+missing.join(", ")+".":"All selected goals covered. Rates are provisional; estimates assume current methods throughout.";
  }
  function setTargets(maxAll){
