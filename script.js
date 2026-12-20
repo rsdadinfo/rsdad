@@ -87,7 +87,7 @@ function show(p,rates){
    const updateDetail=()=>{
     if(activeInfo===info)closeMethodTip();
     const selected=choices[entry.choice],m=selected?.method;
-    description=m?[selected.locked?"Locked — requires "+selected.unmet.join(", ")+". This rate is a preview only.",m.requirements,m.notes].filter(Boolean).join(" "):"";
+    description=m?[selected.locked?"Locked — requires "+selected.unmet.join(", ")+". This rate is a preview only.":"",m.requirements,m.notes].filter(Boolean).join(" "):"";
     info.hidden=!description;info.setAttribute("aria-label",m?"Information about "+m.method:"Method information");
    };
    info.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse"&&description&&!(activeInfo===info&&tipPinned))openMethodTip(info,description);});
