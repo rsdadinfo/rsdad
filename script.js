@@ -55,7 +55,7 @@ function show(p,rates){
   const target=current===null?null:99;
   const left=valid?Math.max(0,LEVEL_XP[target]-xp):null;
   const all=Array.isArray(rates[s])?rates[s]:rates[s]?[rates[s]]:[];
-  const eligible=all.filter(m=>level>=m.minLevel&&Number.isFinite(m.xpPerHour)&&m.xpPerHour>0&&Object.entries(m.minOtherLevels||{}).every(([skill,min])=>skills[skill]?.level>=min));
+  const eligible=all.filter(m=>level>=m.minLevel&&(m.passive===true||(Number.isFinite(m.xpPerHour)&&m.xpPerHour>0))&&Object.entries(m.minOtherLevels||{}).every(([skill,min])=>skills[skill]?.level>=min));
   const tr=document.createElement("tr");if(current===99)tr.className="complete";
   const cell=value=>{const td=document.createElement("td");td.textContent=value;tr.append(td);return td;};
   for(const v of [label(s),current??"—",valid?fmt(xp)+(assumed?" (assumed)":""):"—"])cell(v);
@@ -105,10 +105,11 @@ function show(p,rates){
    const left=Math.max(0,LEVEL_XP[target]-xp);
    xpCell.textContent=fmt(left);
    const m=eligible[choice];
-   rateCell.textContent=current===99||!m?"—":fmt(m.xpPerHour);
+   rateCell.textContent=current===99||!m||m.passive?"—":fmt(m.xpPerHour);
    if(left===0){timeCell.textContent="0h";continue;}
    goals++;goalXP+=left;
    if(!m){missing.push(label(s));timeCell.textContent="—";continue;}
+   if(m.passive){covered++;timeCell.textContent="0h (passive)";continue;}
    const h=left/m.xpPerHour;total+=h;covered++;timeCell.textContent=hours(h);
   }
   $("goal-summary").textContent=(allMax?"Max all":selections.every(e=>e.current===null||e.target===Math.min(99,e.current+1))?"Next level goals":"Custom goals")+" · "+fmt(goalXP)+" known XP remaining";
@@ -118,7 +119,8 @@ function show(p,rates){
   $("tax").textContent=!maxPlan||missing.length||ttm===null||ttm===0?"—":((total/ttm-1)*100).toFixed(0)+"%";
   $("tax-note").textContent=!maxPlan?"Select Max all (99) to compare":missing.length?"Awaiting estimates for: "+missing.join(", "):ttm===null?"Wise Old Man time to max unavailable":ttm===0?"Already maxed — no comparison needed":"Extra time vs efficient maxing";
   const assumedSkills=selections.filter(e=>e.assumed).map(e=>label(e.s));
-  $("notice").textContent=(missing.length?"*Partial total only. No estimate for: "+missing.join(", ")+".":"All selected goals covered. Rates are provisional; estimates assume current methods throughout.")+(assumedSkills.length?" XP assumed for: "+assumedSkills.join(", ")+". Missing XP defaults to level 1 (0 XP), or the minimum XP for a reported level.":"");
+  const passiveGoal=selections.some(e=>e.eligible[e.choice]?.passive&&e.xp<LEVEL_XP[e.target]);
+  $("notice").textContent=(missing.length?"*Partial total only. No estimate for: "+missing.join(", ")+".":"All selected goals covered. Rates are provisional; estimates assume current methods throughout.")+(assumedSkills.length?" XP assumed for: "+assumedSkills.join(", ")+". Missing XP defaults to level 1 (0 XP), or the minimum XP for a reported level.":"")+(passiveGoal?" Hitpoints assumes zero extra hours through combat; check that your other goals provide enough XP.":"");
  }
  function setTargets(maxAll){
   for(const e of selections){if(e.current===null)continue;e.target=maxAll?99:Math.min(99,e.current+1);if(e.input)e.input.value=String(e.target);}
