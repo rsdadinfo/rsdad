@@ -24,54 +24,6 @@
       "minLevel": 90,
       "xpPerHour": 55000,
       "notes": "Relaxed rooftop laps; marks of grace can be exchanged for amylase."
-    },
-    {
-      "method": "Seers’ Village rooftops",
-      "minLevel": 60,
-      "xpPerHour": 35000,
-      "requirements": "Access to course.",
-      "notes": "Provisional relaxed estimate; actual rates depend on level, equipment and attention. Repeated laps; not truly AFK.",
-      "wikiSource": "https://oldschool.runescape.wiki/w/Agility_training"
-    },
-    {
-      "method": "Falador rooftops",
-      "minLevel": 50,
-      "xpPerHour": 22000,
-      "requirements": "Access to course.",
-      "notes": "Provisional relaxed estimate; actual rates depend on level, equipment and attention. Repeated laps; not truly AFK.",
-      "wikiSource": "https://oldschool.runescape.wiki/w/Agility_training"
-    },
-    {
-      "method": "Canifis rooftops",
-      "minLevel": 40,
-      "xpPerHour": 14000,
-      "requirements": "Priest in Peril.",
-      "notes": "Provisional relaxed estimate; actual rates depend on level, equipment and attention. Repeated laps; not truly AFK.",
-      "wikiSource": "https://oldschool.runescape.wiki/w/Agility_training"
-    },
-    {
-      "method": "Varrock rooftops",
-      "minLevel": 30,
-      "xpPerHour": 10000,
-      "requirements": "Access to course.",
-      "notes": "Provisional relaxed estimate; actual rates depend on level, equipment and attention. Repeated laps; not truly AFK.",
-      "wikiSource": "https://oldschool.runescape.wiki/w/Agility_training"
-    },
-    {
-      "method": "Draynor rooftops",
-      "minLevel": 10,
-      "xpPerHour": 6000,
-      "requirements": "Access to course.",
-      "notes": "Provisional relaxed estimate; actual rates depend on level, equipment and attention. Repeated laps; not truly AFK.",
-      "wikiSource": "https://oldschool.runescape.wiki/w/Agility_training"
-    },
-    {
-      "method": "Gnome Stronghold course",
-      "minLevel": 1,
-      "xpPerHour": 5000,
-      "requirements": "Access to course.",
-      "notes": "Provisional relaxed estimate; actual rates depend on level, equipment and attention. Repeated laps; not truly AFK.",
-      "wikiSource": "https://oldschool.runescape.wiki/w/Agility_training"
     }
   ],
   "runecrafting": [
@@ -166,60 +118,29 @@
       "notes": "Relaxed tracking; banks herbs and may yield fossils. Bonus Herblore and Prayer XP are not deducted from other goals."
     },
     {
-      "method": "Birdhouse runs",
-      "minLevel": 5,
-      "xpPerHour": 5600,
-      "requirements": "Bone Voyage; logs, clockworks, seeds and at least 5 Crafting.",
-      "notes": "Active playing time only, approximately 3 minutes per run; waiting time excluded. Tier estimate assumes appropriate birdhouses and Crafting level.",
-      "wikiSource": "https://oldschool.runescape.wiki/w/Hunter_training",
-      "minOtherLevels": {
-        "crafting": 5
-      },
+      "method": "Hunter rumours",
+      "minLevel": 46,
+      "xpPerHour": 35000,
       "rateTiers": [
         {
-          "minLevel": 5,
-          "xpPerHour": 5600
+          "minLevel": 46,
+          "xpPerHour": 35000
         },
         {
-          "minLevel": 15,
-          "xpPerHour": 8400
+          "minLevel": 57,
+          "xpPerHour": 50000
         },
         {
-          "minLevel": 25,
-          "xpPerHour": 11200
+          "minLevel": 72,
+          "xpPerHour": 85000
         },
         {
-          "minLevel": 35,
-          "xpPerHour": 16800
-        },
-        {
-          "minLevel": 45,
-          "xpPerHour": 22400
-        },
-        {
-          "minLevel": 60,
-          "xpPerHour": 33600
-        },
-        {
-          "minLevel": 75,
-          "xpPerHour": 40800
-        },
-        {
-          "minLevel": 85,
-          "xpPerHour": 48000
-        },
-        {
-          "minLevel": 90,
-          "xpPerHour": 52000
+          "minLevel": 91,
+          "xpPerHour": 110000
         }
-      ]
-    },
-    {
-      "method": "Bird snaring",
-      "minLevel": 1,
-      "xpPerHour": 4000,
-      "requirements": "Bird snares and access to hunting area.",
-      "notes": "Early-level fallback, more active than birdhouse runs.",
+      ],
+      "requirements": "Access to the Hunter Guild in Varlamore; appropriate equipment and travel unlocks. Novice at 46, adept at 57, expert at 72, master at 91 Hunter.",
+      "notes": "Task-dependent provisional Dad rates, allowing travel, banking and variable tasks. No optimal block list assumed. More active than maniacal monkeys; reward supplies and passive XP are not deducted from other goals.",
       "wikiSource": "https://oldschool.runescape.wiki/w/Hunter_training"
     }
   ],
@@ -295,30 +216,6 @@
       "requirements": "Banked super energy potions and amylase crystals.",
       "notes": "Assumes super energy potions are already made. Stamina has its own conservative rate. Zahur in Nardah can clean herbs and make unfinished potions for 200 gp each per service (Desert Hard Diary for bulk noted herbs and unfinished potions). Wesley can crush applicable secondaries for 50 gp each. Preparation fees and time are not included.",
       "preparationSource": "https://oldschool.runescape.wiki/w/Nardah"
-    },
-    {
-      "method": "Energy potions",
-      "minLevel": 26,
-      "xpPerHour": 87500,
-      "requirements": "Banked unfinished potions and secondaries; Druidic Ritual.",
-      "notes": "Assumes 1,400 finished potions/hour. Zahur can prepare herbs and unfinished potions; NPC preparation and fees excluded.",
-      "wikiSource": "https://oldschool.runescape.wiki/w/Herblore_training"
-    },
-    {
-      "method": "Strength potions",
-      "minLevel": 12,
-      "xpPerHour": 70000,
-      "requirements": "Banked unfinished potions and secondaries; Druidic Ritual.",
-      "notes": "Assumes 1,400 finished potions/hour. Zahur can prepare herbs and unfinished potions; NPC preparation and fees excluded.",
-      "wikiSource": "https://oldschool.runescape.wiki/w/Herblore_training"
-    },
-    {
-      "method": "Attack potions",
-      "minLevel": 3,
-      "xpPerHour": 35000,
-      "requirements": "Banked unfinished potions and secondaries; Druidic Ritual.",
-      "notes": "Assumes 1,400 finished potions/hour. Zahur can prepare herbs and unfinished potions; NPC preparation and fees excluded.",
-      "wikiSource": "https://oldschool.runescape.wiki/w/Herblore_training"
     }
   ],
   "smithing": [
@@ -695,36 +592,6 @@
           "xpPerHour": 45000
         }
       ]
-    },
-    {
-      "method": "Fly fishing",
-      "minLevel": 20,
-      "xpPerHour": 20000,
-      "requirements": "Fly fishing rod and feathers.",
-      "notes": "Bank or drop trout and salmon; no tick manipulation.",
-      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Fishing_training",
-      "rateTiers": [
-        {
-          "minLevel": 20,
-          "xpPerHour": 12000
-        },
-        {
-          "minLevel": 30,
-          "xpPerHour": 20000
-        },
-        {
-          "minLevel": 50,
-          "xpPerHour": 27000
-        }
-      ]
-    },
-    {
-      "method": "Net fishing",
-      "minLevel": 1,
-      "xpPerHour": 3000,
-      "requirements": "Small fishing net.",
-      "notes": "Early-level fallback; bank or drop catches.",
-      "wikiSource": "https://oldschool.runescape.wiki/w/Fishing"
     }
   ],
   "crafting": [
@@ -912,30 +779,6 @@
       "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Cooking_training",
       "requirements": "Banked raw fish and a range or fire near a bank; cooking gauntlets where applicable. Karambwans require Tai Bwo Wannai Trio training to cook thoroughly.",
       "notes": "High-level estimates for automatic cooking; burning fish at lower levels reduces XP/hour."
-    },
-    {
-      "method": "Cooking salmon",
-      "minLevel": 25,
-      "xpPerHour": 112000,
-      "requirements": "Banked raw fish and range or fire.",
-      "notes": "Provisional rate; low-level burning can reduce XP. No tick manipulation.",
-      "wikiSource": "https://oldschool.runescape.wiki/w/Cooking_training"
-    },
-    {
-      "method": "Cooking trout",
-      "minLevel": 15,
-      "xpPerHour": 84000,
-      "requirements": "Banked raw fish and range or fire.",
-      "notes": "Provisional rate; low-level burning can reduce XP. No tick manipulation.",
-      "wikiSource": "https://oldschool.runescape.wiki/w/Cooking_training"
-    },
-    {
-      "method": "Cooking shrimp",
-      "minLevel": 1,
-      "xpPerHour": 35000,
-      "requirements": "Banked raw fish and range or fire.",
-      "notes": "Provisional rate; low-level burning can reduce XP. No tick manipulation.",
-      "wikiSource": "https://oldschool.runescape.wiki/w/Cooking_training"
     }
   ],
   "fletching": [
@@ -954,6 +797,14 @@
       "wikiSource": "https://oldschool.runescape.wiki/w/Fletching_training",
       "requirements": "Banked logs and a knife.",
       "notes": "Longbow rates assume roughly 1,300 unstrung bows/hour; shields have a separate provisional estimate. No stringing included."
+    },
+    {
+      "method": "Cutting yew shortbows (u)",
+      "minLevel": 65,
+      "xpPerHour": 93000,
+      "requirements": "Banked yew logs and knife.",
+      "notes": "Provisional estimate of 1,380 bows per hour at 67.5 XP each; no stringing or log gathering.",
+      "wikiSource": "https://oldschool.runescape.wiki/w/Fletching_training"
     },
     {
       "method": "Cutting maple longbows (u)",
@@ -994,14 +845,6 @@
       "wikiSource": "https://oldschool.runescape.wiki/w/Fletching_training",
       "requirements": "Banked logs and a knife.",
       "notes": "Longbow rates assume roughly 1,300 unstrung bows/hour; shields have a separate provisional estimate. No stringing included."
-    },
-    {
-      "method": "Arrow shafts",
-      "minLevel": 1,
-      "xpPerHour": 5000,
-      "requirements": "Banked regular logs and knife.",
-      "notes": "Early-level fallback; automatic cutting.",
-      "wikiSource": "https://oldschool.runescape.wiki/w/Fletching_training"
     }
   ],
   "slayer": [
@@ -1281,30 +1124,6 @@
       "requirements": "Suitable pickpocketing setup; diary and sustain useful; repeated clicking.",
       "notes": "Provisional high-level rates; actual XP depends on level and attention.",
       "wikiSource": "https://oldschool.runescape.wiki/w/Thieving_training"
-    },
-    {
-      "method": "Fruit stalls",
-      "minLevel": 25,
-      "xpPerHour": 25000,
-      "requirements": "Access to Hosidius fruit stalls.",
-      "notes": "Repeated clicking; relaxed pace, no tick manipulation.",
-      "wikiSource": "https://oldschool.runescape.wiki/w/Fruit_stall"
-    },
-    {
-      "method": "Cake stalls",
-      "minLevel": 5,
-      "xpPerHour": 8000,
-      "requirements": "Access to a cake stall.",
-      "notes": "Repeated clicking with banking or dropping.",
-      "wikiSource": "https://oldschool.runescape.wiki/w/Thieving"
-    },
-    {
-      "method": "Pickpocket men/women",
-      "minLevel": 1,
-      "xpPerHour": 3000,
-      "requirements": "Suitable food if needed.",
-      "notes": "Early-level fallback; repeated clicking.",
-      "wikiSource": "https://oldschool.runescape.wiki/w/Thieving"
     }
   ],
   "farming": [
@@ -1323,38 +1142,6 @@
       "requirements": "Banked saplings, protection or compost and patch teleports.",
       "notes": "Active playing time only; assumes roughly 100k or 150k XP per 15-minute run respectively. Growth and supply gathering time excluded.",
       "wikiSource": "https://oldschool.runescape.wiki/w/Farming_runs"
-    },
-    {
-      "method": "Tree runs (maple and pineapple)",
-      "minLevel": 51,
-      "xpPerHour": 180000,
-      "requirements": "Banked seeds or saplings, tools, compost and patch access.",
-      "notes": "Active playing time only; growth time excluded. Provisional route-dependent estimate.",
-      "wikiSource": "https://oldschool.runescape.wiki/w/Farming_training"
-    },
-    {
-      "method": "Tree runs (willow and apple)",
-      "minLevel": 30,
-      "xpPerHour": 60000,
-      "requirements": "Banked seeds or saplings, tools, compost and patch access.",
-      "notes": "Active playing time only; growth time excluded. Provisional route-dependent estimate.",
-      "wikiSource": "https://oldschool.runescape.wiki/w/Farming_training"
-    },
-    {
-      "method": "Tree runs (oak)",
-      "minLevel": 15,
-      "xpPerHour": 12000,
-      "requirements": "Banked seeds or saplings, tools, compost and patch access.",
-      "notes": "Active playing time only; growth time excluded. Provisional route-dependent estimate.",
-      "wikiSource": "https://oldschool.runescape.wiki/w/Farming_training"
-    },
-    {
-      "method": "Allotment runs",
-      "minLevel": 1,
-      "xpPerHour": 4000,
-      "requirements": "Banked seeds or saplings, tools, compost and patch access.",
-      "notes": "Active playing time only; growth time excluded. Provisional route-dependent estimate.",
-      "wikiSource": "https://oldschool.runescape.wiki/w/Farming_training"
     }
   ],
   "hitpoints": {
