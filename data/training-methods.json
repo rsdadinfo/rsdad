@@ -4,8 +4,8 @@
       "method": "Prison of Ræun",
       "minLevel": 65,
       "xpPerHour": 40000,
-      "requirements": "Completion of The Graveyard quest.",
-      "notes": "Low-intensity route. Reported benchmark approximately 47,000 XP/hour; Dad rate allows extra idle time. Quest access cannot be automatically checked.",
+      "requirements": "The Graveyard quest.",
+      "notes": "Low-intensity route.",
       "wikiSource": "https://oldschool.runescape.wiki/w/Prison_of_R%C3%A6un",
       "referenceSource": "https://www.osrsbestinslot.com/blog/osrs-prison-of-raeun-agility-guide/",
       "referenceXpPerHour": 47000
@@ -14,8 +14,8 @@
       "method": "Prifddinas agility course",
       "minLevel": 75,
       "xpPerHour": 55000,
-      "requirements": "Completion of Song of the Elves.",
-      "notes": "High-level estimate using portal shortcuts. Wiki benchmark about 65,000 XP/hour at level 90; no obstacle failures from level 91. Crystal shards are a secondary reward.",
+      "requirements": "Song of the Elves.",
+      "notes": "Includes portal shortcuts and crystal shards.",
       "wikiSource": "https://oldschool.runescape.wiki/w/Prifddinas_Agility_Course",
       "wikiXpPerHour": 65000
     },
@@ -23,7 +23,7 @@
       "method": "Ardougne rooftops",
       "minLevel": 90,
       "xpPerHour": 55000,
-      "notes": "Relaxed rooftop laps; marks of grace can be exchanged for amylase."
+      "notes": "Marks of grace for amylase."
     }
   ],
   "runecrafting": [
@@ -41,14 +41,16 @@
       "minOtherLevels": {
         "mining": 38,
         "crafting": 38
-      }
+      },
+      "requirements": "38 Mining and Crafting; dense essence mine access.",
+      "notes": "Includes mining, chiselling and walking."
     },
     {
       "method": "Zeah blood runes (Arceuus)",
       "minLevel": 77,
       "xpPerHour": 28000,
-      "requirements": "38 Mining, 38 Crafting, access to Arceuus dense essence mine.",
-      "notes": "Includes mining, chiselling and walking; no tick manipulation.",
+      "requirements": "38 Mining and Crafting; dense essence mine access.",
+      "notes": "Includes mining, chiselling and walking.",
       "wikiSource": "https://oldschool.runescape.wiki/w/Blood_Altar_(Kourend)",
       "minOtherLevels": {
         "mining": 38,
@@ -59,8 +61,8 @@
       "method": "Ourania Altar (pure essence)",
       "minLevel": 1,
       "xpPerHour": 15000,
-      "requirements": "Banked pure essence, suitable pouches and bank payment runes; Lunar spellbook and Ourania Teleport helpful.",
-      "notes": "Level-dependent Dad rate; assumes pure essence, no daeyalt bonus, no tick manipulation.",
+      "requirements": "Banked pure essence, pouches and bank payment runes.",
+      "notes": "Level-based rate; Ourania Teleport helpful.",
       "wikiSource": "https://oldschool.runescape.wiki/w/Ourania_Altar",
       "rateTiers": [
         {
@@ -97,8 +99,8 @@
       "method": "Ourania Altar (daeyalt essence)",
       "minLevel": 1,
       "xpPerHour": 22500,
-      "requirements": "Banked daeyalt essence, 60 Mining and completion of Sins of the Father; suitable pouches and bank payment runes. Lunar spellbook and Ourania Teleport helpful.",
-      "notes": "Same relaxed ZMI pace as pure essence, with the 50% daeyalt XP bonus applied multiplicatively. Mining and exchanging daeyalt shards are excluded; assumes essence is already banked. No tick manipulation.",
+      "requirements": "Sins of the Father, 60 Mining, banked daeyalt essence.",
+      "notes": "50% bonus over pure essence. Mining and shard exchange excluded; assumes pouches and banking.",
       "wikiSource": "https://oldschool.runescape.wiki/w/Ourania_Altar",
       "rateTiers": [
         {
@@ -140,8 +142,8 @@
       "method": "Maniacal monkeys",
       "minLevel": 60,
       "xpPerHour": 85000,
-      "requirements": "Access to Kruk's Dungeon during Monkey Madness II; bananas or suitable banana supply.",
-      "notes": "Relaxed single-trap training."
+      "requirements": "Monkey Madness II (Kruk's Dungeon).",
+      "notes": "Single-trap training with bananas."
     },
     {
       "method": "Herbiboar",
@@ -155,8 +157,8 @@
         130000
       ],
       "wikiSource": "https://oldschool.runescape.wiki/w/Ironman_Guide/Hunter",
-      "requirements": "Access to Fossil Island, 31 Herblore. Herb sack, high Agility and stamina potions useful.",
-      "notes": "Relaxed tracking; banks herbs and may yield fossils. Bonus Herblore and Prayer XP are not deducted from other goals."
+      "requirements": "Fossil Island, 31 Herblore.",
+      "notes": "Herbs and fossils are a bonus; stamina potions helpful."
     },
     {
       "method": "Hunter rumours",
@@ -180,8 +182,8 @@
           "xpPerHour": 110000
         }
       ],
-      "requirements": "Access to the Hunter Guild in Varlamore; appropriate equipment and travel unlocks. Novice at 46, adept at 57, expert at 72, master at 91 Hunter.",
-      "notes": "Task-dependent provisional Dad rates, allowing travel, banking and variable tasks. No optimal block list assumed. More active than maniacal monkeys; reward supplies and passive XP are not deducted from other goals.",
+      "requirements": "Varlamore Hunter Guild.",
+      "notes": "Rate scales by rumour tier. Includes travel and banking; no optimal block list assumed.",
       "wikiSource": "https://oldschool.runescape.wiki/w/Hunter_training"
     }
   ],
@@ -191,8 +193,8 @@
       "minLevel": 55,
       "xpPerHour": 175000,
       "wikiSource": "https://oldschool.runescape.wiki/w/Herblore_training",
-      "requirements": "Banked unfinished potions and prepared secondaries.",
-      "notes": "Assumes 1,400 finished potions/hour. Herb cleaning and unfinished potion preparation are excluded. Zahur in Nardah can clean herbs and make unfinished potions for 200 gp each per service (Desert Hard Diary for bulk noted herbs and unfinished potions). Wesley can crush applicable secondaries for 50 gp each. Preparation fees and time are not included.",
+      "requirements": "Banked unfinished potions and secondaries.",
+      "notes": "1,400 potions/h. Zahur cleans herbs and makes unfinished potions (Desert Hard for bulk); Wesley crushes secondaries. Prep excluded.",
       "preparationSource": "https://oldschool.runescape.wiki/w/Nardah"
     },
     {
@@ -200,8 +202,8 @@
       "minLevel": 38,
       "xpPerHour": 122500,
       "wikiSource": "https://oldschool.runescape.wiki/w/Herblore_training",
-      "requirements": "Banked unfinished potions and prepared secondaries.",
-      "notes": "Assumes 1,400 finished potions/hour. Herb cleaning and unfinished potion preparation are excluded. Zahur in Nardah can clean herbs and make unfinished potions for 200 gp each per service (Desert Hard Diary for bulk noted herbs and unfinished potions). Wesley can crush applicable secondaries for 50 gp each. Preparation fees and time are not included.",
+      "requirements": "Banked unfinished potions and secondaries.",
+      "notes": "1,400 potions/h. Zahur cleans herbs and makes unfinished potions (Desert Hard for bulk); Wesley crushes secondaries. Prep excluded.",
       "preparationSource": "https://oldschool.runescape.wiki/w/Nardah"
     },
     {
@@ -209,8 +211,8 @@
       "minLevel": 45,
       "xpPerHour": 140000,
       "wikiSource": "https://oldschool.runescape.wiki/w/Herblore_training",
-      "requirements": "Banked unfinished potions and prepared secondaries.",
-      "notes": "Assumes 1,400 finished potions/hour. Herb cleaning and unfinished potion preparation are excluded. Zahur in Nardah can clean herbs and make unfinished potions for 200 gp each per service (Desert Hard Diary for bulk noted herbs and unfinished potions). Wesley can crush applicable secondaries for 50 gp each. Preparation fees and time are not included.",
+      "requirements": "Banked unfinished potions and secondaries.",
+      "notes": "1,400 potions/h. Zahur cleans herbs and makes unfinished potions (Desert Hard for bulk); Wesley crushes secondaries. Prep excluded.",
       "preparationSource": "https://oldschool.runescape.wiki/w/Nardah"
     },
     {
@@ -218,8 +220,8 @@
       "minLevel": 52,
       "xpPerHour": 164500,
       "wikiSource": "https://oldschool.runescape.wiki/w/Herblore_training",
-      "requirements": "Banked unfinished potions and prepared secondaries.",
-      "notes": "Assumes 1,400 finished potions/hour. Herb cleaning and unfinished potion preparation are excluded. Zahur in Nardah can clean herbs and make unfinished potions for 200 gp each per service (Desert Hard Diary for bulk noted herbs and unfinished potions). Wesley can crush applicable secondaries for 50 gp each. Preparation fees and time are not included.",
+      "requirements": "Banked unfinished potions and secondaries.",
+      "notes": "1,400 potions/h. Zahur cleans herbs and makes unfinished potions (Desert Hard for bulk); Wesley crushes secondaries. Prep excluded.",
       "preparationSource": "https://oldschool.runescape.wiki/w/Nardah"
     },
     {
@@ -227,8 +229,8 @@
       "minLevel": 63,
       "xpPerHour": 199500,
       "wikiSource": "https://oldschool.runescape.wiki/w/Herblore_training",
-      "requirements": "Banked unfinished potions and prepared secondaries.",
-      "notes": "Assumes 1,400 finished potions/hour. Herb cleaning and unfinished potion preparation are excluded. Zahur in Nardah can clean herbs and make unfinished potions for 200 gp each per service (Desert Hard Diary for bulk noted herbs and unfinished potions). Wesley can crush applicable secondaries for 50 gp each. Preparation fees and time are not included.",
+      "requirements": "Banked unfinished potions and secondaries.",
+      "notes": "1,400 potions/h. Zahur cleans herbs and makes unfinished potions (Desert Hard for bulk); Wesley crushes secondaries. Prep excluded.",
       "preparationSource": "https://oldschool.runescape.wiki/w/Nardah"
     },
     {
@@ -236,8 +238,8 @@
       "minLevel": 66,
       "xpPerHour": 210000,
       "wikiSource": "https://oldschool.runescape.wiki/w/Herblore_training",
-      "requirements": "Banked unfinished potions and prepared secondaries.",
-      "notes": "Assumes 1,400 finished potions/hour. Herb cleaning and unfinished potion preparation are excluded. Zahur in Nardah can clean herbs and make unfinished potions for 200 gp each per service (Desert Hard Diary for bulk noted herbs and unfinished potions). Wesley can crush applicable secondaries for 50 gp each. Preparation fees and time are not included.",
+      "requirements": "Banked unfinished potions and secondaries.",
+      "notes": "1,400 potions/h. Zahur cleans herbs and makes unfinished potions (Desert Hard for bulk); Wesley crushes secondaries. Prep excluded.",
       "preparationSource": "https://oldschool.runescape.wiki/w/Nardah"
     },
     {
@@ -245,8 +247,8 @@
       "minLevel": 72,
       "xpPerHour": 227500,
       "wikiSource": "https://oldschool.runescape.wiki/w/Herblore_training",
-      "requirements": "Banked unfinished potions and prepared secondaries.",
-      "notes": "Assumes 1,400 finished potions/hour. Herb cleaning and unfinished potion preparation are excluded. Zahur in Nardah can clean herbs and make unfinished potions for 200 gp each per service (Desert Hard Diary for bulk noted herbs and unfinished potions). Wesley can crush applicable secondaries for 50 gp each. Preparation fees and time are not included.",
+      "requirements": "Banked unfinished potions and secondaries.",
+      "notes": "1,400 potions/h. Zahur cleans herbs and makes unfinished potions (Desert Hard for bulk); Wesley crushes secondaries. Prep excluded.",
       "preparationSource": "https://oldschool.runescape.wiki/w/Nardah"
     },
     {
@@ -254,8 +256,8 @@
       "minLevel": 77,
       "xpPerHour": 175000,
       "wikiSource": "https://oldschool.runescape.wiki/w/Herblore_training",
-      "requirements": "Banked super energy potions and amylase crystals.",
-      "notes": "Assumes super energy potions are already made. Stamina has its own conservative rate. Zahur in Nardah can clean herbs and make unfinished potions for 200 gp each per service (Desert Hard Diary for bulk noted herbs and unfinished potions). Wesley can crush applicable secondaries for 50 gp each. Preparation fees and time are not included.",
+      "requirements": "Banked super energy potions and amylase.",
+      "notes": "Preparation excluded.",
       "preparationSource": "https://oldschool.runescape.wiki/w/Nardah"
     }
   ],
@@ -265,7 +267,7 @@
       "minLevel": 70,
       "xpPerHour": 50000,
       "requirements": "Banked adamantite bars, hammer and anvil.",
-      "notes": "Examples: daggers or dart tips (dart tips require The Tourist Trap and a higher Smithing level). Assumes 800 bars/hour and approximately 81 seconds of automatic smithing per full inventory without Smiths' Uniform.",
+      "notes": "800 bars/h; daggers or dart tips (Tourist Trap). No Smiths' Uniform assumed.",
       "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Smithing_training"
     },
     {
@@ -273,7 +275,7 @@
       "minLevel": 85,
       "xpPerHour": 60000,
       "requirements": "Banked runite bars, hammer and anvil.",
-      "notes": "Examples: daggers or dart tips (dart tips require The Tourist Trap and a higher Smithing level). Assumes 800 bars/hour and approximately 81 seconds of automatic smithing per full inventory without Smiths' Uniform.",
+      "notes": "800 bars/h; daggers or dart tips (Tourist Trap). No Smiths' Uniform assumed.",
       "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Smithing_training"
     },
     {
@@ -281,7 +283,7 @@
       "minLevel": 50,
       "xpPerHour": 40000,
       "requirements": "Banked mithril bars, hammer and anvil.",
-      "notes": "Examples: daggers or dart tips (dart tips require The Tourist Trap and a higher Smithing level). Assumes 800 bars/hour and approximately 81 seconds of automatic smithing per full inventory without Smiths' Uniform.",
+      "notes": "800 bars/h; daggers or dart tips (Tourist Trap). No Smiths' Uniform assumed.",
       "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Smithing_training"
     },
     {
@@ -289,7 +291,7 @@
       "minLevel": 30,
       "xpPerHour": 30000,
       "requirements": "Banked steel bars, hammer and anvil.",
-      "notes": "Examples: daggers or dart tips (dart tips require The Tourist Trap and a higher Smithing level). Assumes 800 bars/hour and approximately 81 seconds of automatic smithing per full inventory without Smiths' Uniform.",
+      "notes": "800 bars/h; daggers or dart tips (Tourist Trap). No Smiths' Uniform assumed.",
       "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Smithing_training"
     }
   ],
@@ -299,16 +301,16 @@
       "minLevel": 70,
       "xpPerHour": 150000,
       "wikiSource": "https://oldschool.runescape.wiki/w/Mahogany_Homes",
-      "requirements": "Banked planks, steel bars, hammer, saw and suitable travel options.",
-      "notes": "Provisional relaxed contract rates; travel, banking, teleports and plank sack affect actual XP/hour."
+      "requirements": "Banked planks and steel bars; hammer, saw and teleports.",
+      "notes": "Includes travel and banking."
     },
     {
       "method": "Mahogany Homes — adept (teak)",
       "minLevel": 50,
       "xpPerHour": 120000,
       "wikiSource": "https://oldschool.runescape.wiki/w/Mahogany_Homes",
-      "requirements": "Banked planks, steel bars, hammer, saw and suitable travel options.",
-      "notes": "Provisional relaxed contract rates; travel, banking, teleports and plank sack affect actual XP/hour."
+      "requirements": "Banked planks and steel bars; hammer, saw and teleports.",
+      "notes": "Includes travel and banking."
     }
   ],
   "prayer": [
@@ -317,15 +319,15 @@
       "minLevel": 1,
       "xpPerHour": 200000,
       "wikiSource": "https://oldschool.runescape.wiki/w/Gilded_altar",
-      "requirements": "Banked bones and access to a gilded altar with both burners lit.",
-      "notes": "Automatic offering and banking; assumes approximately 800 bones/hour, rounded. No Wilderness bone-saving bonus."
+      "requirements": "Banked bones; both burners lit.",
+      "notes": "Automatic offering, around 800 bones/h."
     },
     {
       "method": "Dragon bones — Chaos Altar",
       "minLevel": 1,
       "xpPerHour": 151000,
-      "requirements": "Banked bones; Wilderness Chaos Altar. Other players can attack you.",
-      "notes": "Provisional Dad rate: 600 offerings/hour, allowing for travel, banking and interruptions. Each offering grants 3.5× base XP; 50% chance to save a bone. Deaths can cost bones. Bone gathering and losses are not separately modelled.",
+      "requirements": "Banked bones; Wilderness Chaos Altar.",
+      "notes": "600 offerings/h, including travel. 50% bone-saving chance; PK deaths may cost bones.",
       "wikiSource": "https://oldschool.runescape.wiki/w/Chaos_Temple_(church)"
     },
     {
@@ -333,23 +335,23 @@
       "minLevel": 70,
       "xpPerHour": 420000,
       "wikiSource": "https://oldschool.runescape.wiki/w/Gilded_altar",
-      "requirements": "Banked bones and access to a gilded altar with both burners lit.",
-      "notes": "Automatic offering and banking; assumes approximately 800 bones/hour, rounded. No Wilderness bone-saving bonus."
+      "requirements": "Banked bones; both burners lit.",
+      "notes": "Automatic offering, around 800 bones/h."
     },
     {
       "method": "Superior dragon bones — Chaos Altar",
       "minLevel": 70,
       "xpPerHour": 315000,
-      "requirements": "Banked bones; Wilderness Chaos Altar. Other players can attack you.",
-      "notes": "Provisional Dad rate: 600 offerings/hour, allowing for travel, banking and interruptions. Each offering grants 3.5× base XP; 50% chance to save a bone. Deaths can cost bones. Bone gathering and losses are not separately modelled.",
+      "requirements": "Banked bones; Wilderness Chaos Altar.",
+      "notes": "600 offerings/h, including travel. 50% bone-saving chance; PK deaths may cost bones.",
       "wikiSource": "https://oldschool.runescape.wiki/w/Chaos_Temple_(church)"
     },
     {
       "method": "Blessed bone shards — Libation Bowl",
       "minLevel": 30,
       "xpPerHour": 500000,
-      "requirements": "Access to Varlamore and the Teomat; prepared blessed bone shards and wine; restore Prayer points as needed.",
-      "notes": "Provisional relaxed high-level rate, using automatic sacrifices. Blessed wine gives 5 XP per shard; blessed sunfire wine gives 6. Assumes prepared supplies; gathering, blessing and crushing bones and preparing wine are excluded. Blessed wine cannot be banked. No manual spam-clicking assumed.",
+      "requirements": "Prepared blessed shards and wine; Varlamore access.",
+      "notes": "Automatic offering; restore Prayer as needed. Preparation excluded.",
       "wikiSource": "https://oldschool.runescape.wiki/w/Libation_bowl"
     }
   ],
@@ -358,8 +360,8 @@
       "method": "Shooting stars",
       "minLevel": 10,
       "xpPerHour": 7000,
-      "requirements": "A pickaxe appropriate to your level; locate stars at a tier you can mine.",
-      "notes": "Level-dependent Dad rates, including time finding and moving between stars; dragon pickaxe at higher levels.",
+      "requirements": "Suitable pickaxe and accessible star tier.",
+      "notes": "Level-based rate includes finding stars.",
       "wikiSource": "https://oldschool.runescape.wiki/w/Shooting_Stars",
       "rateTiers": [
         {
@@ -388,8 +390,8 @@
       "method": "Motherlode Mine",
       "minLevel": 30,
       "xpPerHour": 18000,
-      "requirements": "Pickaxe; upper floor and chute upgrades improve rates when unlocked.",
-      "notes": "Bank pay-dirt; level-dependent relaxed rates.",
+      "requirements": "Suitable pickaxe.",
+      "notes": "Level-based rate; upgrades improve throughput.",
       "wikiSource": "https://oldschool.runescape.wiki/w/Motherlode_Mine",
       "rateTiers": [
         {
@@ -420,22 +422,24 @@
         70000,
         85000
       ],
-      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Woodcutting_training"
+      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Woodcutting_training",
+      "requirements": "Suitable axe.",
+      "notes": "No Forestry events or tick manipulation."
     },
     {
       "method": "Magic trees",
       "minLevel": 75,
       "xpPerHour": 20000,
-      "requirements": "Suitable axe; bank or drop logs.",
-      "notes": "Provisional relaxed estimate; actual rates depend on level, equipment and attention. No Forestry events or tick manipulation assumed.",
+      "requirements": "Suitable axe.",
+      "notes": "No Forestry events or tick manipulation.",
       "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Woodcutting_training"
     },
     {
       "method": "Yew trees",
       "minLevel": 60,
       "xpPerHour": 28000,
-      "requirements": "Suitable axe; bank or drop logs.",
-      "notes": "Provisional relaxed estimate; actual rates depend on level, equipment and attention. No Forestry events or tick manipulation assumed.",
+      "requirements": "Suitable axe.",
+      "notes": "No Forestry events or tick manipulation.",
       "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Woodcutting_training"
     }
   ],
@@ -446,15 +450,15 @@
       "xpPerHour": 35000,
       "wikiXpPerHour": 46000,
       "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Fishing_training",
-      "requirements": "Tai Bwo Wannai Trio, fish barrel, bait and convenient banking.",
-      "notes": "High-level DHP estimate; lower levels are slower. Assumes fish barrel already obtained."
+      "requirements": "Tai Bwo Wannai Trio, bait, fish barrel.",
+      "notes": "Convenient banking assumed."
     },
     {
       "method": "Karambwans (no barrel)",
       "minLevel": 65,
       "xpPerHour": 30000,
-      "requirements": "Tai Bwo Wannai Trio, bait and convenient banking.",
-      "notes": "High-level DHP estimate; lower levels are slower.",
+      "requirements": "Tai Bwo Wannai Trio, bait.",
+      "notes": "Convenient banking assumed.",
       "wikiSource": "https://oldschool.runescape.wiki/w/Money_making_guide/Catching_raw_karambwan"
     },
     {
@@ -466,7 +470,7 @@
         18000
       ],
       "requirements": "Fishing rod and sandworms.",
-      "notes": "High-level DHP estimate; fishing spots can move.",
+      "notes": "Fishing spots occasionally move.",
       "wikiSource": "https://oldschool.runescape.wiki/w/Money_making_guide/Catching_anglerfish"
     },
     {
@@ -477,19 +481,19 @@
         21300,
         23500
       ],
-      "requirements": "72 Cooking to dissect, access to Zul-Andra via Regicide, bait and knife.",
+      "requirements": "Zul-Andra access, 72 Cooking, bait and knife.",
       "minOtherLevels": {
         "cooking": 72
       },
-      "notes": "High-level DHP estimate. Cooking XP from dissecting eels is not deducted from other skills.",
+      "notes": "Dissect catches; Cooking XP not deducted.",
       "wikiSource": "https://oldschool.runescape.wiki/w/Sacred_eel"
     },
     {
       "method": "Barbarian fishing",
       "minLevel": 48,
       "xpPerHour": 30000,
-      "requirements": "Barbarian Training, heavy rod and bait; 15 Agility and Strength.",
-      "notes": "No tick manipulation; drop or bank catches. Passive Agility and Strength XP not deducted.",
+      "requirements": "Barbarian Training, heavy rod, bait; 15 Agility and Strength.",
+      "notes": "No tick manipulation; passive XP not deducted.",
       "wikiSource": "https://oldschool.runescape.wiki/w/Barbarian_Training",
       "minOtherLevels": {
         "agility": 15,
@@ -521,31 +525,31 @@
       "minLevel": 87,
       "xpPerHour": 100000,
       "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Crafting_training",
-      "requirements": "Banked molten glass and a glassblowing pipe.",
-      "notes": "Manual DHP estimates assume roughly 1,430 glass items/hour; making molten glass is not included."
+      "requirements": "Banked molten glass and glassblowing pipe.",
+      "notes": "About 1,430 items/h. Glassmaking excluded."
     },
     {
       "method": "Lantern lenses",
       "minLevel": 49,
       "xpPerHour": 78500,
       "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Crafting_training",
-      "requirements": "Banked molten glass and a glassblowing pipe.",
-      "notes": "Manual DHP estimates assume roughly 1,430 glass items/hour; making molten glass is not included."
+      "requirements": "Banked molten glass and glassblowing pipe.",
+      "notes": "About 1,430 items/h. Glassmaking excluded."
     },
     {
       "method": "Unpowered orbs",
       "minLevel": 46,
       "xpPerHour": 75000,
       "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Crafting_training",
-      "requirements": "Banked molten glass and a glassblowing pipe.",
-      "notes": "Manual DHP estimates assume roughly 1,430 glass items/hour; making molten glass is not included."
+      "requirements": "Banked molten glass and glassblowing pipe.",
+      "notes": "About 1,430 items/h. Glassmaking excluded."
     }
   ],
   "sailing": {
     "method": "Sailing (provisional blanket rate)",
     "minLevel": 1,
     "xpPerHour": 30000,
-    "notes": "Temporary estimate across all levels; not a verified method or level-specific rate."
+    "notes": "Temporary rate across all levels."
   },
   "firemaking": [
     {
@@ -554,8 +558,8 @@
       "xpPerHour": 200000,
       "wikiXpPerHour": 232750,
       "wikiSource": "https://oldschool.runescape.wiki/w/Forester%27s_Campfire",
-      "requirements": "Banked logs and a campfire next to a bank.",
-      "notes": "Automatic burning; approximately 2.5 minutes per full inventory. Assumes logs are already obtained."
+      "requirements": "Banked logs; campfire near a bank.",
+      "notes": "Automatic burning, about 2.5 minutes per inventory."
     },
     {
       "method": "Magic bonfires",
@@ -563,8 +567,8 @@
       "xpPerHour": 175000,
       "wikiXpPerHour": 201994,
       "wikiSource": "https://oldschool.runescape.wiki/w/Forester%27s_Campfire",
-      "requirements": "Banked logs and a campfire next to a bank.",
-      "notes": "Automatic burning; approximately 2.5 minutes per full inventory. Assumes logs are already obtained."
+      "requirements": "Banked logs; campfire near a bank.",
+      "notes": "Automatic burning, about 2.5 minutes per inventory."
     },
     {
       "method": "Yew bonfires",
@@ -572,8 +576,8 @@
       "xpPerHour": 115000,
       "wikiXpPerHour": 134663,
       "wikiSource": "https://oldschool.runescape.wiki/w/Forester%27s_Campfire",
-      "requirements": "Banked logs and a campfire next to a bank.",
-      "notes": "Automatic burning; approximately 2.5 minutes per full inventory. Assumes logs are already obtained."
+      "requirements": "Banked logs; campfire near a bank.",
+      "notes": "Automatic burning, about 2.5 minutes per inventory."
     },
     {
       "method": "Maple bonfires",
@@ -581,8 +585,8 @@
       "xpPerHour": 75000,
       "wikiXpPerHour": 89775,
       "wikiSource": "https://oldschool.runescape.wiki/w/Forester%27s_Campfire",
-      "requirements": "Banked logs and a campfire next to a bank.",
-      "notes": "Automatic burning; approximately 2.5 minutes per full inventory. Assumes logs are already obtained."
+      "requirements": "Banked logs; campfire near a bank.",
+      "notes": "Automatic burning, about 2.5 minutes per inventory."
     }
   ],
   "cooking": [
@@ -591,48 +595,48 @@
       "minLevel": 80,
       "xpPerHour": 250000,
       "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Cooking_training",
-      "requirements": "Banked raw fish and a range or fire near a bank; cooking gauntlets where applicable. Karambwans require Tai Bwo Wannai Trio training to cook thoroughly.",
-      "notes": "High-level estimates for automatic cooking; burning fish at lower levels reduces XP/hour."
+      "requirements": "Banked raw fish; range or fire near bank.",
+      "notes": "Automatic cooking; gauntlets where applicable. Burning reduces XP."
     },
     {
       "method": "Cooking karambwans",
       "minLevel": 30,
       "xpPerHour": 225000,
       "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Cooking_training",
-      "requirements": "Banked raw fish and a range or fire near a bank; cooking gauntlets where applicable. Karambwans require Tai Bwo Wannai Trio training to cook thoroughly.",
-      "notes": "High-level estimates for automatic cooking; burning fish at lower levels reduces XP/hour."
+      "requirements": "Banked raw fish; range or fire near bank.",
+      "notes": "Tai Bwo Wannai Trio training. Automatic cooking; burning reduces XP."
     },
     {
       "method": "Cooking monkfish",
       "minLevel": 62,
       "xpPerHour": 180000,
       "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Cooking_training",
-      "requirements": "Banked raw fish and a range or fire near a bank; cooking gauntlets where applicable. Karambwans require Tai Bwo Wannai Trio training to cook thoroughly.",
-      "notes": "High-level estimates for automatic cooking; burning fish at lower levels reduces XP/hour."
+      "requirements": "Banked raw fish; range or fire near bank.",
+      "notes": "Automatic cooking; gauntlets where applicable. Burning reduces XP."
     },
     {
       "method": "Cooking swordfish",
       "minLevel": 45,
       "xpPerHour": 165000,
       "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Cooking_training",
-      "requirements": "Banked raw fish and a range or fire near a bank; cooking gauntlets where applicable. Karambwans require Tai Bwo Wannai Trio training to cook thoroughly.",
-      "notes": "High-level estimates for automatic cooking; burning fish at lower levels reduces XP/hour."
+      "requirements": "Banked raw fish; range or fire near bank.",
+      "notes": "Automatic cooking; gauntlets where applicable. Burning reduces XP."
     },
     {
       "method": "Cooking lobsters",
       "minLevel": 40,
       "xpPerHour": 140000,
       "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Cooking_training",
-      "requirements": "Banked raw fish and a range or fire near a bank; cooking gauntlets where applicable. Karambwans require Tai Bwo Wannai Trio training to cook thoroughly.",
-      "notes": "High-level estimates for automatic cooking; burning fish at lower levels reduces XP/hour."
+      "requirements": "Banked raw fish; range or fire near bank.",
+      "notes": "Automatic cooking; gauntlets where applicable. Burning reduces XP."
     },
     {
       "method": "Cooking anglerfish",
       "minLevel": 84,
       "xpPerHour": 260000,
       "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Cooking_training",
-      "requirements": "Banked raw fish and a range or fire near a bank; cooking gauntlets where applicable. Karambwans require Tai Bwo Wannai Trio training to cook thoroughly.",
-      "notes": "High-level estimates for automatic cooking; burning fish at lower levels reduces XP/hour."
+      "requirements": "Banked raw fish; range or fire near bank.",
+      "notes": "Automatic cooking; gauntlets where applicable. Burning reduces XP."
     }
   ],
   "fletching": [
@@ -641,24 +645,24 @@
       "minLevel": 85,
       "xpPerHour": 120000,
       "wikiSource": "https://oldschool.runescape.wiki/w/Fletching_training",
-      "requirements": "Banked logs and a knife.",
-      "notes": "Longbow rates assume roughly 1,300 unstrung bows/hour; shields have a separate provisional estimate. No stringing included."
+      "requirements": "Banked logs and knife.",
+      "notes": "Cutting only; around 1,300 bows/h."
     },
     {
       "method": "Cutting yew longbows (u)",
       "minLevel": 70,
       "xpPerHour": 97500,
       "wikiSource": "https://oldschool.runescape.wiki/w/Fletching_training",
-      "requirements": "Banked logs and a knife.",
-      "notes": "Longbow rates assume roughly 1,300 unstrung bows/hour; shields have a separate provisional estimate. No stringing included."
+      "requirements": "Banked logs and knife.",
+      "notes": "Cutting only; around 1,300 bows/h."
     },
     {
       "method": "Cutting maple longbows (u)",
       "minLevel": 55,
       "xpPerHour": 75000,
       "wikiSource": "https://oldschool.runescape.wiki/w/Fletching_training",
-      "requirements": "Banked logs and a knife.",
-      "notes": "Longbow rates assume roughly 1,300 unstrung bows/hour; shields have a separate provisional estimate. No stringing included."
+      "requirements": "Banked logs and knife.",
+      "notes": "Cutting only; around 1,300 bows/h."
     }
   ],
   "slayer": [
@@ -666,24 +670,24 @@
       "method": "Low intensity",
       "minLevel": 1,
       "xpPerHour": 15000,
-      "notes": "Relaxed tasks, mainly single-target combat, minimal task optimisation. Provisional average across tasks, including routine travel and banking.",
-      "requirements": "Assumes developed combat stats and suitable equipment; supplies already available.",
+      "notes": "Mainly single-target combat. Includes travel and banking.",
+      "requirements": "Suitable combat stats, gear and supplies.",
       "wikiSource": "https://oldschool.runescape.wiki/w/Slayer_training"
     },
     {
       "method": "Medium intensity",
       "minLevel": 1,
       "xpPerHour": 25000,
-      "notes": "Mixed tasks, some cannoning or bursting where practical. Provisional average across tasks, including routine travel and banking.",
-      "requirements": "Assumes developed combat stats and suitable equipment; supplies already available.",
+      "notes": "Mixed tasks; occasional cannoning or bursting. Includes travel and banking.",
+      "requirements": "Suitable combat stats, gear and supplies.",
       "wikiSource": "https://oldschool.runescape.wiki/w/Slayer_training"
     },
     {
       "method": "High intensity",
       "minLevel": 1,
       "xpPerHour": 40000,
-      "notes": "More focused tasks, regular cannoning or barraging where suitable. Provisional average across tasks, including routine travel and banking.",
-      "requirements": "Assumes developed combat stats and suitable equipment; supplies already available.",
+      "notes": "Regular cannoning or barraging where suitable. Includes travel and banking.",
+      "requirements": "Suitable combat stats, gear and supplies.",
       "wikiSource": "https://oldschool.runescape.wiki/w/Slayer_training"
     }
   ],
@@ -692,32 +696,32 @@
       "method": "Nightmare Zone",
       "minLevel": 1,
       "xpPerHour": 70000,
-      "requirements": "Five eligible boss quests; suitable gear and absorption potions.",
-      "notes": "Provisional high-level single-skill XP rate. Actual rates depend on gear, combat stats and downtime; shared combat and Slayer XP is not deducted.",
+      "requirements": "Five eligible boss quests; suitable gear and sustain.",
+      "notes": "Single-skill rate; renew supplies as needed.",
       "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_melee_training"
     },
     {
       "method": "Gemstone Crab",
       "minLevel": 1,
       "xpPerHour": 65000,
-      "requirements": "Access to Tlati Rainforest; relocate roughly every ten minutes.",
-      "notes": "Provisional high-level single-skill XP rate. Actual rates depend on gear, combat stats and downtime; shared combat and Slayer XP is not deducted.",
+      "requirements": "Tlati Rainforest access; suitable gear.",
+      "notes": "Relocate roughly every ten minutes.",
       "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_melee_training"
     },
     {
       "method": "Ammonite crabs",
       "minLevel": 1,
       "xpPerHour": 55000,
-      "requirements": "Fossil Island access; periodically reset aggression.",
-      "notes": "Provisional high-level single-skill XP rate. Actual rates depend on gear, combat stats and downtime; shared combat and Slayer XP is not deducted.",
+      "requirements": "Fossil Island access; suitable gear.",
+      "notes": "Reset aggression periodically.",
       "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_melee_training"
     },
     {
       "method": "Sulphur naguas",
       "minLevel": 1,
       "xpPerHour": 100000,
-      "requirements": "Partial Perilous Moons, 48 Slayer, suitable weapon and sustain.",
-      "notes": "Provisional high-level single-skill XP rate. Actual rates depend on gear, combat stats and downtime; shared combat and Slayer XP is not deducted.",
+      "requirements": "Partial Perilous Moons, 48 Slayer; suitable weapon and sustain.",
+      "notes": "More active than crabs.",
       "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_melee_training",
       "minOtherLevels": {
         "slayer": 48
@@ -727,8 +731,8 @@
       "method": "Bandits",
       "minLevel": 1,
       "xpPerHour": 45000,
-      "requirements": "Saradomin or Zamorak item for aggression; suitable gear and sustain.",
-      "notes": "Provisional high-level single-skill XP rate. Actual rates depend on gear, combat stats and downtime; shared combat and Slayer XP is not deducted.",
+      "requirements": "Saradomin or Zamorak item; suitable gear and sustain.",
+      "notes": "Maintain aggression and sustain.",
       "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_melee_training"
     }
   ],
@@ -737,32 +741,32 @@
       "method": "Nightmare Zone",
       "minLevel": 1,
       "xpPerHour": 70000,
-      "requirements": "Five eligible boss quests; suitable gear and absorption potions.",
-      "notes": "Provisional high-level single-skill XP rate. Actual rates depend on gear, combat stats and downtime; shared combat and Slayer XP is not deducted.",
+      "requirements": "Five eligible boss quests; suitable gear and sustain.",
+      "notes": "Single-skill rate; renew supplies as needed.",
       "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_melee_training"
     },
     {
       "method": "Gemstone Crab",
       "minLevel": 1,
       "xpPerHour": 65000,
-      "requirements": "Access to Tlati Rainforest; relocate roughly every ten minutes.",
-      "notes": "Provisional high-level single-skill XP rate. Actual rates depend on gear, combat stats and downtime; shared combat and Slayer XP is not deducted.",
+      "requirements": "Tlati Rainforest access; suitable gear.",
+      "notes": "Relocate roughly every ten minutes.",
       "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_melee_training"
     },
     {
       "method": "Ammonite crabs",
       "minLevel": 1,
       "xpPerHour": 55000,
-      "requirements": "Fossil Island access; periodically reset aggression.",
-      "notes": "Provisional high-level single-skill XP rate. Actual rates depend on gear, combat stats and downtime; shared combat and Slayer XP is not deducted.",
+      "requirements": "Fossil Island access; suitable gear.",
+      "notes": "Reset aggression periodically.",
       "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_melee_training"
     },
     {
       "method": "Sulphur naguas",
       "minLevel": 1,
       "xpPerHour": 100000,
-      "requirements": "Partial Perilous Moons, 48 Slayer, suitable weapon and sustain.",
-      "notes": "Provisional high-level single-skill XP rate. Actual rates depend on gear, combat stats and downtime; shared combat and Slayer XP is not deducted.",
+      "requirements": "Partial Perilous Moons, 48 Slayer; suitable weapon and sustain.",
+      "notes": "More active than crabs.",
       "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_melee_training",
       "minOtherLevels": {
         "slayer": 48
@@ -772,8 +776,8 @@
       "method": "Bandits",
       "minLevel": 1,
       "xpPerHour": 45000,
-      "requirements": "Saradomin or Zamorak item for aggression; suitable gear and sustain.",
-      "notes": "Provisional high-level single-skill XP rate. Actual rates depend on gear, combat stats and downtime; shared combat and Slayer XP is not deducted.",
+      "requirements": "Saradomin or Zamorak item; suitable gear and sustain.",
+      "notes": "Maintain aggression and sustain.",
       "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_melee_training"
     }
   ],
@@ -782,32 +786,32 @@
       "method": "Nightmare Zone",
       "minLevel": 1,
       "xpPerHour": 70000,
-      "requirements": "Five eligible boss quests; suitable gear and absorption potions.",
-      "notes": "Provisional high-level single-skill XP rate. Actual rates depend on gear, combat stats and downtime; shared combat and Slayer XP is not deducted.",
+      "requirements": "Five eligible boss quests; suitable gear and sustain.",
+      "notes": "Single-skill rate; renew supplies as needed.",
       "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_melee_training"
     },
     {
       "method": "Gemstone Crab",
       "minLevel": 1,
       "xpPerHour": 65000,
-      "requirements": "Access to Tlati Rainforest; relocate roughly every ten minutes.",
-      "notes": "Provisional high-level single-skill XP rate. Actual rates depend on gear, combat stats and downtime; shared combat and Slayer XP is not deducted.",
+      "requirements": "Tlati Rainforest access; suitable gear.",
+      "notes": "Relocate roughly every ten minutes.",
       "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_melee_training"
     },
     {
       "method": "Ammonite crabs",
       "minLevel": 1,
       "xpPerHour": 55000,
-      "requirements": "Fossil Island access; periodically reset aggression.",
-      "notes": "Provisional high-level single-skill XP rate. Actual rates depend on gear, combat stats and downtime; shared combat and Slayer XP is not deducted.",
+      "requirements": "Fossil Island access; suitable gear.",
+      "notes": "Reset aggression periodically.",
       "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_melee_training"
     },
     {
       "method": "Sulphur naguas",
       "minLevel": 1,
       "xpPerHour": 100000,
-      "requirements": "Partial Perilous Moons, 48 Slayer, suitable weapon and sustain.",
-      "notes": "Provisional high-level single-skill XP rate. Actual rates depend on gear, combat stats and downtime; shared combat and Slayer XP is not deducted.",
+      "requirements": "Partial Perilous Moons, 48 Slayer; suitable weapon and sustain.",
+      "notes": "More active than crabs.",
       "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_melee_training",
       "minOtherLevels": {
         "slayer": 48
@@ -817,8 +821,8 @@
       "method": "Bandits",
       "minLevel": 1,
       "xpPerHour": 45000,
-      "requirements": "Saradomin or Zamorak item for aggression; suitable gear and sustain.",
-      "notes": "Provisional high-level single-skill XP rate. Actual rates depend on gear, combat stats and downtime; shared combat and Slayer XP is not deducted.",
+      "requirements": "Saradomin or Zamorak item; suitable gear and sustain.",
+      "notes": "Maintain aggression and sustain.",
       "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_melee_training"
     }
   ],
@@ -827,24 +831,24 @@
       "method": "Gemstone Crab",
       "minLevel": 1,
       "xpPerHour": 65000,
-      "requirements": "Tlati Rainforest access, weapon and ammunition.",
-      "notes": "Provisional high-level single-skill XP rate. Actual rates depend on gear, combat stats and downtime; shared combat and Slayer XP is not deducted.",
+      "requirements": "Tlati Rainforest access; suitable gear.",
+      "notes": "Relocate roughly every ten minutes.",
       "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Ranged_training"
     },
     {
       "method": "Nightmare Zone",
       "minLevel": 1,
       "xpPerHour": 70000,
-      "requirements": "Five eligible boss quests; ranged gear and sustain.",
-      "notes": "Provisional high-level single-skill XP rate. Actual rates depend on gear, combat stats and downtime; shared combat and Slayer XP is not deducted.",
+      "requirements": "Five eligible boss quests; suitable gear and sustain.",
+      "notes": "Single-skill rate; renew supplies as needed.",
       "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Ranged_training"
     },
     {
       "method": "Ammonite crabs",
       "minLevel": 1,
       "xpPerHour": 55000,
-      "requirements": "Fossil Island access, weapon and ammunition.",
-      "notes": "Provisional high-level single-skill XP rate. Actual rates depend on gear, combat stats and downtime; shared combat and Slayer XP is not deducted.",
+      "requirements": "Fossil Island access; suitable gear.",
+      "notes": "Reset aggression periodically.",
       "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Ranged_training"
     }
   ],
@@ -854,7 +858,7 @@
       "minLevel": 86,
       "xpPerHour": 75000,
       "requirements": "Dream Mentor, Lunar spellbook, banked logs, coins and runes.",
-      "notes": "Provisional high-level rates. Automatic casting, no manual spam clicking or supply gathering assumed.",
+      "notes": "Automatic casting.",
       "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Magic_training"
     },
     {
@@ -862,15 +866,15 @@
       "minLevel": 80,
       "xpPerHour": 120000,
       "requirements": "Lunar spellbook, banked unstrung amulets and runes.",
-      "notes": "Provisional high-level rates. Automatic casting, no manual spam clicking or supply gathering assumed.",
+      "notes": "Automatic casting.",
       "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Magic_training"
     },
     {
       "method": "Gemstone Crab",
       "minLevel": 1,
       "xpPerHour": 45000,
-      "requirements": "Tlati Rainforest access, autocast spell and runes.",
-      "notes": "Provisional high-level rates. Automatic casting, no manual spam clicking or supply gathering assumed.",
+      "requirements": "Tlati Rainforest access; autocast spell and runes.",
+      "notes": "Rate depends on spell and gear.",
       "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Magic_training"
     }
   ],
@@ -879,24 +883,24 @@
       "method": "Wealthy citizens",
       "minLevel": 50,
       "xpPerHour": 45000,
-      "requirements": "Children of the Sun; only pickpocket during distractions.",
-      "notes": "Provisional high-level rates; actual XP depends on level and attention.",
+      "requirements": "Children of the Sun.",
+      "notes": "Pickpocket during distractions only.",
       "wikiSource": "https://oldschool.runescape.wiki/w/Thieving_training"
     },
     {
       "method": "Stealing valuables",
       "minLevel": 50,
       "xpPerHour": 70000,
-      "requirements": "Varlamore access and banked house keys; excludes obtaining keys.",
-      "notes": "Provisional high-level rates; actual XP depends on level and attention.",
+      "requirements": "Varlamore access; banked house keys.",
+      "notes": "Obtaining keys excluded.",
       "wikiSource": "https://oldschool.runescape.wiki/w/Thieving_training"
     },
     {
       "method": "Ardougne knights",
       "minLevel": 55,
       "xpPerHour": 110000,
-      "requirements": "Suitable pickpocketing setup; diary and sustain useful; repeated clicking.",
-      "notes": "Provisional high-level rates; actual XP depends on level and attention.",
+      "requirements": "Suitable pickpocketing setup; diary helpful.",
+      "notes": "Repeated clicking; sustain required.",
       "wikiSource": "https://oldschool.runescape.wiki/w/Thieving_training"
     }
   ],
@@ -1165,6 +1169,6 @@
     "method": "Passive combat XP",
     "minLevel": 1,
     "passive": true,
-    "notes": "Zero additional hours assumed; check that your other combat goals provide enough Hitpoints XP."
+    "notes": "Zero extra hours assumed. Other combat goals must provide enough Hitpoints XP."
   }
 }
