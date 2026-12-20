@@ -27,64 +27,72 @@
       "minLevel": 55,
       "xpPerHour": 175000,
       "wikiSource": "https://oldschool.runescape.wiki/w/Herblore_training",
-      "requirements": "Banked unfinished potions and secondaries (or super energy potions and amylase for stamina).",
-      "notes": "Manual DHP estimates; standard potions assume 1,400 finished potions/hour. Stamina has its own conservative rate."
+      "requirements": "Banked unfinished potions and prepared secondaries.",
+      "notes": "Assumes 1,400 finished potions/hour. Herb cleaning and unfinished potion preparation are excluded. Zahur in Nardah can clean herbs and make unfinished potions for 200 gp each per service (Desert Hard Diary for bulk noted herbs and unfinished potions). Wesley can crush applicable secondaries for 50 gp each. Preparation fees and time are not included.",
+      "preparationSource": "https://oldschool.runescape.wiki/w/Nardah"
     },
     {
       "method": "Prayer potions",
       "minLevel": 38,
       "xpPerHour": 122500,
       "wikiSource": "https://oldschool.runescape.wiki/w/Herblore_training",
-      "requirements": "Banked unfinished potions and secondaries (or super energy potions and amylase for stamina).",
-      "notes": "Manual DHP estimates; standard potions assume 1,400 finished potions/hour. Stamina has its own conservative rate."
+      "requirements": "Banked unfinished potions and prepared secondaries.",
+      "notes": "Assumes 1,400 finished potions/hour. Herb cleaning and unfinished potion preparation are excluded. Zahur in Nardah can clean herbs and make unfinished potions for 200 gp each per service (Desert Hard Diary for bulk noted herbs and unfinished potions). Wesley can crush applicable secondaries for 50 gp each. Preparation fees and time are not included.",
+      "preparationSource": "https://oldschool.runescape.wiki/w/Nardah"
     },
     {
       "method": "Super attack potions",
       "minLevel": 45,
       "xpPerHour": 140000,
       "wikiSource": "https://oldschool.runescape.wiki/w/Herblore_training",
-      "requirements": "Banked unfinished potions and secondaries (or super energy potions and amylase for stamina).",
-      "notes": "Manual DHP estimates; standard potions assume 1,400 finished potions/hour. Stamina has its own conservative rate."
+      "requirements": "Banked unfinished potions and prepared secondaries.",
+      "notes": "Assumes 1,400 finished potions/hour. Herb cleaning and unfinished potion preparation are excluded. Zahur in Nardah can clean herbs and make unfinished potions for 200 gp each per service (Desert Hard Diary for bulk noted herbs and unfinished potions). Wesley can crush applicable secondaries for 50 gp each. Preparation fees and time are not included.",
+      "preparationSource": "https://oldschool.runescape.wiki/w/Nardah"
     },
     {
       "method": "Super energy potions",
       "minLevel": 52,
       "xpPerHour": 164500,
       "wikiSource": "https://oldschool.runescape.wiki/w/Herblore_training",
-      "requirements": "Banked unfinished potions and secondaries (or super energy potions and amylase for stamina).",
-      "notes": "Manual DHP estimates; standard potions assume 1,400 finished potions/hour. Stamina has its own conservative rate."
+      "requirements": "Banked unfinished potions and prepared secondaries.",
+      "notes": "Assumes 1,400 finished potions/hour. Herb cleaning and unfinished potion preparation are excluded. Zahur in Nardah can clean herbs and make unfinished potions for 200 gp each per service (Desert Hard Diary for bulk noted herbs and unfinished potions). Wesley can crush applicable secondaries for 50 gp each. Preparation fees and time are not included.",
+      "preparationSource": "https://oldschool.runescape.wiki/w/Nardah"
     },
     {
       "method": "Super restore potions",
       "minLevel": 63,
       "xpPerHour": 199500,
       "wikiSource": "https://oldschool.runescape.wiki/w/Herblore_training",
-      "requirements": "Banked unfinished potions and secondaries (or super energy potions and amylase for stamina).",
-      "notes": "Manual DHP estimates; standard potions assume 1,400 finished potions/hour. Stamina has its own conservative rate."
+      "requirements": "Banked unfinished potions and prepared secondaries.",
+      "notes": "Assumes 1,400 finished potions/hour. Herb cleaning and unfinished potion preparation are excluded. Zahur in Nardah can clean herbs and make unfinished potions for 200 gp each per service (Desert Hard Diary for bulk noted herbs and unfinished potions). Wesley can crush applicable secondaries for 50 gp each. Preparation fees and time are not included.",
+      "preparationSource": "https://oldschool.runescape.wiki/w/Nardah"
     },
     {
       "method": "Super defence potions",
       "minLevel": 66,
       "xpPerHour": 210000,
       "wikiSource": "https://oldschool.runescape.wiki/w/Herblore_training",
-      "requirements": "Banked unfinished potions and secondaries (or super energy potions and amylase for stamina).",
-      "notes": "Manual DHP estimates; standard potions assume 1,400 finished potions/hour. Stamina has its own conservative rate."
+      "requirements": "Banked unfinished potions and prepared secondaries.",
+      "notes": "Assumes 1,400 finished potions/hour. Herb cleaning and unfinished potion preparation are excluded. Zahur in Nardah can clean herbs and make unfinished potions for 200 gp each per service (Desert Hard Diary for bulk noted herbs and unfinished potions). Wesley can crush applicable secondaries for 50 gp each. Preparation fees and time are not included.",
+      "preparationSource": "https://oldschool.runescape.wiki/w/Nardah"
     },
     {
       "method": "Ranging potions",
       "minLevel": 72,
       "xpPerHour": 227500,
       "wikiSource": "https://oldschool.runescape.wiki/w/Herblore_training",
-      "requirements": "Banked unfinished potions and secondaries (or super energy potions and amylase for stamina).",
-      "notes": "Manual DHP estimates; standard potions assume 1,400 finished potions/hour. Stamina has its own conservative rate."
+      "requirements": "Banked unfinished potions and prepared secondaries.",
+      "notes": "Assumes 1,400 finished potions/hour. Herb cleaning and unfinished potion preparation are excluded. Zahur in Nardah can clean herbs and make unfinished potions for 200 gp each per service (Desert Hard Diary for bulk noted herbs and unfinished potions). Wesley can crush applicable secondaries for 50 gp each. Preparation fees and time are not included.",
+      "preparationSource": "https://oldschool.runescape.wiki/w/Nardah"
     },
     {
       "method": "Stamina potions (4-dose)",
       "minLevel": 77,
       "xpPerHour": 175000,
       "wikiSource": "https://oldschool.runescape.wiki/w/Herblore_training",
-      "requirements": "Banked unfinished potions and secondaries (or super energy potions and amylase for stamina).",
-      "notes": "Manual DHP estimates; standard potions assume 1,400 finished potions/hour. Stamina has its own conservative rate."
+      "requirements": "Banked super energy potions and amylase crystals.",
+      "notes": "Assumes super energy potions are already made. Stamina has its own conservative rate. Zahur in Nardah can clean herbs and make unfinished potions for 200 gp each per service (Desert Hard Diary for bulk noted herbs and unfinished potions). Wesley can crush applicable secondaries for 50 gp each. Preparation fees and time are not included.",
+      "preparationSource": "https://oldschool.runescape.wiki/w/Nardah"
     }
   ],
   "smithing": [
