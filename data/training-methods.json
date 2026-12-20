@@ -250,70 +250,6 @@
       "requirements": "Banked steel bars, hammer and anvil.",
       "notes": "Examples: daggers or dart tips (dart tips require The Tourist Trap and a higher Smithing level). Assumes 800 bars/hour and approximately 81 seconds of automatic smithing per full inventory without Smiths' Uniform.",
       "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Smithing_training"
-    },
-    {
-      "method": "Iron — 1-bar items",
-      "minLevel": 15,
-      "xpPerHour": 20000,
-      "requirements": "Banked iron bars, hammer and anvil.",
-      "notes": "Examples: daggers or dart tips (dart tips require The Tourist Trap and a higher Smithing level). Assumes 800 bars/hour and approximately 81 seconds of automatic smithing per full inventory without Smiths' Uniform.",
-      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Smithing_training"
-    },
-    {
-      "method": "Bronze — 1-bar items",
-      "minLevel": 1,
-      "xpPerHour": 10000,
-      "requirements": "Banked bronze bars, hammer and anvil.",
-      "notes": "Examples: daggers or dart tips (dart tips require The Tourist Trap and a higher Smithing level). Assumes 800 bars/hour and approximately 81 seconds of automatic smithing per full inventory without Smiths' Uniform.",
-      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Smithing_training"
-    },
-    {
-      "method": "Adamant — 2-bar items",
-      "minLevel": 75,
-      "xpPerHour": 87500,
-      "requirements": "Banked adamantite bars, hammer and anvil.",
-      "notes": "Example: scimitars. Assumes 1,400 bars/hour and approximately 39 seconds of automatic smithing per full inventory without Smiths' Uniform. More frequent banking than one-bar items.",
-      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Smithing_training"
-    },
-    {
-      "method": "Rune — 2-bar items",
-      "minLevel": 90,
-      "xpPerHour": 105000,
-      "requirements": "Banked runite bars, hammer and anvil.",
-      "notes": "Example: scimitars. Assumes 1,400 bars/hour and approximately 39 seconds of automatic smithing per full inventory without Smiths' Uniform. More frequent banking than one-bar items.",
-      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Smithing_training"
-    },
-    {
-      "method": "Mithril — 2-bar items",
-      "minLevel": 55,
-      "xpPerHour": 70000,
-      "requirements": "Banked mithril bars, hammer and anvil.",
-      "notes": "Example: scimitars. Assumes 1,400 bars/hour and approximately 39 seconds of automatic smithing per full inventory without Smiths' Uniform. More frequent banking than one-bar items.",
-      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Smithing_training"
-    },
-    {
-      "method": "Steel — 2-bar items",
-      "minLevel": 35,
-      "xpPerHour": 52500,
-      "requirements": "Banked steel bars, hammer and anvil.",
-      "notes": "Example: scimitars. Assumes 1,400 bars/hour and approximately 39 seconds of automatic smithing per full inventory without Smiths' Uniform. More frequent banking than one-bar items.",
-      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Smithing_training"
-    },
-    {
-      "method": "Iron — 2-bar items",
-      "minLevel": 20,
-      "xpPerHour": 35000,
-      "requirements": "Banked iron bars, hammer and anvil.",
-      "notes": "Example: scimitars. Assumes 1,400 bars/hour and approximately 39 seconds of automatic smithing per full inventory without Smiths' Uniform. More frequent banking than one-bar items.",
-      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Smithing_training"
-    },
-    {
-      "method": "Bronze — 2-bar items",
-      "minLevel": 5,
-      "xpPerHour": 17500,
-      "requirements": "Banked bronze bars, hammer and anvil.",
-      "notes": "Example: scimitars. Assumes 1,400 bars/hour and approximately 39 seconds of automatic smithing per full inventory without Smiths' Uniform. More frequent banking than one-bar items.",
-      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Smithing_training"
     }
   ],
   "construction": [
@@ -329,22 +265,6 @@
       "method": "Mahogany Homes — adept (teak)",
       "minLevel": 50,
       "xpPerHour": 120000,
-      "wikiSource": "https://oldschool.runescape.wiki/w/Mahogany_Homes",
-      "requirements": "Banked planks, steel bars, hammer, saw and suitable travel options.",
-      "notes": "Provisional relaxed contract rates; travel, banking, teleports and plank sack affect actual XP/hour."
-    },
-    {
-      "method": "Mahogany Homes — novice (oak)",
-      "minLevel": 20,
-      "xpPerHour": 80000,
-      "wikiSource": "https://oldschool.runescape.wiki/w/Mahogany_Homes",
-      "requirements": "Banked planks, steel bars, hammer, saw and suitable travel options.",
-      "notes": "Provisional relaxed contract rates; travel, banking, teleports and plank sack affect actual XP/hour."
-    },
-    {
-      "method": "Mahogany Homes — beginner (regular)",
-      "minLevel": 1,
-      "xpPerHour": 35000,
       "wikiSource": "https://oldschool.runescape.wiki/w/Mahogany_Homes",
       "requirements": "Banked planks, steel bars, hammer, saw and suitable travel options.",
       "notes": "Provisional relaxed contract rates; travel, banking, teleports and plank sack affect actual XP/hour."
@@ -448,14 +368,6 @@
           "xpPerHour": 45000
         }
       ]
-    },
-    {
-      "method": "Copper and tin ore",
-      "minLevel": 1,
-      "xpPerHour": 5000,
-      "requirements": "Pickaxe.",
-      "notes": "Early-level fallback; requires more frequent clicks than stars.",
-      "wikiSource": "https://oldschool.runescape.wiki/w/Mining"
     }
   ],
   "woodcutting": [
@@ -481,38 +393,6 @@
       "method": "Yew trees",
       "minLevel": 60,
       "xpPerHour": 28000,
-      "requirements": "Suitable axe; bank or drop logs.",
-      "notes": "Provisional relaxed estimate; actual rates depend on level, equipment and attention. No Forestry events or tick manipulation assumed.",
-      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Woodcutting_training"
-    },
-    {
-      "method": "Maple trees",
-      "minLevel": 45,
-      "xpPerHour": 30000,
-      "requirements": "Suitable axe; bank or drop logs.",
-      "notes": "Provisional relaxed estimate; actual rates depend on level, equipment and attention. No Forestry events or tick manipulation assumed.",
-      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Woodcutting_training"
-    },
-    {
-      "method": "Willow trees",
-      "minLevel": 30,
-      "xpPerHour": 25000,
-      "requirements": "Suitable axe; bank or drop logs.",
-      "notes": "Provisional relaxed estimate; actual rates depend on level, equipment and attention. No Forestry events or tick manipulation assumed.",
-      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Woodcutting_training"
-    },
-    {
-      "method": "Oak trees",
-      "minLevel": 15,
-      "xpPerHour": 15000,
-      "requirements": "Suitable axe; bank or drop logs.",
-      "notes": "Provisional relaxed estimate; actual rates depend on level, equipment and attention. No Forestry events or tick manipulation assumed.",
-      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Woodcutting_training"
-    },
-    {
-      "method": "Regular trees",
-      "minLevel": 1,
-      "xpPerHour": 6000,
       "requirements": "Suitable axe; bank or drop logs.",
       "notes": "Provisional relaxed estimate; actual rates depend on level, equipment and attention. No Forestry events or tick manipulation assumed.",
       "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Woodcutting_training"
@@ -618,30 +498,6 @@
       "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Crafting_training",
       "requirements": "Banked molten glass and a glassblowing pipe.",
       "notes": "Manual DHP estimates assume roughly 1,430 glass items/hour; making molten glass is not included."
-    },
-    {
-      "method": "Empty fishbowls",
-      "minLevel": 42,
-      "xpPerHour": 60000,
-      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Crafting_training",
-      "requirements": "Banked molten glass and a glassblowing pipe.",
-      "notes": "Manual DHP estimates assume roughly 1,430 glass items/hour; making molten glass is not included."
-    },
-    {
-      "method": "Glass vials",
-      "minLevel": 33,
-      "xpPerHour": 50000,
-      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Crafting_training",
-      "requirements": "Banked molten glass and a glassblowing pipe.",
-      "notes": "Manual DHP estimates assume roughly 1,430 glass items/hour; making molten glass is not included."
-    },
-    {
-      "method": "Beer glasses",
-      "minLevel": 1,
-      "xpPerHour": 25000,
-      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Crafting_training",
-      "requirements": "Banked molten glass and a glassblowing pipe.",
-      "notes": "Manual DHP estimates assume roughly 1,430 glass items/hour; making molten glass is not included."
     }
   ],
   "sailing": {
@@ -683,33 +539,6 @@
       "minLevel": 45,
       "xpPerHour": 75000,
       "wikiXpPerHour": 89775,
-      "wikiSource": "https://oldschool.runescape.wiki/w/Forester%27s_Campfire",
-      "requirements": "Banked logs and a campfire next to a bank.",
-      "notes": "Automatic burning; approximately 2.5 minutes per full inventory. Assumes logs are already obtained."
-    },
-    {
-      "method": "Willow bonfires",
-      "minLevel": 30,
-      "xpPerHour": 50000,
-      "wikiXpPerHour": 59850,
-      "wikiSource": "https://oldschool.runescape.wiki/w/Forester%27s_Campfire",
-      "requirements": "Banked logs and a campfire next to a bank.",
-      "notes": "Automatic burning; approximately 2.5 minutes per full inventory. Assumes logs are already obtained."
-    },
-    {
-      "method": "Oak bonfires",
-      "minLevel": 15,
-      "xpPerHour": 35000,
-      "wikiXpPerHour": 39900,
-      "wikiSource": "https://oldschool.runescape.wiki/w/Forester%27s_Campfire",
-      "requirements": "Banked logs and a campfire next to a bank.",
-      "notes": "Automatic burning; approximately 2.5 minutes per full inventory. Assumes logs are already obtained."
-    },
-    {
-      "method": "Regular log bonfires",
-      "minLevel": 1,
-      "xpPerHour": 22500,
-      "wikiXpPerHour": 26600,
       "wikiSource": "https://oldschool.runescape.wiki/w/Forester%27s_Campfire",
       "requirements": "Banked logs and a campfire next to a bank.",
       "notes": "Automatic burning; approximately 2.5 minutes per full inventory. Assumes logs are already obtained."
@@ -757,22 +586,6 @@
       "notes": "High-level estimates for automatic cooking; burning fish at lower levels reduces XP/hour."
     },
     {
-      "method": "Cooking tuna",
-      "minLevel": 30,
-      "xpPerHour": 120000,
-      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Cooking_training",
-      "requirements": "Banked raw fish and a range or fire near a bank; cooking gauntlets where applicable. Karambwans require Tai Bwo Wannai Trio training to cook thoroughly.",
-      "notes": "High-level estimates for automatic cooking; burning fish at lower levels reduces XP/hour."
-    },
-    {
-      "method": "Cooking manta rays",
-      "minLevel": 91,
-      "xpPerHour": 250000,
-      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Cooking_training",
-      "requirements": "Banked raw fish and a range or fire near a bank; cooking gauntlets where applicable. Karambwans require Tai Bwo Wannai Trio training to cook thoroughly.",
-      "notes": "High-level estimates for automatic cooking; burning fish at lower levels reduces XP/hour."
-    },
-    {
       "method": "Cooking anglerfish",
       "minLevel": 84,
       "xpPerHour": 260000,
@@ -799,41 +612,9 @@
       "notes": "Longbow rates assume roughly 1,300 unstrung bows/hour; shields have a separate provisional estimate. No stringing included."
     },
     {
-      "method": "Cutting yew shortbows (u)",
-      "minLevel": 65,
-      "xpPerHour": 93000,
-      "requirements": "Banked yew logs and knife.",
-      "notes": "Provisional estimate of 1,380 bows per hour at 67.5 XP each; no stringing or log gathering.",
-      "wikiSource": "https://oldschool.runescape.wiki/w/Fletching_training"
-    },
-    {
       "method": "Cutting maple longbows (u)",
       "minLevel": 55,
       "xpPerHour": 75000,
-      "wikiSource": "https://oldschool.runescape.wiki/w/Fletching_training",
-      "requirements": "Banked logs and a knife.",
-      "notes": "Longbow rates assume roughly 1,300 unstrung bows/hour; shields have a separate provisional estimate. No stringing included."
-    },
-    {
-      "method": "Cutting willow longbows (u)",
-      "minLevel": 40,
-      "xpPerHour": 54000,
-      "wikiSource": "https://oldschool.runescape.wiki/w/Fletching_training",
-      "requirements": "Banked logs and a knife.",
-      "notes": "Longbow rates assume roughly 1,300 unstrung bows/hour; shields have a separate provisional estimate. No stringing included."
-    },
-    {
-      "method": "Cutting oak longbows (u)",
-      "minLevel": 25,
-      "xpPerHour": 32500,
-      "wikiSource": "https://oldschool.runescape.wiki/w/Fletching_training",
-      "requirements": "Banked logs and a knife.",
-      "notes": "Longbow rates assume roughly 1,300 unstrung bows/hour; shields have a separate provisional estimate. No stringing included."
-    },
-    {
-      "method": "Cutting regular longbows (u)",
-      "minLevel": 10,
-      "xpPerHour": 13000,
       "wikiSource": "https://oldschool.runescape.wiki/w/Fletching_training",
       "requirements": "Banked logs and a knife.",
       "notes": "Longbow rates assume roughly 1,300 unstrung bows/hour; shields have a separate provisional estimate. No stringing included."
@@ -916,14 +697,6 @@
       "requirements": "Saradomin or Zamorak item for aggression; suitable gear and sustain.",
       "notes": "Provisional high-level single-skill XP rate. Actual rates depend on gear, combat stats and downtime; shared combat and Slayer XP is not deducted.",
       "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_melee_training"
-    },
-    {
-      "method": "Slayer",
-      "minLevel": 1,
-      "xpPerHour": 45000,
-      "requirements": "Suitable tasks and gear; time overlaps with Slayer goals.",
-      "notes": "Provisional high-level single-skill XP rate. Actual rates depend on gear, combat stats and downtime; shared combat and Slayer XP is not deducted.",
-      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_melee_training"
     }
   ],
   "strength": [
@@ -967,14 +740,6 @@
       "minLevel": 1,
       "xpPerHour": 45000,
       "requirements": "Saradomin or Zamorak item for aggression; suitable gear and sustain.",
-      "notes": "Provisional high-level single-skill XP rate. Actual rates depend on gear, combat stats and downtime; shared combat and Slayer XP is not deducted.",
-      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_melee_training"
-    },
-    {
-      "method": "Slayer",
-      "minLevel": 1,
-      "xpPerHour": 45000,
-      "requirements": "Suitable tasks and gear; time overlaps with Slayer goals.",
       "notes": "Provisional high-level single-skill XP rate. Actual rates depend on gear, combat stats and downtime; shared combat and Slayer XP is not deducted.",
       "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_melee_training"
     }
@@ -1022,14 +787,6 @@
       "requirements": "Saradomin or Zamorak item for aggression; suitable gear and sustain.",
       "notes": "Provisional high-level single-skill XP rate. Actual rates depend on gear, combat stats and downtime; shared combat and Slayer XP is not deducted.",
       "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_melee_training"
-    },
-    {
-      "method": "Slayer",
-      "minLevel": 1,
-      "xpPerHour": 45000,
-      "requirements": "Suitable tasks and gear; time overlaps with Slayer goals.",
-      "notes": "Provisional high-level single-skill XP rate. Actual rates depend on gear, combat stats and downtime; shared combat and Slayer XP is not deducted.",
-      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_melee_training"
     }
   ],
   "ranged": [
@@ -1056,14 +813,6 @@
       "requirements": "Fossil Island access, weapon and ammunition.",
       "notes": "Provisional high-level single-skill XP rate. Actual rates depend on gear, combat stats and downtime; shared combat and Slayer XP is not deducted.",
       "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Ranged_training"
-    },
-    {
-      "method": "Slayer",
-      "minLevel": 1,
-      "xpPerHour": 45000,
-      "requirements": "Suitable tasks, ammunition and gear; time overlaps with Slayer goals.",
-      "notes": "Provisional high-level single-skill XP rate. Actual rates depend on gear, combat stats and downtime; shared combat and Slayer XP is not deducted.",
-      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Ranged_training"
     }
   ],
   "magic": [
@@ -1088,14 +837,6 @@
       "minLevel": 1,
       "xpPerHour": 45000,
       "requirements": "Tlati Rainforest access, autocast spell and runes.",
-      "notes": "Provisional high-level rates. Automatic casting, no manual spam clicking or supply gathering assumed.",
-      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Magic_training"
-    },
-    {
-      "method": "Slayer",
-      "minLevel": 1,
-      "xpPerHour": 60000,
-      "requirements": "Suitable magic tasks and runes; overlaps with Slayer goals.",
       "notes": "Provisional high-level rates. Automatic casting, no manual spam clicking or supply gathering assumed.",
       "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Magic_training"
     }
