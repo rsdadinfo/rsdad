@@ -4,6 +4,24 @@ const LEVEL_XP=[0,0];
 let points=0;
 for(let level=1;level<99;level++){points+=Math.floor(level+300*Math.pow(2,level/7));LEVEL_XP[level+1]=Math.floor(points/4);}
 const levelForXP=xp=>{let level=1;while(level<99&&xp>=LEVEL_XP[level+1])level++;return level;};
+// Sum the XP in each future rate bracket, rather than extrapolating the initial rate.
+function trainingHours(xp,target,method){
+ const end=LEVEL_XP[target];
+ if(xp>=end||method.passive)return 0;
+ const startLevel=Math.max(levelForXP(xp),method.minLevel);
+ const tiers=(method.rateTiers||[]).filter(t=>Number.isInteger(t.minLevel)&&t.minLevel>=1&&t.minLevel<=99&&Number.isFinite(t.xpPerHour)&&t.xpPerHour>0).sort((a,b)=>a.minLevel-b.minLevel);
+ let rate=tiers.filter(t=>t.minLevel<=startLevel).at(-1)?.xpPerHour??method.xpPerHour;
+ let cursor=xp,total=0;
+ // For a locked method, apply its first available rate to pre-unlock XP as a planning assumption.
+ for(const tier of tiers){
+  if(tier.minLevel<=startLevel)continue;
+  const boundary=LEVEL_XP[tier.minLevel];
+  if(boundary>=end)break;
+  total+=(boundary-cursor)/rate;
+  cursor=boundary;rate=tier.xpPerHour;
+ }
+ return total+(end-cursor)/rate;
+}
 const SKILLS="attack defence strength hitpoints ranged prayer magic cooking woodcutting fletching fishing firemaking crafting smithing mining herblore agility thieving slayer farming runecrafting hunter construction sailing".split(" ");
 const $=id=>document.getElementById(id), fmt=n=>Math.round(n).toLocaleString("en-GB"), hours=n=>n.toLocaleString("en-GB",{maximumFractionDigits:1})+"h";
 const label=s=>s==="runecrafting"?"Runecraft":s[0].toUpperCase()+s.slice(1);
@@ -127,7 +145,7 @@ function show(p,rates){
    const updateDetail=()=>{
     if(activeInfo===info)closeMethodTip();
     const selected=choices[entry.choice],m=selected?.method;
-    description=m?[selected.locked?"Locked — requires "+selected.unmet.join(", ")+". Estimate assumes this rate throughout and excludes the extra time needed to unlock it.":"",m.requirements,m.notes].filter(Boolean).join(" "):"";
+    description=m?[selected.locked?"Locked — requires "+selected.unmet.join(", ")+". Pre-unlock XP uses the first available rate; extra unlock time is excluded.":"",m.requirements,m.notes,m.rateTiers?.length?"XP/h shows the starting rate; Dad Hours include future rate increases.":""].filter(Boolean).join(" "):"";
     info.hidden=!description;info.setAttribute("aria-label",m?"Information about "+m.method:"Method information");
    };
    info.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse"&&description&&!(activeInfo===info&&tipPinned))openMethodTip(info,description);});
@@ -170,7 +188,7 @@ function show(p,rates){
    if(!m){missing.push(label(s));timeCell.textContent="—";continue;}
    if(selected.locked)planned.push(label(s));
    if(m.passive){covered++;timeCell.textContent="0h (passive)";continue;}
-   const h=left/m.xpPerHour;total+=h;covered++;timeCell.textContent=hours(h);
+   const h=trainingHours(xp,target,m);total+=h;covered++;timeCell.textContent=hours(h);
   }
   $("goal-summary").textContent=(allMax?"Max all":selections.every(e=>e.current===null||e.target===Math.min(99,e.current+1))?"Next level goals":"Custom goals")+" · "+fmt(goalXP)+" known XP remaining";
   $("dhp").textContent=covered||!missing.length?hours(total)+(missing.length||planned.length?"*":""):"—";
@@ -188,7 +206,7 @@ function show(p,rates){
   $("road-note").textContent=missing.length?"Select methods for all remaining goals to estimate a timeframe.":goals?"Based on "+hours(total)+" of estimated Dad Hours"+(planned.length?" · Includes locked methods*":"")+".":allMax?"All 24 skills at level 99.":"All selected targets reached.";
   const assumedSkills=selections.filter(e=>e.assumed).map(e=>label(e.s));
   const passiveGoal=selections.some(e=>e.choices[e.choice]?.method.passive&&!e.choices[e.choice]?.locked&&e.xp<LEVEL_XP[e.target]);
-  $("notice").textContent=(missing.length?"*Partial total only. No estimate for: "+missing.join(", ")+".":"All selected goals covered. Rates are provisional; estimates assume selected methods and rates throughout.")+(planned.length?" *Includes locked methods: "+planned.join(", ")+". Assumes the selected XP rate throughout; extra time to unlock these methods is not included.":"")+(assumedSkills.length?" XP assumed for: "+assumedSkills.join(", ")+". Missing XP defaults to level 1 (0 XP), or the minimum XP for a reported level.":"")+(passiveGoal?" Hitpoints assumes zero extra hours through combat; check that your other goals provide enough XP.":"");
+  $("notice").textContent=(missing.length?"*Partial total only. No estimate for: "+missing.join(", ")+".":"All selected goals covered. Rates are provisional; estimates include level-dependent rate changes for selected methods.")+(planned.length?" *Includes locked methods: "+planned.join(", ")+". Pre-unlock XP uses the first available rate; extra time to unlock these methods is not included.":"")+(assumedSkills.length?" XP assumed for: "+assumedSkills.join(", ")+". Missing XP defaults to level 1 (0 XP), or the minimum XP for a reported level.":"")+(passiveGoal?" Hitpoints assumes zero extra hours through combat; check that your other goals provide enough XP.":"");
  }
  function setTargets(maxAll){
   for(const e of selections){if(e.current===null)continue;e.target=maxAll?99:Math.min(99,e.current+1);if(e.input)e.input.value=String(e.target);}
