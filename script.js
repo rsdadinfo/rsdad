@@ -269,6 +269,7 @@ $("lookup").addEventListener("submit",async e=>{
   const {player,warning,blocked}=await loadPlayer(name);
   if(blocked)throw Error(womError(403));
   show(player,await config.json());$("status").textContent=warning;
+  if(window.matchMedia?.("(max-width:620px)").matches){(warning?$("status"):$("results")).scrollIntoView({block:"start",behavior:"auto"});}
  }catch(err){$("status").textContent=err.message;}
  finally{button.disabled=false;}
 });
