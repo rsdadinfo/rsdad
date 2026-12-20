@@ -149,6 +149,10 @@ function show(p,rates){
   }
   body.append(tr);
  }
+ const maxed=selections.filter(e=>e.current===99).length;
+ $("maxed-count").textContent=maxed+" / "+SKILLS.length;
+ $("maxed-progress").max=SKILLS.length;$("maxed-progress").value=maxed;
+ $("maxed-percent").textContent=(maxed/SKILLS.length*100).toLocaleString("en-GB",{maximumFractionDigits:1})+"% of skills at level 99";
  function recalculate(){
   let total=0,missing=[],planned=[],covered=0,goals=0,goalXP=0;
   const allMax=selections.every(e=>e.target===99);
@@ -174,6 +178,14 @@ function show(p,rates){
   const maxPlan=selections.every(e=>e.current===null||e.target===99);
   $("tax").textContent=!maxPlan||missing.length||ttm===null||ttm===0?"—":((total/ttm-1)*100).toFixed(0)+"%"+(planned.length?"*":"");
   $("tax-note").textContent=!maxPlan?"Select Max all (99) to compare":missing.length?"Awaiting estimates for: "+missing.join(", "):ttm===null?"Wise Old Man time to max unavailable":ttm===0?"Already maxed — no comparison needed":"Extra time vs efficient maxing"+(planned.length?" · Planned methods":"");
+  const weekly=Math.max(1,Math.min(40,Number($("weekly-hours").value)||15));
+  $("weekly-value").textContent=weekly+"h";
+  const destination=allMax?"max":"your goals";
+  const duration=n=>n.toLocaleString("en-GB",{maximumFractionDigits:1});
+  const weeks=total/weekly;
+  $("road-weeks").textContent=missing.length?"Estimate unavailable":total===0?(goals?"0 additional hours":allMax?"Maxed!":"Goals reached!"):((weeks<0.1?"Less than 0.1":duration(weeks))+" "+(weeks===1?"week":"weeks")+" to "+destination+(planned.length?"*":""));
+  $("road-months").textContent=missing.length||total===0?"":(weeks/4.345<0.1?"Less than 0.1 months":"Approximately "+duration(weeks/4.345)+" months");
+  $("road-note").textContent=missing.length?"Select methods for all remaining goals to estimate a timeframe.":goals?"Based on "+hours(total)+" of estimated Dad Hours"+(planned.length?" · Includes locked methods*":"")+".":allMax?"All 24 skills at level 99.":"All selected targets reached.";
   const assumedSkills=selections.filter(e=>e.assumed).map(e=>label(e.s));
   const passiveGoal=selections.some(e=>e.choices[e.choice]?.method.passive&&!e.choices[e.choice]?.locked&&e.xp<LEVEL_XP[e.target]);
   $("notice").textContent=(missing.length?"*Partial total only. No estimate for: "+missing.join(", ")+".":"All selected goals covered. Rates are provisional; estimates assume selected methods and rates throughout.")+(planned.length?" *Includes locked methods: "+planned.join(", ")+". Assumes the selected XP rate throughout; extra time to unlock these methods is not included.":"")+(assumedSkills.length?" XP assumed for: "+assumedSkills.join(", ")+". Missing XP defaults to level 1 (0 XP), or the minimum XP for a reported level.":"")+(passiveGoal?" Hitpoints assumes zero extra hours through combat; check that your other goals provide enough XP.":"");
@@ -184,6 +196,7 @@ function show(p,rates){
  }
  $("next-goals").onclick=()=>setTargets(false);
  $("max-goals").onclick=()=>setTargets(true);
+ $("weekly-hours").oninput=recalculate;
  recalculate();
  $("results").hidden=false;
 }

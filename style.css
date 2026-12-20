@@ -65,3 +65,24 @@ footer{font-size:12px}
 #results .method-trigger{display:block;position:relative;flex:0 1 auto;min-width:0;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:24px;line-height:1.35}
 #results .method-trigger::after{position:absolute;right:9px;top:50%;transform:translateY(-50%)}
 #results .method-wrap>span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Road to max: compact, game-inspired progress and weekly playtime forecast. */
+.road-to-max{background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:20px;margin:24px 0}
+.road-to-max h2{margin:0 0 16px}
+.road-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:24px;align-items:start}
+.road-progress{padding-right:24px;border-right:1px solid var(--line)}
+.road-line{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.road-line strong,.road-time strong,#weekly-value{font-family:var(--game-font);font-weight:400;color:var(--gold);line-height:1.15}
+.road-line strong{font-size:40px}
+.road-forecast label{font-size:24px;margin:0;color:var(--ink)}
+#weekly-value{font-size:32px}
+#maxed-progress{display:block;appearance:none;width:100%;height:12px;border:1px solid #57513b;border-radius:2px;background:#292719;color:var(--gold);margin:12px 0 8px;overflow:hidden}
+#maxed-progress::-webkit-progress-bar{background:#292719}
+#maxed-progress::-webkit-progress-value{background:var(--gold)}
+#maxed-progress::-moz-progress-bar{background:var(--gold)}
+#weekly-hours{display:block;width:100%;height:24px;padding:0;margin:8px 0 0;accent-color:var(--gold);cursor:pointer;background:transparent;border:0}
+.road-range-labels{display:flex;justify-content:space-between}
+.road-time{margin:12px 0 4px}
+.road-time strong{display:block;font-size:40px}
+.road-to-max small{line-height:1.45}
+@media(max-width:720px){.road-grid{grid-template-columns:1fr;gap:16px}.road-progress{padding:0 0 16px;border-right:0;border-bottom:1px solid var(--line)}.road-line strong,.road-time strong{font-size:32px}.road-forecast label{font-size:20px}.road-to-max{padding:16px}}
