@@ -5,22 +5,29 @@
     "xpPerHour": 55000
   },
   "runecrafting": {
-    "method": "Arceuus soul runes",
+    "method": "Zeah soul runes (Arceuus)",
     "minLevel": 90,
-    "xpPerHour": 30000
+    "xpPerHour": 30000,
+    "wikiXpPerHour": [
+      30000,
+      44000
+    ],
+    "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Runecraft_training",
+    "wikiIronmanXpPerHour": 45000,
+    "wikiIronmanSource": "https://oldschool.runescape.wiki/w/Ironman_Guide/Runecraft"
   },
   "hunter": {
-    "method": "Herbiboar",
-    "minLevel": 80,
-    "xpPerHour": 100000
+    "method": "Maniacal monkeys",
+    "minLevel": 60,
+    "xpPerHour": 85000
   },
   "herblore": {
-    "method": "Banked potions",
+    "method": "Making potions (banked supplies)",
     "minLevel": 80,
-    "xpPerHour": 200000
+    "xpPerHour": 175000
   },
   "smithing": {
-    "method": "Dart tips",
+    "method": "Adamant dart tips",
     "minLevel": 74,
     "xpPerHour": 50000
   },
@@ -30,13 +37,8 @@
     "xpPerHour": 150000
   },
   "prayer": {
-    "method": "Banked dragon bones at altar",
+    "method": "Automatic bone offering (banked dragon bones at altar)",
     "minLevel": 1,
     "xpPerHour": 200000
-  },
-  "sailing": {
-    "method": "Provisional estimate",
-    "minLevel": 1,
-    "xpPerHour": 90000
   }
 }
