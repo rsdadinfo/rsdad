@@ -138,84 +138,100 @@
   ],
   "smithing": [
     {
-      "method": "Adamant dart tips",
-      "minLevel": 74,
+      "method": "Adamant — 1-bar items",
+      "minLevel": 70,
       "xpPerHour": 50000,
-      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Smithing_training",
-      "requirements": "Banked bars, hammer and anvil; dart tips require The Tourist Trap.",
-      "notes": "Dart rates assume 800 bars/hour; platebody rates use approximately 2,200 bars/hour. These are provisional relaxed estimates."
+      "requirements": "Banked adamantite bars, hammer and anvil.",
+      "notes": "Examples: daggers or dart tips (dart tips require The Tourist Trap and a higher Smithing level). Assumes 800 bars/hour and approximately 81 seconds of automatic smithing per full inventory without Smiths' Uniform.",
+      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Smithing_training"
     },
     {
-      "method": "Rune dart tips",
-      "minLevel": 89,
+      "method": "Rune — 1-bar items",
+      "minLevel": 85,
       "xpPerHour": 60000,
-      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Smithing_training",
-      "requirements": "Banked bars, hammer and anvil; dart tips require The Tourist Trap.",
-      "notes": "Dart rates assume 800 bars/hour; platebody rates use approximately 2,200 bars/hour. These are provisional relaxed estimates."
+      "requirements": "Banked runite bars, hammer and anvil.",
+      "notes": "Examples: daggers or dart tips (dart tips require The Tourist Trap and a higher Smithing level). Assumes 800 bars/hour and approximately 81 seconds of automatic smithing per full inventory without Smiths' Uniform.",
+      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Smithing_training"
     },
     {
-      "method": "Mithril dart tips",
-      "minLevel": 54,
+      "method": "Mithril — 1-bar items",
+      "minLevel": 50,
       "xpPerHour": 40000,
-      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Smithing_training",
-      "requirements": "Banked bars, hammer and anvil; dart tips require The Tourist Trap.",
-      "notes": "Dart rates assume 800 bars/hour; platebody rates use approximately 2,200 bars/hour. These are provisional relaxed estimates."
+      "requirements": "Banked mithril bars, hammer and anvil.",
+      "notes": "Examples: daggers or dart tips (dart tips require The Tourist Trap and a higher Smithing level). Assumes 800 bars/hour and approximately 81 seconds of automatic smithing per full inventory without Smiths' Uniform.",
+      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Smithing_training"
     },
     {
-      "method": "Steel dart tips",
-      "minLevel": 34,
+      "method": "Steel — 1-bar items",
+      "minLevel": 30,
       "xpPerHour": 30000,
-      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Smithing_training",
-      "requirements": "Banked bars, hammer and anvil; dart tips require The Tourist Trap.",
-      "notes": "Dart rates assume 800 bars/hour; platebody rates use approximately 2,200 bars/hour. These are provisional relaxed estimates."
+      "requirements": "Banked steel bars, hammer and anvil.",
+      "notes": "Examples: daggers or dart tips (dart tips require The Tourist Trap and a higher Smithing level). Assumes 800 bars/hour and approximately 81 seconds of automatic smithing per full inventory without Smiths' Uniform.",
+      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Smithing_training"
     },
     {
-      "method": "Iron dart tips",
-      "minLevel": 19,
+      "method": "Iron — 1-bar items",
+      "minLevel": 15,
       "xpPerHour": 20000,
-      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Smithing_training",
-      "requirements": "Banked bars, hammer and anvil; dart tips require The Tourist Trap.",
-      "notes": "Dart rates assume 800 bars/hour; platebody rates use approximately 2,200 bars/hour. These are provisional relaxed estimates."
+      "requirements": "Banked iron bars, hammer and anvil.",
+      "notes": "Examples: daggers or dart tips (dart tips require The Tourist Trap and a higher Smithing level). Assumes 800 bars/hour and approximately 81 seconds of automatic smithing per full inventory without Smiths' Uniform.",
+      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Smithing_training"
     },
     {
-      "method": "Bronze dart tips",
-      "minLevel": 4,
+      "method": "Bronze — 1-bar items",
+      "minLevel": 1,
       "xpPerHour": 10000,
-      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Smithing_training",
-      "requirements": "Banked bars, hammer and anvil; dart tips require The Tourist Trap.",
-      "notes": "Dart rates assume 800 bars/hour; platebody rates use approximately 2,200 bars/hour. These are provisional relaxed estimates."
+      "requirements": "Banked bronze bars, hammer and anvil.",
+      "notes": "Examples: daggers or dart tips (dart tips require The Tourist Trap and a higher Smithing level). Assumes 800 bars/hour and approximately 81 seconds of automatic smithing per full inventory without Smiths' Uniform.",
+      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Smithing_training"
     },
     {
-      "method": "Adamant platebodies",
-      "minLevel": 88,
-      "xpPerHour": 140000,
-      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Smithing_training",
-      "requirements": "Banked bars, hammer and anvil; dart tips require The Tourist Trap.",
-      "notes": "Dart rates assume 800 bars/hour; platebody rates use approximately 2,200 bars/hour. These are provisional relaxed estimates."
+      "method": "Adamant — 2-bar items",
+      "minLevel": 75,
+      "xpPerHour": 87500,
+      "requirements": "Banked adamantite bars, hammer and anvil.",
+      "notes": "Example: scimitars. Assumes 1,400 bars/hour and approximately 39 seconds of automatic smithing per full inventory without Smiths' Uniform. More frequent banking than one-bar items.",
+      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Smithing_training"
     },
     {
-      "method": "Mithril platebodies",
-      "minLevel": 68,
-      "xpPerHour": 110000,
-      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Smithing_training",
-      "requirements": "Banked bars, hammer and anvil; dart tips require The Tourist Trap.",
-      "notes": "Dart rates assume 800 bars/hour; platebody rates use approximately 2,200 bars/hour. These are provisional relaxed estimates."
+      "method": "Rune — 2-bar items",
+      "minLevel": 90,
+      "xpPerHour": 105000,
+      "requirements": "Banked runite bars, hammer and anvil.",
+      "notes": "Example: scimitars. Assumes 1,400 bars/hour and approximately 39 seconds of automatic smithing per full inventory without Smiths' Uniform. More frequent banking than one-bar items.",
+      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Smithing_training"
     },
     {
-      "method": "Steel platebodies",
-      "minLevel": 48,
-      "xpPerHour": 82500,
-      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Smithing_training",
-      "requirements": "Banked bars, hammer and anvil; dart tips require The Tourist Trap.",
-      "notes": "Dart rates assume 800 bars/hour; platebody rates use approximately 2,200 bars/hour. These are provisional relaxed estimates."
+      "method": "Mithril — 2-bar items",
+      "minLevel": 55,
+      "xpPerHour": 70000,
+      "requirements": "Banked mithril bars, hammer and anvil.",
+      "notes": "Example: scimitars. Assumes 1,400 bars/hour and approximately 39 seconds of automatic smithing per full inventory without Smiths' Uniform. More frequent banking than one-bar items.",
+      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Smithing_training"
     },
     {
-      "method": "Rune platebodies",
-      "minLevel": 99,
-      "xpPerHour": 165000,
-      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Smithing_training",
-      "requirements": "Banked bars, hammer and anvil; dart tips require The Tourist Trap.",
-      "notes": "Dart rates assume 800 bars/hour; platebody rates use approximately 2,200 bars/hour. These are provisional relaxed estimates."
+      "method": "Steel — 2-bar items",
+      "minLevel": 35,
+      "xpPerHour": 52500,
+      "requirements": "Banked steel bars, hammer and anvil.",
+      "notes": "Example: scimitars. Assumes 1,400 bars/hour and approximately 39 seconds of automatic smithing per full inventory without Smiths' Uniform. More frequent banking than one-bar items.",
+      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Smithing_training"
+    },
+    {
+      "method": "Iron — 2-bar items",
+      "minLevel": 20,
+      "xpPerHour": 35000,
+      "requirements": "Banked iron bars, hammer and anvil.",
+      "notes": "Example: scimitars. Assumes 1,400 bars/hour and approximately 39 seconds of automatic smithing per full inventory without Smiths' Uniform. More frequent banking than one-bar items.",
+      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Smithing_training"
+    },
+    {
+      "method": "Bronze — 2-bar items",
+      "minLevel": 5,
+      "xpPerHour": 17500,
+      "requirements": "Banked bronze bars, hammer and anvil.",
+      "notes": "Example: scimitars. Assumes 1,400 bars/hour and approximately 39 seconds of automatic smithing per full inventory without Smiths' Uniform. More frequent banking than one-bar items.",
+      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Smithing_training"
     }
   ],
   "construction": [
