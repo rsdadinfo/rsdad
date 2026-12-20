@@ -55,13 +55,22 @@ function show(p,rates){
   const target=current===null?null:99;
   const left=valid?Math.max(0,LEVEL_XP[target]-xp):null;
   const all=Array.isArray(rates[s])?rates[s]:rates[s]?[rates[s]]:[];
-  const eligible=all.filter(m=>level>=m.minLevel&&(m.passive===true||(Number.isFinite(m.xpPerHour)&&m.xpPerHour>0))&&Object.entries(m.minOtherLevels||{}).every(([skill,min])=>skills[skill]?.level>=min));
+  const choices=all.filter(m=>m.passive===true||(Number.isFinite(m.xpPerHour)&&m.xpPerHour>0)).map(m=>{
+   const unmet=[];
+   if(level<m.minLevel)unmet.push(label(s)+" "+m.minLevel);
+   for(const [skill,min] of Object.entries(m.minOtherLevels||{})){
+    const other=skills[skill]??(skill==="runecrafting"?skills.runecraft:undefined);
+    if(levelForXP(normalizeSkill(other).xp)<min)unmet.push(label(skill)+" "+min);
+   }
+   return {method:m,unmet,locked:unmet.length>0};
+  });
+  const defaultChoice=choices.findIndex(c=>!c.locked);
   const tr=document.createElement("tr");if(current===99)tr.className="complete";
   const cell=value=>{const td=document.createElement("td");td.textContent=value;tr.append(td);return td;};
   for(const v of [label(s),current??"—",valid?fmt(xp)+(assumed?" (assumed)":""):"—"])cell(v);
   const targetCell=cell(""),xpCell=cell(left===null?"—":fmt(left));
   const methodCell=cell(""),rateCell=cell("—"),timeCell=cell("—");
-  const entry={s,xp,current,target,assumed,eligible,choice:0,xpCell,rateCell,timeCell,input:null};selections.push(entry);
+  const entry={s,xp,current,target,assumed,choices,choice:defaultChoice,xpCell,rateCell,timeCell,input:null};selections.push(entry);
   if(current!==null&&current<99){
    const input=document.createElement("input");input.type="number";input.min=String(current);input.max="99";input.step="1";input.value=String(target);input.className="goal-input";input.setAttribute("aria-label",label(s)+" target level");
    entry.input=input;targetCell.append(input);
@@ -70,28 +79,32 @@ function show(p,rates){
   }else{targetCell.textContent=current===99?"99":"—";}
   if(current===99){methodCell.textContent="Complete";timeCell.textContent="0h";}
   else if(left===null){methodCell.textContent="XP unavailable";}
-  else if(!eligible.length){methodCell.textContent=all.length?"Requirements not met":"Not covered yet";}
+  else if(!choices.length){methodCell.textContent="Not covered yet";}
   else {
    const methodWrap=document.createElement("div");methodWrap.className="method-wrap";methodCell.append(methodWrap);
    const info=document.createElement("button");info.type="button";info.className="method-info";info.textContent="i";info.setAttribute("aria-expanded","false");
    let description="";
    const updateDetail=()=>{
     if(activeInfo===info)closeMethodTip();
-    const m=eligible[entry.choice];
-    description=[m.requirements,m.notes].filter(Boolean).join(" ");
-    info.hidden=!description;info.setAttribute("aria-label","Information about "+m.method);
+    const selected=choices[entry.choice],m=selected?.method;
+    description=m?[selected.locked?"Locked — requires "+selected.unmet.join(", ")+". This rate is a preview only.",m.requirements,m.notes].filter(Boolean).join(" "):"";
+    info.hidden=!description;info.setAttribute("aria-label",m?"Information about "+m.method:"Method information");
    };
    info.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse"&&description&&!(activeInfo===info&&tipPinned))openMethodTip(info,description);});
    info.addEventListener("pointerleave",()=>{if(activeInfo===info&&!tipPinned&&!info.matches(":focus-visible"))closeMethodTip();});
    info.addEventListener("focus",()=>{if(info.matches(":focus-visible")&&description)openMethodTip(info,description);});
    info.addEventListener("blur",()=>{if(activeInfo===info)closeMethodTip();});
    info.addEventListener("click",()=>{if(activeInfo===info&&tipPinned)closeMethodTip();else if(description)openMethodTip(info,description,true);});
-   if(eligible.length>1){
+   if(choices.length>1||defaultChoice<0){
     const select=document.createElement("select");select.setAttribute("aria-label",label(s)+" training method");select.className="method-select";
-    eligible.forEach((m,i)=>{const option=document.createElement("option");option.value=String(i);option.textContent=m.method;select.append(option);});
-    select.addEventListener("change",()=>{entry.choice=Number(select.value);updateDetail();recalculate();});
+    if(defaultChoice<0){const placeholder=document.createElement("option");placeholder.value="-1";placeholder.textContent="No unlocked methods";select.append(placeholder);}
+    choices.forEach((c,i)=>{const option=document.createElement("option");option.value=String(i);option.textContent=c.method.method+(c.locked?" (Locked: "+c.unmet.join(", ")+")":"");if(c.locked){option.className="locked-option";option.style.color="#ef9999";}select.append(option);});
+    select.value=String(entry.choice);
+    const markLocked=()=>select.classList.toggle("is-locked",entry.choice<0||Boolean(choices[entry.choice]?.locked));
+    markLocked();
+    select.addEventListener("change",()=>{entry.choice=Number(select.value);markLocked();updateDetail();recalculate();});
     methodWrap.append(select);
-   }else{const name=document.createElement("span");name.textContent=eligible[0].method;methodWrap.append(name);}
+   }else{const name=document.createElement("span");name.textContent=choices[0].method.method;methodWrap.append(name);}
    methodWrap.append(info);updateDetail();
   }
   body.append(tr);
@@ -100,15 +113,16 @@ function show(p,rates){
   let total=0,missing=[],covered=0,goals=0,goalXP=0;
   const allMax=selections.every(e=>e.target===99);
   for(const entry of selections){
-   const {s,xp,current,target,eligible,choice,xpCell,rateCell,timeCell}=entry;
+   const {s,xp,current,target,choices,choice,xpCell,rateCell,timeCell}=entry;
    if(current===null){missing.push(label(s));continue;}
    const left=Math.max(0,LEVEL_XP[target]-xp);
    xpCell.textContent=fmt(left);
-   const m=eligible[choice];
+   const selected=choices[choice],m=selected?.method;
    rateCell.textContent=current===99||!m||m.passive?"—":fmt(m.xpPerHour);
+   rateCell.classList.toggle("locked-rate",Boolean(selected?.locked));
    if(left===0){timeCell.textContent="0h";continue;}
    goals++;goalXP+=left;
-   if(!m){missing.push(label(s));timeCell.textContent="—";continue;}
+   if(!m||selected.locked){missing.push(label(s));timeCell.textContent=selected?.locked?"Locked":"—";continue;}
    if(m.passive){covered++;timeCell.textContent="0h (passive)";continue;}
    const h=left/m.xpPerHour;total+=h;covered++;timeCell.textContent=hours(h);
   }
@@ -119,7 +133,7 @@ function show(p,rates){
   $("tax").textContent=!maxPlan||missing.length||ttm===null||ttm===0?"—":((total/ttm-1)*100).toFixed(0)+"%";
   $("tax-note").textContent=!maxPlan?"Select Max all (99) to compare":missing.length?"Awaiting estimates for: "+missing.join(", "):ttm===null?"Wise Old Man time to max unavailable":ttm===0?"Already maxed — no comparison needed":"Extra time vs efficient maxing";
   const assumedSkills=selections.filter(e=>e.assumed).map(e=>label(e.s));
-  const passiveGoal=selections.some(e=>e.eligible[e.choice]?.passive&&e.xp<LEVEL_XP[e.target]);
+  const passiveGoal=selections.some(e=>e.choices[e.choice]?.method.passive&&!e.choices[e.choice]?.locked&&e.xp<LEVEL_XP[e.target]);
   $("notice").textContent=(missing.length?"*Partial total only. No estimate for: "+missing.join(", ")+".":"All selected goals covered. Rates are provisional; estimates assume current methods throughout.")+(assumedSkills.length?" XP assumed for: "+assumedSkills.join(", ")+". Missing XP defaults to level 1 (0 XP), or the minimum XP for a reported level.":"")+(passiveGoal?" Hitpoints assumes zero extra hours through combat; check that your other goals provide enough XP.":"");
  }
  function setTargets(maxAll){
