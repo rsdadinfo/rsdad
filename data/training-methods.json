@@ -576,5 +576,31 @@
       "requirements": "Banked logs and a knife.",
       "notes": "Longbow rates assume roughly 1,300 unstrung bows/hour; shields have a separate provisional estimate. No stringing included."
     }
+  ],
+  "slayer": [
+    {
+      "method": "Low intensity",
+      "minLevel": 1,
+      "xpPerHour": 15000,
+      "notes": "Relaxed tasks, mainly single-target combat, minimal task optimisation. Provisional average across tasks, including routine travel and banking.",
+      "requirements": "Assumes developed combat stats and suitable equipment; supplies already available.",
+      "wikiSource": "https://oldschool.runescape.wiki/w/Slayer_training"
+    },
+    {
+      "method": "Medium intensity",
+      "minLevel": 1,
+      "xpPerHour": 25000,
+      "notes": "Mixed tasks, some cannoning or bursting where practical. Provisional average across tasks, including routine travel and banking.",
+      "requirements": "Assumes developed combat stats and suitable equipment; supplies already available.",
+      "wikiSource": "https://oldschool.runescape.wiki/w/Slayer_training"
+    },
+    {
+      "method": "High intensity",
+      "minLevel": 1,
+      "xpPerHour": 40000,
+      "notes": "More focused tasks, regular cannoning or barraging where suitable. Provisional average across tasks, including routine travel and banking.",
+      "requirements": "Assumes developed combat stats and suitable equipment; supplies already available.",
+      "wikiSource": "https://oldschool.runescape.wiki/w/Slayer_training"
+    }
   ]
 }
