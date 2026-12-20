@@ -44,3 +44,24 @@ footer{font-size:12px}
 
 /* Pixel-style display typography; preserve legible table and tooltip text. */
 .brand{font-size:32px}.eyebrow{font-size:16px}h1{font-size:64px;line-height:1.08}h2{font-size:32px}nav a,label,.search button,.goal-button,th{font-size:24px}article strong{font-size:48px}.metrics .accent{border-color:var(--gold)}.method-info{border-color:#806b35}.method-tooltip,.method-menu{border-color:#806b35}@media(max-width:850px){h1{font-size:48px}article strong{font-size:32px}}@media(max-width:620px){.brand{font-size:32px}nav a{font-size:16px}.hero h1{font-size:32px;line-height:1.15}th{font-size:16px}.search button,.goal-button,label{font-size:16px}}
+
+/* Give the calculator room on desktop; reserve narrow columns for numbers. */
+.calculator-page{max-width:1440px}
+#results table{table-layout:fixed;min-width:900px;width:100%;white-space:normal}
+#results th,#results td{padding:10px 8px;vertical-align:middle}
+#results th{line-height:1.1;overflow-wrap:normal}
+#results th:nth-child(1){width:110px}
+#results th:nth-child(2){width:62px}
+#results th:nth-child(3){width:116px}
+#results th:nth-child(4){width:78px}
+#results th:nth-child(5){width:116px}
+#results th:nth-child(7){width:88px}
+#results th:nth-child(8){width:92px}
+#results th:nth-child(2),#results th:nth-child(3),#results th:nth-child(4),#results th:nth-child(5),#results th:nth-child(7),#results th:nth-child(8){text-align:right}
+#results td:nth-child(1){overflow-wrap:anywhere}
+#results td:nth-child(2),#results td:nth-child(3),#results td:nth-child(4),#results td:nth-child(5),#results td:nth-child(7),#results td:nth-child(8){white-space:normal;overflow-wrap:anywhere}
+#results .goal-input{width:54px;max-width:100%;padding:6px 4px}
+#results .method-wrap{min-width:0}
+#results .method-trigger{flex:0 1 auto;min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;line-height:1.35}
+#results .method-trigger::after{flex-shrink:0}
+#results .method-wrap>span{min-width:0;overflow-wrap:anywhere}
