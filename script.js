@@ -35,8 +35,46 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&activeInfo){closeMe
 window.addEventListener("resize",closeMethodTip);
 window.addEventListener("scroll",closeMethodTip,true);
 
+
+// A styled listbox keeps locked text red even on browsers that ignore native option colours.
+const methodMenu=document.createElement("div");
+methodMenu.id="method-menu";methodMenu.className="method-menu";methodMenu.setAttribute("role","listbox");methodMenu.hidden=true;document.body.append(methodMenu);
+let menuTrigger=null;
+function closeMethodMenu(restore=false){
+ if(menuTrigger){menuTrigger.setAttribute("aria-expanded","false");if(restore)menuTrigger.focus();}
+ menuTrigger=null;methodMenu.hidden=true;methodMenu.replaceChildren();
+}
+function openMethodMenu(trigger,choices,choice,onSelect){
+ closeMethodTip();closeMethodMenu();menuTrigger=trigger;trigger.setAttribute("aria-expanded","true");
+ methodMenu.setAttribute("aria-label",trigger.getAttribute("aria-label")||"Training methods");
+ const options=choices.map((c,i)=>{
+  const option=document.createElement("button");option.type="button";option.className="method-option"+(c.locked?" locked-option":"");option.setAttribute("role","option");option.setAttribute("aria-selected",String(i===choice));option.textContent=c.method.method+(c.locked?" (Locked: "+c.unmet.join(", ")+")":"");option.tabIndex=-1;
+  option.addEventListener("click",()=>{onSelect(i);closeMethodMenu(true);});
+  methodMenu.append(option);return option;
+ });
+ methodMenu.hidden=false;
+ const r=trigger.getBoundingClientRect(),gap=8,w=Math.min(Math.max(r.width,270),window.innerWidth-16);
+ methodMenu.style.width=w+"px";methodMenu.style.left=Math.max(gap,Math.min(r.left,window.innerWidth-w-gap))+"px";
+ const below=window.innerHeight-r.bottom-gap,above=r.top-gap;
+ const down=below>=Math.min(220,methodMenu.scrollHeight)||below>=above;
+ methodMenu.style.maxHeight=Math.max(48,Math.min(320,down?below:above))+"px";
+ methodMenu.style.top=(down?r.bottom+4:Math.max(gap,r.top-methodMenu.offsetHeight-4))+"px";
+ const initial=options[choice]||options[0];initial?.focus();initial?.scrollIntoView({block:"nearest"});
+ methodMenu.onkeydown=e=>{const i=options.indexOf(document.activeElement);let next;
+  if(e.key==="ArrowDown")next=(i+1)%options.length;
+  else if(e.key==="ArrowUp")next=(i-1+options.length)%options.length;
+  else if(e.key==="Home")next=0;else if(e.key==="End")next=options.length-1;
+  else if(e.key==="Escape"){e.preventDefault();closeMethodMenu(true);return;}
+  else if(e.key==="Tab"){closeMethodMenu(true);return;}else return;
+  e.preventDefault();options[next].focus();options[next].scrollIntoView({block:"nearest"});
+ };
+}
+document.addEventListener("pointerdown",e=>{if(menuTrigger&&!menuTrigger.contains(e.target)&&!methodMenu.contains(e.target))closeMethodMenu();});
+window.addEventListener("resize",()=>closeMethodMenu());
+window.addEventListener("scroll",e=>{if(!methodMenu.contains(e.target)&&e.target!==methodMenu)closeMethodMenu();},true);
+
 function show(p,rates){
- closeMethodTip();
+ closeMethodTip();closeMethodMenu();
  const skills=p.latestSnapshot?.data?.skills;
  if(!skills)throw Error("No tracked XP snapshot. Update your profile on Wise Old Man first.");
  $("name").textContent=p.displayName||p.username;
@@ -62,7 +100,9 @@ function show(p,rates){
     const other=skills[skill]??(skill==="runecrafting"?skills.runecraft:undefined);
     if(levelForXP(normalizeSkill(other).xp)<min)unmet.push(label(skill)+" "+min);
    }
-   return {method:m,unmet,locked:unmet.length>0};
+   const tier=(m.rateTiers||[]).filter(t=>t.minLevel<=Math.max(level,m.minLevel)).at(-1);
+   const chosenRate=tier?{...m,xpPerHour:tier.xpPerHour}:m;
+   return {method:chosenRate,unmet,locked:unmet.length>0};
   });
   const defaultChoice=choices.findIndex(c=>!c.locked);
   const tr=document.createElement("tr");if(current===99)tr.className="complete";
@@ -96,13 +136,13 @@ function show(p,rates){
    info.addEventListener("blur",()=>{if(activeInfo===info)closeMethodTip();});
    info.addEventListener("click",()=>{if(activeInfo===info&&tipPinned)closeMethodTip();else if(description)openMethodTip(info,description,true);});
    if(choices.length>1||defaultChoice<0){
-    const select=document.createElement("select");select.setAttribute("aria-label",label(s)+" training method");select.className="method-select";
-    if(defaultChoice<0){const placeholder=document.createElement("option");placeholder.value="-1";placeholder.textContent="No unlocked methods";select.append(placeholder);}
-    choices.forEach((c,i)=>{const option=document.createElement("option");option.value=String(i);option.textContent=c.method.method+(c.locked?" (Locked: "+c.unmet.join(", ")+")":"");if(c.locked){option.className="locked-option";option.style.color="#ef9999";}select.append(option);});
-    select.value=String(entry.choice);
-    const markLocked=()=>select.classList.toggle("is-locked",entry.choice<0||Boolean(choices[entry.choice]?.locked));
+    const select=document.createElement("button");select.type="button";select.setAttribute("aria-label",label(s)+" training method");select.setAttribute("aria-haspopup","listbox");select.setAttribute("aria-expanded","false");select.setAttribute("aria-controls",methodMenu.id);select.className="method-select method-trigger";
+    const markLocked=()=>{const c=choices[entry.choice];select.textContent=c?c.method.method+(c.locked?" (Locked: "+c.unmet.join(", ")+")":""):"No unlocked methods";select.classList.toggle("is-locked",!c||c.locked);};
     markLocked();
-    select.addEventListener("change",()=>{entry.choice=Number(select.value);markLocked();updateDetail();recalculate();});
+    const onSelect=i=>{entry.choice=i;markLocked();updateDetail();recalculate();};
+    const toggle=()=>{if(menuTrigger===select)closeMethodMenu(true);else openMethodMenu(select,choices,entry.choice,onSelect);};
+    select.addEventListener("click",toggle);
+    select.addEventListener("keydown",e=>{if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();if(menuTrigger!==select)openMethodMenu(select,choices,entry.choice,onSelect);}});
     methodWrap.append(select);
    }else{const name=document.createElement("span");name.textContent=choices[0].method.method;methodWrap.append(name);}
    methodWrap.append(info);updateDetail();
@@ -134,7 +174,7 @@ function show(p,rates){
   $("tax-note").textContent=!maxPlan?"Select Max all (99) to compare":missing.length?"Awaiting estimates for: "+missing.join(", "):ttm===null?"Wise Old Man time to max unavailable":ttm===0?"Already maxed — no comparison needed":"Extra time vs efficient maxing";
   const assumedSkills=selections.filter(e=>e.assumed).map(e=>label(e.s));
   const passiveGoal=selections.some(e=>e.choices[e.choice]?.method.passive&&!e.choices[e.choice]?.locked&&e.xp<LEVEL_XP[e.target]);
-  $("notice").textContent=(missing.length?"*Partial total only. No estimate for: "+missing.join(", ")+".":"All selected goals covered. Rates are provisional; estimates assume current methods throughout.")+(assumedSkills.length?" XP assumed for: "+assumedSkills.join(", ")+". Missing XP defaults to level 1 (0 XP), or the minimum XP for a reported level.":"")+(passiveGoal?" Hitpoints assumes zero extra hours through combat; check that your other goals provide enough XP.":"");
+  $("notice").textContent=(missing.length?"*Partial total only. No estimate for: "+missing.join(", ")+".":"All selected goals covered. Rates are provisional; estimates assume current methods and rates throughout.")+(assumedSkills.length?" XP assumed for: "+assumedSkills.join(", ")+". Missing XP defaults to level 1 (0 XP), or the minimum XP for a reported level.":"")+(passiveGoal?" Hitpoints assumes zero extra hours through combat; check that your other goals provide enough XP.":"");
  }
  function setTargets(maxAll){
   for(const e of selections){if(e.current===null)continue;e.target=maxAll?99:Math.min(99,e.current+1);if(e.input)e.input.value=String(e.target);}
