@@ -904,22 +904,22 @@
     {
       "method": "Tree runs",
       "minLevel": 15,
-      "xpPerHour": 29000,
+      "xpPerHour": 14000,
       "rateTiers": [
         {
           "minLevel": 15,
-          "xpPerHour": 29000,
+          "xpPerHour": 14000,
           "averageDailyXP": 2913,
-          "averageDailyMinutes": 6,
+          "averageDailyMinutes": 12,
           "trees": [
             "oak"
           ]
         },
         {
           "minLevel": 27,
-          "xpPerHour": 52000,
+          "xpPerHour": 26000,
           "averageDailyXP": 10548,
-          "averageDailyMinutes": 12,
+          "averageDailyMinutes": 24,
           "trees": [
             "oak",
             "apple"
@@ -927,9 +927,9 @@
         },
         {
           "minLevel": 30,
-          "xpPerHour": 82000,
+          "xpPerHour": 41000,
           "averageDailyXP": 16524,
-          "averageDailyMinutes": 12,
+          "averageDailyMinutes": 24,
           "trees": [
             "willow",
             "apple"
@@ -937,9 +937,9 @@
         },
         {
           "minLevel": 33,
-          "xpPerHour": 99000,
+          "xpPerHour": 49000,
           "averageDailyXP": 19938,
-          "averageDailyMinutes": 12,
+          "averageDailyMinutes": 24,
           "trees": [
             "willow",
             "banana"
@@ -947,9 +947,9 @@
         },
         {
           "minLevel": 35,
-          "xpPerHour": 133000,
+          "xpPerHour": 66000,
           "averageDailyXP": 29705,
-          "averageDailyMinutes": 13.33,
+          "averageDailyMinutes": 26.66,
           "trees": [
             "willow",
             "banana",
@@ -958,9 +958,9 @@
         },
         {
           "minLevel": 39,
-          "xpPerHour": 153000,
+          "xpPerHour": 76000,
           "averageDailyXP": 34176,
-          "averageDailyMinutes": 13.33,
+          "averageDailyMinutes": 26.66,
           "trees": [
             "willow",
             "orange",
@@ -969,9 +969,9 @@
         },
         {
           "minLevel": 42,
-          "xpPerHour": 165000,
+          "xpPerHour": 82000,
           "averageDailyXP": 36877,
-          "averageDailyMinutes": 13.33,
+          "averageDailyMinutes": 26.66,
           "trees": [
             "willow",
             "curry",
@@ -980,9 +980,9 @@
         },
         {
           "minLevel": 45,
-          "xpPerHour": 219000,
+          "xpPerHour": 109000,
           "averageDailyXP": 48678,
-          "averageDailyMinutes": 13.33,
+          "averageDailyMinutes": 26.66,
           "trees": [
             "maple",
             "curry",
@@ -991,9 +991,9 @@
         },
         {
           "minLevel": 51,
-          "xpPerHour": 266000,
+          "xpPerHour": 133000,
           "averageDailyXP": 59207,
-          "averageDailyMinutes": 13.33,
+          "averageDailyMinutes": 26.66,
           "trees": [
             "maple",
             "pineapple",
@@ -1002,9 +1002,9 @@
         },
         {
           "minLevel": 55,
-          "xpPerHour": 301000,
+          "xpPerHour": 150000,
           "averageDailyXP": 65224,
-          "averageDailyMinutes": 13,
+          "averageDailyMinutes": 26,
           "trees": [
             "maple",
             "pineapple",
@@ -1013,9 +1013,9 @@
         },
         {
           "minLevel": 57,
-          "xpPerHour": 345000,
+          "xpPerHour": 172000,
           "averageDailyXP": 74756,
-          "averageDailyMinutes": 13,
+          "averageDailyMinutes": 26,
           "trees": [
             "maple",
             "papaya",
@@ -1024,9 +1024,9 @@
         },
         {
           "minLevel": 60,
-          "xpPerHour": 447000,
+          "xpPerHour": 223000,
           "averageDailyXP": 96971,
-          "averageDailyMinutes": 13,
+          "averageDailyMinutes": 26,
           "trees": [
             "yew",
             "papaya",
@@ -1035,9 +1035,9 @@
         },
         {
           "minLevel": 65,
-          "xpPerHour": 446000,
+          "xpPerHour": 223000,
           "averageDailyXP": 104122,
-          "averageDailyMinutes": 14,
+          "averageDailyMinutes": 28,
           "trees": [
             "yew",
             "papaya",
@@ -1046,9 +1046,9 @@
         },
         {
           "minLevel": 66,
-          "xpPerHour": 455000,
+          "xpPerHour": 227000,
           "averageDailyXP": 106267,
-          "averageDailyMinutes": 14,
+          "averageDailyMinutes": 28,
           "trees": [
             "yew",
             "papaya",
@@ -1057,9 +1057,9 @@
         },
         {
           "minLevel": 68,
-          "xpPerHour": 561000,
+          "xpPerHour": 280000,
           "averageDailyXP": 131042,
-          "averageDailyMinutes": 14,
+          "averageDailyMinutes": 28,
           "trees": [
             "yew",
             "palm",
@@ -1068,9 +1068,9 @@
         },
         {
           "minLevel": 72,
-          "xpPerHour": 585000,
+          "xpPerHour": 292000,
           "averageDailyXP": 156075,
-          "averageDailyMinutes": 16,
+          "averageDailyMinutes": 32,
           "trees": [
             "yew",
             "palm",
@@ -1080,9 +1080,9 @@
         },
         {
           "minLevel": 75,
-          "xpPerHour": 762000,
+          "xpPerHour": 381000,
           "averageDailyXP": 203412,
-          "averageDailyMinutes": 16,
+          "averageDailyMinutes": 32,
           "trees": [
             "magic",
             "palm",
@@ -1092,9 +1092,9 @@
         },
         {
           "minLevel": 80,
-          "xpPerHour": 772000,
+          "xpPerHour": 386000,
           "averageDailyXP": 206009,
-          "averageDailyMinutes": 16,
+          "averageDailyMinutes": 32,
           "trees": [
             "magic",
             "palm",
@@ -1104,9 +1104,9 @@
         },
         {
           "minLevel": 81,
-          "xpPerHour": 938000,
+          "xpPerHour": 469000,
           "averageDailyXP": 250321,
-          "averageDailyMinutes": 16,
+          "averageDailyMinutes": 32,
           "trees": [
             "magic",
             "dragonfruit",
@@ -1116,9 +1116,9 @@
         },
         {
           "minLevel": 85,
-          "xpPerHour": 942000,
+          "xpPerHour": 471000,
           "averageDailyXP": 282621,
-          "averageDailyMinutes": 18,
+          "averageDailyMinutes": 36,
           "trees": [
             "magic",
             "dragonfruit",
@@ -1129,9 +1129,9 @@
         },
         {
           "minLevel": 90,
-          "xpPerHour": 946000,
+          "xpPerHour": 473000,
           "averageDailyXP": 287157,
-          "averageDailyMinutes": 18.2,
+          "averageDailyMinutes": 36.4,
           "trees": [
             "magic",
             "dragonfruit",
@@ -1143,9 +1143,9 @@
         },
         {
           "minLevel": 92,
-          "xpPerHour": 951000,
+          "xpPerHour": 475000,
           "averageDailyXP": 285313,
-          "averageDailyMinutes": 18,
+          "averageDailyMinutes": 36,
           "trees": [
             "magic",
             "dragonfruit",
@@ -1157,7 +1157,7 @@
         }
       ],
       "requirements": "Banked best unlocked saplings and protection payments, relevant quest and patch access, and suitable teleports.",
-      "notes": "Level-dependent estimate using the highest XP regular, fruit and hardwood trees unlocked at your current Farming level, plus calquat, celastrus and redwood when unlocked. Assumes one daily regular/fruit/special run, approximately one minute per patch, with hardwood and redwood growth cycles averaged over several days. Assumes access to six regular and six fruit patches (seven at Farming Guild unlocks), four hardwood and two calquat patches; excludes Sailing-specific patches, crystal and spirit trees. Active play time only; no growth time, seed gathering, sapling preparation or failed crops. Rates rounded down to 1,000 XP/h.",
+      "notes": "Level-dependent estimate using the highest XP regular, fruit and hardwood trees unlocked at your current Farming level, plus calquat, celastrus and redwood when unlocked. Assumes one daily regular/fruit/special run, approximately two minutes per patch, including travel, banking and interruptions, with hardwood and redwood growth cycles averaged over several days. Assumes access to six regular and six fruit patches (seven at Farming Guild unlocks), four hardwood and two calquat patches; excludes Sailing-specific patches, crystal and spirit trees. Active play time only; no growth time, seed gathering, sapling preparation or failed crops. Rates rounded down to 1,000 XP/h. This is an effective XP rate per active hour, not XP obtainable in one continuous hour. Actual runs depend on patch and teleport unlocks.",
       "wikiSource": "https://oldschool.runescape.wiki/w/Farming_training"
     }
   ],
