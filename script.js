@@ -14,7 +14,29 @@ function normalizeSkill(stat){
  const level=Number.isInteger(reported)&&reported>=1?Math.min(99,reported):1;
  return {xp:LEVEL_XP[level],assumed:true};
 }
+// One shared fixed-position information bubble, outside the scrollable table.
+const methodTip=document.createElement("div");
+methodTip.id="method-tooltip";methodTip.className="method-tooltip";methodTip.setAttribute("role","tooltip");methodTip.hidden=true;document.body.append(methodTip);
+let activeInfo=null,tipPinned=false;
+function closeMethodTip(){
+ if(activeInfo){activeInfo.setAttribute("aria-expanded","false");activeInfo.removeAttribute("aria-describedby");}
+ activeInfo=null;tipPinned=false;methodTip.hidden=true;
+}
+function openMethodTip(button,description,pinned=false){
+ if(activeInfo&&activeInfo!==button)closeMethodTip();
+ activeInfo=button;tipPinned=pinned;methodTip.textContent=description;methodTip.hidden=false;
+ button.setAttribute("aria-expanded","true");button.setAttribute("aria-describedby",methodTip.id);
+ const r=button.getBoundingClientRect(),gap=8,w=methodTip.offsetWidth,h=methodTip.offsetHeight;
+ methodTip.style.left=Math.max(gap,Math.min(r.left+r.width/2-w/2,window.innerWidth-w-gap))+"px";
+ methodTip.style.top=Math.max(gap,Math.min(r.bottom+gap+h<=window.innerHeight?r.bottom+gap:r.top-h-gap,window.innerHeight-h-gap))+"px";
+}
+document.addEventListener("pointerdown",e=>{if(activeInfo&&!activeInfo.contains(e.target)&&!methodTip.contains(e.target))closeMethodTip();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&activeInfo){closeMethodTip();e.preventDefault();}});
+window.addEventListener("resize",closeMethodTip);
+window.addEventListener("scroll",closeMethodTip,true);
+
 function show(p,rates){
+ closeMethodTip();
  const skills=p.latestSnapshot?.data?.skills;
  if(!skills)throw Error("No tracked XP snapshot. Update your profile on Wise Old Man first.");
  $("name").textContent=p.displayName||p.username;
@@ -50,20 +72,27 @@ function show(p,rates){
   else if(left===null){methodCell.textContent="XP unavailable";}
   else if(!eligible.length){methodCell.textContent=all.length?"Requirements not met":"Not covered yet";}
   else {
-   const detail=document.createElement("small");detail.className="method-detail";
+   const methodWrap=document.createElement("div");methodWrap.className="method-wrap";methodCell.append(methodWrap);
+   const info=document.createElement("button");info.type="button";info.className="method-info";info.textContent="i";info.setAttribute("aria-expanded","false");
+   let description="";
    const updateDetail=()=>{
-    const m=eligible[entry.choice];detail.replaceChildren();
-    const description=[m.requirements,m.notes].filter(Boolean).join(" ");
-    if(description)detail.textContent=description;
-    detail.hidden=!detail.textContent;
+    if(activeInfo===info)closeMethodTip();
+    const m=eligible[entry.choice];
+    description=[m.requirements,m.notes].filter(Boolean).join(" ");
+    info.hidden=!description;info.setAttribute("aria-label","Information about "+m.method);
    };
+   info.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse"&&description&&!(activeInfo===info&&tipPinned))openMethodTip(info,description);});
+   info.addEventListener("pointerleave",()=>{if(activeInfo===info&&!tipPinned&&!info.matches(":focus-visible"))closeMethodTip();});
+   info.addEventListener("focus",()=>{if(info.matches(":focus-visible")&&description)openMethodTip(info,description);});
+   info.addEventListener("blur",()=>{if(activeInfo===info)closeMethodTip();});
+   info.addEventListener("click",()=>{if(activeInfo===info&&tipPinned)closeMethodTip();else if(description)openMethodTip(info,description,true);});
    if(eligible.length>1){
     const select=document.createElement("select");select.setAttribute("aria-label",label(s)+" training method");select.className="method-select";
     eligible.forEach((m,i)=>{const option=document.createElement("option");option.value=String(i);option.textContent=m.method;select.append(option);});
     select.addEventListener("change",()=>{entry.choice=Number(select.value);updateDetail();recalculate();});
-    methodCell.append(select);
-   }else{const name=document.createElement("span");name.textContent=eligible[0].method;methodCell.append(name);}
-   methodCell.append(detail);updateDetail();
+    methodWrap.append(select);
+   }else{const name=document.createElement("span");name.textContent=eligible[0].method;methodWrap.append(name);}
+   methodWrap.append(info);updateDetail();
   }
   body.append(tr);
  }
