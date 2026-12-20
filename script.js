@@ -61,7 +61,7 @@ window.addEventListener("scroll",closeMethodTip,true);
 
 
 // Column headings share the method information bubble.
-for(const [id,description] of [["target-heading","Targets start at 99. Choose any level from your current level to 99. Set it to your current level to skip the skill."],["rate-heading","Starting XP rate. Hover or tap the + for future rate information. Dad Hours include those increases. Locked methods start at their unlock rate."],["hours-heading","Estimated hours to your target using your selected method, including faster rates as you level up. Locked methods assume the first available rate before unlocking."]]){
+for(const [id,description] of [["target-heading","Targets start at 99. Choose any level from your current level to 99. Set it to your current level to skip the skill."],["rate-heading","Starting XP rate. Hover or tap the + for future rate information. Dad Hours include those increases. Custom rates are fixed. Locked methods start at their unlock rate."],["hours-heading","Estimated hours to your target using your selected method, including faster rates as you level up. Locked methods assume the first available rate before unlocking."]]){
  const heading=$(id);
  heading.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse"&&!(activeInfo===heading&&tipPinned))openMethodTip(heading,description);});
  heading.addEventListener("pointerleave",()=>{if(activeInfo===heading&&!tipPinned&&!heading.matches(":focus-visible"))closeMethodTip();});
@@ -118,6 +118,7 @@ function show(p,rates){
  $("ehp").textContent=ttm===null?"Unavailable":hours(ttm);
  const body=$("rows");body.replaceChildren();
  const selections=[];
+ const customToggle=$("custom-rates");customToggle.checked=false;
  for(const s of SKILLS){
   const stat=skills[s]??(s==="runecrafting"?skills.runecraft:undefined);
   const {xp,assumed}=normalizeSkill(stat);
@@ -154,18 +155,35 @@ function show(p,rates){
   ratePlus.addEventListener("focus",()=>{if(rateDescription&&ratePlus.matches(":focus-visible"))openMethodTip(ratePlus,rateDescription);});
   ratePlus.addEventListener("blur",()=>{if(activeInfo===ratePlus)closeMethodTip();});
   ratePlus.addEventListener("click",()=>{if(activeInfo===ratePlus&&tipPinned)closeMethodTip();else if(rateDescription)openMethodTip(ratePlus,rateDescription,true);});
-  rateWrap.append(rateValue,ratePlus);rateCell.replaceChildren(rateWrap);
-  const updateRate=(target,m)=>{
+  const rateInput=document.createElement("input");rateInput.type="number";rateInput.min="1";rateInput.step="1";rateInput.inputMode="numeric";rateInput.className="custom-rate-input";rateInput.hidden=true;
+  rateInput.setAttribute("aria-label",label(s)+" custom XP per hour");
+  rateWrap.append(rateValue,rateInput,ratePlus);rateCell.replaceChildren(rateWrap);
+  const updateRate=(target,m,override,keepInput=false)=>{
    if(activeInfo===ratePlus)closeMethodTip();
-   const value=current===99||!m||m.passive?"—":startingRateLabel(xp,target,m);
+   const editable=customToggle.checked&&current!==99&&!!m&&!m.passive;
+   const value=current===99||!m||m.passive?"—":override!==undefined?fmt(override):startingRateLabel(xp,target,m);
    const increasing=value.endsWith("+");rateValue.textContent=increasing?value.slice(0,-1):value;
+   rateValue.hidden=editable;rateInput.hidden=!editable;
+   rateInput.classList.toggle("is-custom",override!==undefined);
+   if(!keepInput){rateInput.value=editable?String(override??m.xpPerHour):"";rateInput.removeAttribute("aria-invalid");}
+   rateCell.classList.toggle("custom-rate",override!==undefined);
    ratePlus.hidden=!increasing;rateDescription="";
    if(increasing){
     const next=(m.rateTiers||[]).find(t=>t.minLevel>Math.max(current,m.minLevel)&&t.minLevel<target&&t.xpPerHour>m.xpPerHour);
     rateDescription="XP/h increases as you level up. Dad Hours already include the higher rates."+(next?" Next: level "+next.minLevel+" — "+fmt(next.xpPerHour)+" XP/h.":"");
    }
   };
-  const entry={s,xp,current,target,assumed,choices,choice:defaultChoice,xpCell,rateCell,timeCell,input:null,updateRate};selections.push(entry);
+  const entry={s,xp,current,target,assumed,choices,choice:defaultChoice,xpCell,rateCell,timeCell,input:null,updateRate,customRates:new Map()};selections.push(entry);
+  rateInput.addEventListener("input",()=>{
+   const m=choices[entry.choice]?.method;
+   if(!customToggle.checked||!m||m.passive||current===99)return;
+   const raw=rateInput.value,n=Number(raw);
+   if(raw===""||n===m.xpPerHour){entry.customRates.delete(entry.choice);rateInput.removeAttribute("aria-invalid");}
+   else if(Number.isSafeInteger(n)&&n>0){entry.customRates.set(entry.choice,n);rateInput.removeAttribute("aria-invalid");}
+   else {rateInput.setAttribute("aria-invalid","true");return;}
+   recalculate(entry);
+  });
+  rateInput.addEventListener("blur",()=>recalculate());
   if(current!==null&&current<99){
    const input=document.createElement("input");input.type="number";input.min=String(current);input.max="99";input.step="1";input.value=String(target);input.className="goal-input";input.setAttribute("aria-label",label(s)+" target level");
    entry.input=input;targetCell.append(input);
@@ -182,7 +200,7 @@ function show(p,rates){
    const updateDetail=()=>{
     if(activeInfo===info)closeMethodTip();
     const selected=choices[entry.choice],m=selected?.method;
-    description=m?[selected.locked?"Locked — requires "+selected.unmet.join(", ")+". Pre-unlock XP uses the first available rate; extra unlock time is excluded.":"",m.requirements,m.notes,m.rateTiers?.length?"Hover or tap + beside XP/h for future rate information.":""].filter(Boolean).join(" "):"";
+    description=m?[selected.locked?"Locked — requires "+selected.unmet.join(", ")+". Pre-unlock XP uses the first available rate; extra unlock time is excluded.":"",m.requirements,m.notes,m.rateTiers?.length?"Standard rates can increase with level; custom rates are fixed.":""].filter(Boolean).join(" "):"";
     info.hidden=!description;info.setAttribute("aria-label",m?"Information about "+m.method:"Method information");
    };
    info.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse"&&description&&!(activeInfo===info&&tipPinned))openMethodTip(info,description);});
@@ -208,8 +226,8 @@ function show(p,rates){
  $("maxed-count").textContent=maxed+" / "+SKILLS.length;
  $("maxed-progress").max=SKILLS.length;$("maxed-progress").value=maxed;
  $("maxed-percent").textContent=(maxed/SKILLS.length*100).toLocaleString("en-GB",{maximumFractionDigits:1})+"% of skills at level 99";
- function recalculate(){
-  let total=0,missing=[],planned=[],covered=0,goals=0,goalXP=0;
+ function recalculate(editingEntry=null){
+  let total=0,missing=[],planned=[],covered=0,goals=0,goalXP=0,customCount=0;
   const allMax=selections.every(e=>e.target===99);
   for(const entry of selections){
    const {s,xp,current,target,choices,choice,xpCell,rateCell,timeCell}=entry;
@@ -217,7 +235,9 @@ function show(p,rates){
    const left=Math.max(0,LEVEL_XP[target]-xp);
    xpCell.textContent=fmt(left);
    const selected=choices[choice],m=selected?.method;
-   entry.updateRate(target,m);
+   const override=customToggle.checked?entry.customRates.get(choice):undefined;
+   entry.updateRate(target,m,override,editingEntry===entry);
+   if(override!==undefined&&left>0)customCount++;
    rateCell.classList.toggle("locked-rate",Boolean(selected?.locked));
    timeCell.classList.toggle("locked-rate",Boolean(selected?.locked&&left>0));
    if(left===0){timeCell.textContent="0h";continue;}
@@ -225,7 +245,7 @@ function show(p,rates){
    if(!m){missing.push(label(s));timeCell.textContent="—";continue;}
    if(selected.locked)planned.push(label(s));
    if(m.passive){covered++;timeCell.textContent="0h (passive)";continue;}
-   const h=trainingHours(xp,target,m);total+=h;covered++;timeCell.textContent=hours(h);
+   const h=override!==undefined?left/override:trainingHours(xp,target,m);total+=h;covered++;timeCell.textContent=hours(h);
   }
   $("goal-summary").textContent=(allMax?"Max all":selections.every(e=>e.current===null||e.target===e.current)?"Current levels":selections.every(e=>e.current===null||e.target===Math.min(99,e.current+1))?"Next level goals":"Custom goals")+" · "+fmt(goalXP)+" known XP remaining";
   $("dhp").textContent=covered||!missing.length?hours(total)+(missing.length||planned.length?"*":""):"—";
@@ -243,7 +263,7 @@ function show(p,rates){
   $("road-note").textContent=missing.length?"Select methods for all remaining goals to estimate a timeframe.":goals?"Based on "+hours(total)+" of estimated Dad Hours"+(planned.length?" · Includes locked methods*":"")+".":allMax?"All 24 skills at level 99.":"All selected targets reached.";
   const assumedSkills=selections.filter(e=>e.assumed).map(e=>label(e.s));
   const passiveGoal=selections.some(e=>e.choices[e.choice]?.method.passive&&!e.choices[e.choice]?.locked&&e.xp<LEVEL_XP[e.target]);
-  $("notice").textContent=(missing.length?"*Partial total only. No estimate for: "+missing.join(", ")+".":"All selected goals covered. Rates are provisional and account for faster training at higher levels where applicable (e.g. ZMI and shipwreck salvaging).")+(planned.length?" *Includes locked methods: "+planned.join(", ")+". Pre-unlock XP uses the first available rate; extra time to unlock these methods is not included.":"")+(assumedSkills.length?" XP assumed for: "+assumedSkills.join(", ")+". Missing XP defaults to level 1 (0 XP), or the minimum XP for a reported level.":"")+(passiveGoal?" Hitpoints assumes zero extra hours through combat; check that your other goals provide enough XP.":"");
+  $("notice").textContent=(missing.length?"*Partial total only. No estimate for: "+missing.join(", ")+".":"All selected goals covered. Rates are provisional and account for faster training at higher levels where applicable (e.g. ZMI and shipwreck salvaging).")+(customCount?" "+customCount+" selected "+(customCount===1?"goal uses a custom fixed XP rate.":"goals use custom fixed XP rates."):"")+(planned.length?" *Includes locked methods: "+planned.join(", ")+". Pre-unlock XP uses the first available or custom rate; extra time to unlock these methods is not included.":"")+(assumedSkills.length?" XP assumed for: "+assumedSkills.join(", ")+". Missing XP defaults to level 1 (0 XP), or the minimum XP for a reported level.":"")+(passiveGoal?" Hitpoints assumes zero extra hours through combat; check that your other goals provide enough XP.":"");
  }
  function setTargets(mode){
   for(const e of selections){if(e.current===null)continue;e.target=mode==="max"?99:mode==="current"?e.current:Math.min(99,e.current+1);if(e.input)e.input.value=String(e.target);}
@@ -252,7 +272,8 @@ function show(p,rates){
  $("next-goals").onclick=()=>setTargets("next");
  $("max-goals").onclick=()=>setTargets("max");
  $("current-goals").onclick=()=>setTargets("current");
- $("weekly-hours").oninput=recalculate;
+ customToggle.onchange=()=>{if(!customToggle.checked){for(const e of selections)e.customRates.clear();}recalculate();};
+ $("weekly-hours").oninput=()=>recalculate();
  recalculate();
  $("results").hidden=false;
 }
