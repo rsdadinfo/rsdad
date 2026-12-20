@@ -116,5 +116,70 @@
     "minLevel": 1,
     "xpPerHour": 30000,
     "notes": "Temporary estimate across all levels; not a verified method or level-specific rate."
-  }
+  },
+  "firemaking": [
+    {
+      "method": "Redwood bonfires",
+      "minLevel": 90,
+      "xpPerHour": 200000,
+      "wikiXpPerHour": 232750,
+      "wikiSource": "https://oldschool.runescape.wiki/w/Forester%27s_Campfire",
+      "requirements": "Banked logs and a campfire next to a bank.",
+      "notes": "Automatic burning; approximately 2.5 minutes per full inventory. Assumes logs are already obtained."
+    },
+    {
+      "method": "Magic bonfires",
+      "minLevel": 75,
+      "xpPerHour": 175000,
+      "wikiXpPerHour": 201994,
+      "wikiSource": "https://oldschool.runescape.wiki/w/Forester%27s_Campfire",
+      "requirements": "Banked logs and a campfire next to a bank.",
+      "notes": "Automatic burning; approximately 2.5 minutes per full inventory. Assumes logs are already obtained."
+    },
+    {
+      "method": "Yew bonfires",
+      "minLevel": 60,
+      "xpPerHour": 115000,
+      "wikiXpPerHour": 134663,
+      "wikiSource": "https://oldschool.runescape.wiki/w/Forester%27s_Campfire",
+      "requirements": "Banked logs and a campfire next to a bank.",
+      "notes": "Automatic burning; approximately 2.5 minutes per full inventory. Assumes logs are already obtained."
+    },
+    {
+      "method": "Maple bonfires",
+      "minLevel": 45,
+      "xpPerHour": 75000,
+      "wikiXpPerHour": 89775,
+      "wikiSource": "https://oldschool.runescape.wiki/w/Forester%27s_Campfire",
+      "requirements": "Banked logs and a campfire next to a bank.",
+      "notes": "Automatic burning; approximately 2.5 minutes per full inventory. Assumes logs are already obtained."
+    },
+    {
+      "method": "Willow bonfires",
+      "minLevel": 30,
+      "xpPerHour": 50000,
+      "wikiXpPerHour": 59850,
+      "wikiSource": "https://oldschool.runescape.wiki/w/Forester%27s_Campfire",
+      "requirements": "Banked logs and a campfire next to a bank.",
+      "notes": "Automatic burning; approximately 2.5 minutes per full inventory. Assumes logs are already obtained."
+    },
+    {
+      "method": "Oak bonfires",
+      "minLevel": 15,
+      "xpPerHour": 35000,
+      "wikiXpPerHour": 39900,
+      "wikiSource": "https://oldschool.runescape.wiki/w/Forester%27s_Campfire",
+      "requirements": "Banked logs and a campfire next to a bank.",
+      "notes": "Automatic burning; approximately 2.5 minutes per full inventory. Assumes logs are already obtained."
+    },
+    {
+      "method": "Regular log bonfires",
+      "minLevel": 1,
+      "xpPerHour": 22500,
+      "wikiXpPerHour": 26600,
+      "wikiSource": "https://oldschool.runescape.wiki/w/Forester%27s_Campfire",
+      "requirements": "Banked logs and a campfire next to a bank.",
+      "notes": "Automatic burning; approximately 2.5 minutes per full inventory. Assumes logs are already obtained."
+    }
+  ]
 }
