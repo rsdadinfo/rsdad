@@ -656,11 +656,11 @@
         },
         {
           "minLevel": 76,
-          "xpPerHour": 100000
+          "xpPerHour": 90000
         },
         {
           "minLevel": 84,
-          "xpPerHour": 115000
+          "xpPerHour": 100000
         }
       ],
       "requirements": "Suitable boat and unlocked ports.",
