@@ -54,8 +54,7 @@ function show(p,rates){
    const updateDetail=()=>{
     const m=eligible[entry.choice];detail.replaceChildren();
     const description=[m.requirements,m.notes].filter(Boolean).join(" ");
-    if(description)detail.append(document.createTextNode(description+" "));
-    if(m.wikiSource){const a=document.createElement("a");a.href=m.wikiSource;a.target="_blank";a.rel="noopener noreferrer";a.textContent="Wiki";detail.append(a);}
+    if(description)detail.textContent=description;
     detail.hidden=!detail.textContent;
    };
    if(eligible.length>1){
