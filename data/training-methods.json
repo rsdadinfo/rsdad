@@ -643,5 +643,273 @@
       "requirements": "Assumes developed combat stats and suitable equipment; supplies already available.",
       "wikiSource": "https://oldschool.runescape.wiki/w/Slayer_training"
     }
-  ]
+  ],
+  "attack": [
+    {
+      "method": "Nightmare Zone",
+      "minLevel": 1,
+      "xpPerHour": 70000,
+      "requirements": "Five eligible boss quests; suitable gear and absorption potions.",
+      "notes": "Provisional high-level single-skill XP rate. Actual rates depend on gear, combat stats and downtime; shared combat and Slayer XP is not deducted.",
+      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_melee_training"
+    },
+    {
+      "method": "Gemstone Crab",
+      "minLevel": 1,
+      "xpPerHour": 65000,
+      "requirements": "Access to Tlati Rainforest; relocate roughly every ten minutes.",
+      "notes": "Provisional high-level single-skill XP rate. Actual rates depend on gear, combat stats and downtime; shared combat and Slayer XP is not deducted.",
+      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_melee_training"
+    },
+    {
+      "method": "Ammonite crabs",
+      "minLevel": 1,
+      "xpPerHour": 55000,
+      "requirements": "Fossil Island access; periodically reset aggression.",
+      "notes": "Provisional high-level single-skill XP rate. Actual rates depend on gear, combat stats and downtime; shared combat and Slayer XP is not deducted.",
+      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_melee_training"
+    },
+    {
+      "method": "Sulphur naguas",
+      "minLevel": 1,
+      "xpPerHour": 100000,
+      "requirements": "Partial Perilous Moons, 48 Slayer, suitable weapon and sustain.",
+      "notes": "Provisional high-level single-skill XP rate. Actual rates depend on gear, combat stats and downtime; shared combat and Slayer XP is not deducted.",
+      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_melee_training"
+    },
+    {
+      "method": "Bandits",
+      "minLevel": 1,
+      "xpPerHour": 45000,
+      "requirements": "Saradomin or Zamorak item for aggression; suitable gear and sustain.",
+      "notes": "Provisional high-level single-skill XP rate. Actual rates depend on gear, combat stats and downtime; shared combat and Slayer XP is not deducted.",
+      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_melee_training"
+    },
+    {
+      "method": "Slayer",
+      "minLevel": 1,
+      "xpPerHour": 45000,
+      "requirements": "Suitable tasks and gear; time overlaps with Slayer goals.",
+      "notes": "Provisional high-level single-skill XP rate. Actual rates depend on gear, combat stats and downtime; shared combat and Slayer XP is not deducted.",
+      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_melee_training"
+    }
+  ],
+  "strength": [
+    {
+      "method": "Nightmare Zone",
+      "minLevel": 1,
+      "xpPerHour": 70000,
+      "requirements": "Five eligible boss quests; suitable gear and absorption potions.",
+      "notes": "Provisional high-level single-skill XP rate. Actual rates depend on gear, combat stats and downtime; shared combat and Slayer XP is not deducted.",
+      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_melee_training"
+    },
+    {
+      "method": "Gemstone Crab",
+      "minLevel": 1,
+      "xpPerHour": 65000,
+      "requirements": "Access to Tlati Rainforest; relocate roughly every ten minutes.",
+      "notes": "Provisional high-level single-skill XP rate. Actual rates depend on gear, combat stats and downtime; shared combat and Slayer XP is not deducted.",
+      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_melee_training"
+    },
+    {
+      "method": "Ammonite crabs",
+      "minLevel": 1,
+      "xpPerHour": 55000,
+      "requirements": "Fossil Island access; periodically reset aggression.",
+      "notes": "Provisional high-level single-skill XP rate. Actual rates depend on gear, combat stats and downtime; shared combat and Slayer XP is not deducted.",
+      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_melee_training"
+    },
+    {
+      "method": "Sulphur naguas",
+      "minLevel": 1,
+      "xpPerHour": 100000,
+      "requirements": "Partial Perilous Moons, 48 Slayer, suitable weapon and sustain.",
+      "notes": "Provisional high-level single-skill XP rate. Actual rates depend on gear, combat stats and downtime; shared combat and Slayer XP is not deducted.",
+      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_melee_training"
+    },
+    {
+      "method": "Bandits",
+      "minLevel": 1,
+      "xpPerHour": 45000,
+      "requirements": "Saradomin or Zamorak item for aggression; suitable gear and sustain.",
+      "notes": "Provisional high-level single-skill XP rate. Actual rates depend on gear, combat stats and downtime; shared combat and Slayer XP is not deducted.",
+      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_melee_training"
+    },
+    {
+      "method": "Slayer",
+      "minLevel": 1,
+      "xpPerHour": 45000,
+      "requirements": "Suitable tasks and gear; time overlaps with Slayer goals.",
+      "notes": "Provisional high-level single-skill XP rate. Actual rates depend on gear, combat stats and downtime; shared combat and Slayer XP is not deducted.",
+      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_melee_training"
+    }
+  ],
+  "defence": [
+    {
+      "method": "Nightmare Zone",
+      "minLevel": 1,
+      "xpPerHour": 70000,
+      "requirements": "Five eligible boss quests; suitable gear and absorption potions.",
+      "notes": "Provisional high-level single-skill XP rate. Actual rates depend on gear, combat stats and downtime; shared combat and Slayer XP is not deducted.",
+      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_melee_training"
+    },
+    {
+      "method": "Gemstone Crab",
+      "minLevel": 1,
+      "xpPerHour": 65000,
+      "requirements": "Access to Tlati Rainforest; relocate roughly every ten minutes.",
+      "notes": "Provisional high-level single-skill XP rate. Actual rates depend on gear, combat stats and downtime; shared combat and Slayer XP is not deducted.",
+      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_melee_training"
+    },
+    {
+      "method": "Ammonite crabs",
+      "minLevel": 1,
+      "xpPerHour": 55000,
+      "requirements": "Fossil Island access; periodically reset aggression.",
+      "notes": "Provisional high-level single-skill XP rate. Actual rates depend on gear, combat stats and downtime; shared combat and Slayer XP is not deducted.",
+      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_melee_training"
+    },
+    {
+      "method": "Sulphur naguas",
+      "minLevel": 1,
+      "xpPerHour": 100000,
+      "requirements": "Partial Perilous Moons, 48 Slayer, suitable weapon and sustain.",
+      "notes": "Provisional high-level single-skill XP rate. Actual rates depend on gear, combat stats and downtime; shared combat and Slayer XP is not deducted.",
+      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_melee_training"
+    },
+    {
+      "method": "Bandits",
+      "minLevel": 1,
+      "xpPerHour": 45000,
+      "requirements": "Saradomin or Zamorak item for aggression; suitable gear and sustain.",
+      "notes": "Provisional high-level single-skill XP rate. Actual rates depend on gear, combat stats and downtime; shared combat and Slayer XP is not deducted.",
+      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_melee_training"
+    },
+    {
+      "method": "Slayer",
+      "minLevel": 1,
+      "xpPerHour": 45000,
+      "requirements": "Suitable tasks and gear; time overlaps with Slayer goals.",
+      "notes": "Provisional high-level single-skill XP rate. Actual rates depend on gear, combat stats and downtime; shared combat and Slayer XP is not deducted.",
+      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_melee_training"
+    }
+  ],
+  "ranged": [
+    {
+      "method": "Gemstone Crab",
+      "minLevel": 1,
+      "xpPerHour": 65000,
+      "requirements": "Tlati Rainforest access, weapon and ammunition.",
+      "notes": "Provisional high-level single-skill XP rate. Actual rates depend on gear, combat stats and downtime; shared combat and Slayer XP is not deducted.",
+      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Ranged_training"
+    },
+    {
+      "method": "Nightmare Zone",
+      "minLevel": 1,
+      "xpPerHour": 70000,
+      "requirements": "Five eligible boss quests; ranged gear and sustain.",
+      "notes": "Provisional high-level single-skill XP rate. Actual rates depend on gear, combat stats and downtime; shared combat and Slayer XP is not deducted.",
+      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Ranged_training"
+    },
+    {
+      "method": "Ammonite crabs",
+      "minLevel": 1,
+      "xpPerHour": 55000,
+      "requirements": "Fossil Island access, weapon and ammunition.",
+      "notes": "Provisional high-level single-skill XP rate. Actual rates depend on gear, combat stats and downtime; shared combat and Slayer XP is not deducted.",
+      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Ranged_training"
+    },
+    {
+      "method": "Slayer",
+      "minLevel": 1,
+      "xpPerHour": 45000,
+      "requirements": "Suitable tasks, ammunition and gear; time overlaps with Slayer goals.",
+      "notes": "Provisional high-level single-skill XP rate. Actual rates depend on gear, combat stats and downtime; shared combat and Slayer XP is not deducted.",
+      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Ranged_training"
+    }
+  ],
+  "magic": [
+    {
+      "method": "Plank Make",
+      "minLevel": 86,
+      "xpPerHour": 75000,
+      "requirements": "Dream Mentor, Lunar spellbook, banked logs, coins and runes.",
+      "notes": "Provisional high-level rates. Automatic casting, no manual spam clicking or supply gathering assumed.",
+      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Magic_training"
+    },
+    {
+      "method": "String Jewellery",
+      "minLevel": 80,
+      "xpPerHour": 120000,
+      "requirements": "Lunar spellbook, banked unstrung amulets and runes.",
+      "notes": "Provisional high-level rates. Automatic casting, no manual spam clicking or supply gathering assumed.",
+      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Magic_training"
+    },
+    {
+      "method": "Gemstone Crab",
+      "minLevel": 1,
+      "xpPerHour": 45000,
+      "requirements": "Tlati Rainforest access, autocast spell and runes.",
+      "notes": "Provisional high-level rates. Automatic casting, no manual spam clicking or supply gathering assumed.",
+      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Magic_training"
+    },
+    {
+      "method": "Slayer",
+      "minLevel": 1,
+      "xpPerHour": 60000,
+      "requirements": "Suitable magic tasks and runes; overlaps with Slayer goals.",
+      "notes": "Provisional high-level rates. Automatic casting, no manual spam clicking or supply gathering assumed.",
+      "wikiSource": "https://oldschool.runescape.wiki/w/Pay-to-play_Magic_training"
+    }
+  ],
+  "thieving": [
+    {
+      "method": "Wealthy citizens",
+      "minLevel": 50,
+      "xpPerHour": 45000,
+      "requirements": "Children of the Sun; only pickpocket during distractions.",
+      "notes": "Provisional high-level rates; actual XP depends on level and attention.",
+      "wikiSource": "https://oldschool.runescape.wiki/w/Thieving_training"
+    },
+    {
+      "method": "Stealing valuables",
+      "minLevel": 50,
+      "xpPerHour": 70000,
+      "requirements": "Varlamore access and banked house keys; excludes obtaining keys.",
+      "notes": "Provisional high-level rates; actual XP depends on level and attention.",
+      "wikiSource": "https://oldschool.runescape.wiki/w/Thieving_training"
+    },
+    {
+      "method": "Ardougne knights",
+      "minLevel": 55,
+      "xpPerHour": 110000,
+      "requirements": "Suitable pickpocketing setup; diary and sustain useful; repeated clicking.",
+      "notes": "Provisional high-level rates; actual XP depends on level and attention.",
+      "wikiSource": "https://oldschool.runescape.wiki/w/Thieving_training"
+    }
+  ],
+  "farming": [
+    {
+      "method": "Tree runs (maple and palm)",
+      "minLevel": 68,
+      "xpPerHour": 400000,
+      "requirements": "Banked saplings, protection or compost and patch teleports.",
+      "notes": "Active playing time only; assumes roughly 100k or 150k XP per 15-minute run respectively. Growth and supply gathering time excluded.",
+      "wikiSource": "https://oldschool.runescape.wiki/w/Farming_runs"
+    },
+    {
+      "method": "Tree runs (magic and dragonfruit)",
+      "minLevel": 81,
+      "xpPerHour": 600000,
+      "requirements": "Banked saplings, protection or compost and patch teleports.",
+      "notes": "Active playing time only; assumes roughly 100k or 150k XP per 15-minute run respectively. Growth and supply gathering time excluded.",
+      "wikiSource": "https://oldschool.runescape.wiki/w/Farming_runs"
+    }
+  ],
+  "hitpoints": {
+    "method": "Passive combat XP",
+    "minLevel": 1,
+    "passive": true,
+    "notes": "Zero additional hours assumed; check that your other combat goals provide enough Hitpoints XP."
+  }
 }
