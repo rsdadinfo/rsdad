@@ -1,0 +1,42 @@
+{
+  "agility": {
+    "method": "Ardougne rooftops",
+    "minLevel": 90,
+    "xpPerHour": 55000
+  },
+  "runecrafting": {
+    "method": "Arceuus soul runes",
+    "minLevel": 90,
+    "xpPerHour": 30000
+  },
+  "hunter": {
+    "method": "Herbiboar",
+    "minLevel": 80,
+    "xpPerHour": 100000
+  },
+  "herblore": {
+    "method": "Banked potions",
+    "minLevel": 80,
+    "xpPerHour": 200000
+  },
+  "smithing": {
+    "method": "Dart tips",
+    "minLevel": 74,
+    "xpPerHour": 50000
+  },
+  "construction": {
+    "method": "Mahogany Homes",
+    "minLevel": 70,
+    "xpPerHour": 150000
+  },
+  "prayer": {
+    "method": "Banked dragon bones at altar",
+    "minLevel": 1,
+    "xpPerHour": 200000
+  },
+  "sailing": {
+    "method": "Provisional estimate",
+    "minLevel": 1,
+    "xpPerHour": 90000
+  }
+}
