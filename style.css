@@ -177,3 +177,6 @@ footer{font-size:12px}
 #results .custom-rate-input[aria-invalid=true]{border-color:#ef9999}
 #results .rate-wrap{max-width:100%}
 @media(max-width:1147px){#results .custom-rate-input{width:76px;font-size:16px;padding:5px 3px}#results .rate-plus{flex:none}}
+
+/* Keep the three-tool navigation readable on compact screens. */
+@media(max-width:620px){header{flex-wrap:wrap;gap:8px}nav{flex-wrap:wrap;gap:12px}}
