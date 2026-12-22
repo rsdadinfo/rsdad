@@ -12,8 +12,8 @@
 
 /* OSRS hybrid theme: game-style display type, readable data and body copy. */
 .brand,h1,h2,.eyebrow,nav a,label,.search button,.goal-button,article strong,th{font-family:var(--game-font);font-weight:400;letter-spacing:normal}
-.brand{font-size:36px;line-height:1;color:var(--gold)}
-.brand span:first-child{color:var(--ink)}
+.brand{font-size:36px;line-height:1;color:var(--ink)}
+.brand span:first-child,.brand span:last-child{color:var(--gold)}
 nav a{font-size:21px;color:var(--ink)}
 nav a:hover,nav a[aria-current="page"]{color:var(--gold);text-decoration:none}
 .eyebrow{font-size:18px;letter-spacing:1px}
