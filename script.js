@@ -310,24 +310,46 @@ async function loadPlayer(name){
 }
 // Share the last successful player lookup between tools in this browser tab.
 const activityProfileKey="rsdad.activity.profile.v1";
-try{
- const saved=JSON.parse(sessionStorage.getItem(activityProfileKey)||"null");
- if(saved?.player&&Date.now()-saved.savedAt<3600000)$("username").value=saved.player.displayName||saved.player.username||"";
-}catch{}
 function saveActivityProfile(p,warning){
- try{sessionStorage.setItem(activityProfileKey,JSON.stringify({player:{username:p.username,displayName:p.displayName,updatedAt:p.updatedAt,latestSnapshot:{createdAt:p.latestSnapshot.createdAt,data:{skills:p.latestSnapshot.data.skills}}},warning,savedAt:Date.now()}));}catch{}
+ try{sessionStorage.setItem(activityProfileKey,JSON.stringify({player:{username:p.username,displayName:p.displayName,type:p.type??null,ttm:p.ttm??null,updatedAt:p.updatedAt,latestSnapshot:{createdAt:p.latestSnapshot.createdAt,data:{skills:p.latestSnapshot.data.skills}}},warning,savedAt:Date.now()}));}catch{}
 }
-$("lookup").addEventListener("submit",async e=>{
- e.preventDefault();const name=$("username").value.trim();if(!name)return;
- const button=e.currentTarget.querySelector("button");if(button.disabled)return;
- button.disabled=true;$("results").hidden=true;$("status").textContent="Looking up player…";
+function readActivityProfile(){
  try{
-  const config=await fetch("data/training-methods.json",{cache:"no-cache"});
-  if(!config.ok)throw Error("Unable to load training rates.");
-  const {player,warning,blocked}=await loadPlayer(name);
-  if(blocked)throw Error(womError(403));
-  show(player,await config.json());saveActivityProfile(player,warning);$("status").textContent=warning;
-  if(window.matchMedia?.("(max-width:620px)").matches){(warning?$("status"):$("results")).scrollIntoView({block:"start",behavior:"auto"});}
+  const saved=JSON.parse(sessionStorage.getItem(activityProfileKey)||"null");
+  if(saved?.player&&hasSnapshot(saved.player)&&Date.now()-saved.savedAt<REFRESH_AGE)return saved;
+ }catch{}
+ return null;
+}
+async function loadRates(){
+ const config=await fetch("data/training-methods.json",{cache:"no-cache"});
+ if(!config.ok)throw Error("Unable to load training rates.");
+ return config.json();
+}
+async function displayPlayer(name,saved=null){
+ const button=$("lookup").querySelector("button");
+ if(button.disabled)return;
+ button.disabled=true;$("results").hidden=true;$("status").textContent=saved?"Restoring player…":"Looking up player…";
+ try{
+  const rates=await loadRates();
+  // Older cached profiles did not contain the account type or time-to-max.
+  // Retrieve these once rather than showing an incomplete calculator.
+  const complete=saved&&Object.hasOwn(saved.player,"type")&&Object.hasOwn(saved.player,"ttm");
+  const result=complete?{player:saved.player,warning:saved.warning||""}:await loadPlayer(name);
+  if(result.blocked)throw Error(womError(403));
+  const {player,warning}=result;
+  $("username").value=player.displayName||player.username||name;
+  show(player,rates);
+  if(!complete)saveActivityProfile(player,warning);
+  $("status").textContent=warning;
+  if(!saved&&window.matchMedia?.("(max-width:620px)").matches){(warning?$("status"):$("results")).scrollIntoView({block:"start",behavior:"auto"});}
  }catch(err){$("status").textContent=err.message;}
  finally{button.disabled=false;}
+}
+$("lookup").addEventListener("submit",e=>{
+ e.preventDefault();const name=$("username").value.trim();if(name)return displayPlayer(name);
 });
+const restoredProfile=readActivityProfile();
+if(restoredProfile){
+ const name=restoredProfile.player.displayName||restoredProfile.player.username||"";
+ if(name){$("username").value=name;displayPlayer(name,restoredProfile);}
+}
