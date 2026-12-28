@@ -323,11 +323,19 @@
       "notes": "Automatic offering, around 800 bones/h."
     },
     {
-      "method": "Dragon bones — Chaos Altar",
+      "method": "Dragon bones — Chaos Altar (passive)",
       "minLevel": 1,
       "xpPerHour": 151000,
       "requirements": "Banked bones; Wilderness Chaos Altar.",
-      "notes": "600 offerings/h, including travel. 50% bone-saving chance; PK deaths may cost bones.",
+      "notes": "Automatic offering; 600 offerings/h, including travel. 50% bone-saving chance; PK deaths may cost bones.",
+      "wikiSource": "https://oldschool.runescape.wiki/w/Chaos_Temple_(church)"
+    },
+    {
+      "method": "Dragon bones — Chaos Altar (active)",
+      "minLevel": 1,
+      "xpPerHour": 500000,
+      "requirements": "Banked bones; Wilderness Chaos Altar.",
+      "notes": "Manual offering, up to 2,000 offerings/h including travel and banking. 50% bone-saving chance; PK deaths may cost bones.",
       "wikiSource": "https://oldschool.runescape.wiki/w/Chaos_Temple_(church)"
     },
     {
@@ -339,11 +347,19 @@
       "notes": "Automatic offering, around 800 bones/h."
     },
     {
-      "method": "Superior dragon bones — Chaos Altar",
+      "method": "Superior dragon bones — Chaos Altar (passive)",
       "minLevel": 70,
       "xpPerHour": 315000,
       "requirements": "Banked bones; Wilderness Chaos Altar.",
-      "notes": "600 offerings/h, including travel. 50% bone-saving chance; PK deaths may cost bones.",
+      "notes": "Automatic offering; 600 offerings/h, including travel. 50% bone-saving chance; PK deaths may cost bones.",
+      "wikiSource": "https://oldschool.runescape.wiki/w/Chaos_Temple_(church)"
+    },
+    {
+      "method": "Superior dragon bones — Chaos Altar (active)",
+      "minLevel": 70,
+      "xpPerHour": 1050000,
+      "requirements": "Banked bones; Wilderness Chaos Altar.",
+      "notes": "Manual offering, up to 2,000 offerings/h including travel and banking. 50% bone-saving chance; PK deaths may cost bones.",
       "wikiSource": "https://oldschool.runescape.wiki/w/Chaos_Temple_(church)"
     },
     {
